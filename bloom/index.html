@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>彼岸花开 · 弹幕万华镜 | 幻想乡万象录</title>
-<link rel="stylesheet" href="bloom.css?v=5">
+<link rel="stylesheet" href="bloom.css?v=6">
 </head>
 <body>
 <canvas id="sky" tabindex="0" aria-label="立体彼岸花，方向键旋转，加减键缩放，空格暂停或播放"></canvas>
@@ -16,7 +16,8 @@
 <option value="collapse">第三幕 · 引力坍缩</option>
 <option value="glass">第四幕 · 时间破碎</option>
 </select></b>
-<div><button id="screen" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+<div><button id="sound" aria-pressed="false" title="开启音效 (M)" aria-label="开启音效"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="wave" d="M16.5 8.5A5 5 0 0 1 16.5 15.5M19.2 6A8.5 8.5 0 0 1 19.2 18"/><path class="mute" d="M16 9L21 15M21 9L16 15"/></svg></button>
+<button id="screen" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
 <button id="hide" title="隐藏界面，轻点画面恢复 (H)" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM3 21L21 3"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 </header>
 <main><aside>第 一 幕</aside><h1>彼岸花开</h1><small>曼珠沙华</small></main>
@@ -26,6 +27,7 @@
 <nav aria-label="镜头">
 <button id="tour" aria-pressed="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="4"/></svg>巡游</button>
 <button id="dive"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1V8M12 16V23M1 12H8M16 12H23"/></svg>花心</button>
+<button id="palette" title="切换配色：曼珠沙华 (C)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.5"/><circle cx="15.5" cy="13.5" r="1.5"/><circle cx="8.5" cy="13.5" r="1.5"/></svg>曼珠</button>
 <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10A8.5 8.5 0 1 1 5 17M4 4V10H10"/></svg>复位</button>
 </nav>
 <footer>
@@ -38,8 +40,9 @@
 <output>00:08</output>
 <button id="replay" title="从头播放">重绽</button>
 </section></footer>
-<script src="glass.js?v=5"></script>
-<script src="collapse.js?v=3"></script>
-<script src="rift.js?v=2"></script>
-<script src="bloom.js?v=5"></script>
+<script src="audio.js?v=6"></script>
+<script src="glass.js?v=6"></script>
+<script src="collapse.js?v=6"></script>
+<script src="rift.js?v=6"></script>
+<script src="bloom.js?v=6"></script>
 </body></html>

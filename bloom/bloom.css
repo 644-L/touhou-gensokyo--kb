@@ -72,3 +72,10 @@ footer{width:76%;bottom:6%}
 .glass #sky{cursor:crosshair}
 .glass aside,.glass button[aria-pressed=true] svg,.glass #play{background:#155468;border-color:#96faff}
 .glass input{background-image:linear-gradient(90deg,#79edea var(--t),#ffffff45 var(--t))}
+#sound .wave{display:none}
+#sound.on .wave{display:block}
+#sound.on .mute{display:none}
+#sound.on svg{background:transparent;border-color:transparent;filter:drop-shadow(0 0 6px #ffd891)}
+body[data-palette="1"]:not(.rift):not(.collapse):not(.glass) canvas{background:radial-gradient(ellipse at 50% 46%,#3c1438 0,#1d0a24 28%,transparent 60%),radial-gradient(ellipse at 24% 95%,#26133b,transparent 64%),#080612}
+body[data-palette="2"]:not(.rift):not(.collapse):not(.glass) canvas{background:radial-gradient(ellipse at 50% 46%,#0e2d4a 0,#0b1730 28%,transparent 60%),radial-gradient(ellipse at 24% 95%,#131f3b,transparent 64%),#050712}
+body[data-palette="3"]:not(.rift):not(.collapse):not(.glass) canvas{background:radial-gradient(ellipse at 50% 46%,#46210c 0,#240e09 28%,transparent 60%),radial-gradient(ellipse at 24% 95%,#2a140d,transparent 64%),#090508}

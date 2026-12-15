@@ -8,11 +8,33 @@ let seed = 131;
 const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 
 // A polar flower. Store each bead's final position, opening delay and drift.
+const PALETTES = [
+  { name: '曼珠沙华', scarlet:[1,.075,.097], coral:[1,.23,.15], gold:[1,.69,.31], rose:[1,.093,.25], fx:[1,.78,.45] },
+  { name: '幽冥夜樱', scarlet:[1,.36,.68], coral:[.86,.48,1], gold:[1,.86,.94], rose:[.66,.26,.95], fx:[.95,.72,1] },
+  { name: '寒月冰晶', scarlet:[.16,.72,1], coral:[.44,.94,1], gold:[.84,.96,1], rose:[.38,.36,1], fx:[.65,.98,1] },
+  { name: '金乌流火', scarlet:[1,.48,.08], coral:[1,.74,.18], gold:[1,.95,.62], rose:[1,.22,.08], fx:[1,.88,.45] }
+];
+let paletteIdx = 0;
+let scarlet=PALETTES[0].scarlet, coral=PALETTES[0].coral, gold=PALETTES[0].gold, rose=PALETTES[0].rose;
 const beads = [];
-function add(angle,r,height,u,size,color) {
-  beads.push({angle,r,height,u,size,color,jitter:random(),drift:random()-.5});
+function add(angle,r,height,u,size,role) {
+  const c = role===1?coral:role===2?gold:role===3?rose:scarlet;
+  beads.push({angle,r,height,u,size,role,color:c,jitter:random(),drift:random()-.5});
 }
-const scarlet=[1,.075,.097], coral=[1,.23,.15], gold=[1,.69,.31], rose=[1,.093,.25];
+function applyPalette(idx){
+  paletteIdx = ((idx % PALETTES.length) + PALETTES.length) % PALETTES.length;
+  const p = PALETTES[paletteIdx];
+  scarlet=p.scarlet; coral=p.coral; gold=p.gold; rose=p.rose;
+  for(const b of beads) b.color = b.role===1?coral:b.role===2?gold:b.role===3?rose:scarlet;
+  document.body.dataset.palette = String(paletteIdx);
+  if(clockwork && clockwork.setTheme) clockwork.setTheme(paletteIdx);
+  const btn = $('#palette');
+  if(btn){
+    btn.title = '切换配色：' + p.name + ' (C)';
+    btn.lastChild.textContent = p.name.slice(0,2);
+  }
+  dirty = true;
+}
 for(let layer=0;layer<2;layer++){
   for(let petal=0;petal<6;petal++){
     const a=tau*(petal+layer*.5)/6;
@@ -24,7 +46,7 @@ for(let layer=0;layer<2;layer++){
         const y=.34*sin(u*4.75)+layer*.33*u+.065*v*v*sin(PI*u)+.025*sin(36*u)*v;
         const angle=a+.68*u+.22*v*sin(PI*u)+.04*sin(16*u);
         const edge=Math.abs(vein)===3;
-        add(angle,r,y,u,edge?3+random()*2:1.6+random()*2,edge?coral:layer?rose:scarlet);
+        add(angle,r,y,u,edge?3+random()*2:1.6+random()*2,edge?1:layer?3:0);
       }
     }
     // Long filaments curve out past the petals and turn upwards.
@@ -32,7 +54,7 @@ for(let layer=0;layer<2;layer++){
       for(let i=1;i<=84;i++){
         const u=i/84, tip=i>=82;
         add(a+.13*k+.6*u+.24*u*u,(1.14-.11*k-.07*layer)*sin(1.68*u),
-          (.51+.18*k+.23*layer)*u**3-.17*sin(PI*u),u,tip?6:2.5,tip?gold:coral);
+          (.51+.18*k+.23*layer)*u**3-.17*sin(PI*u),u,tip?6:2.5,tip?2:1);
       }
     }
   }
@@ -41,20 +63,22 @@ for(let layer=0;layer<2;layer++){
 for(let arm=0;arm<12;arm++){
   for(let j=0;j<60;j++){
     const u=j/60;
-    add(arm*tau/12+1.6*u,.65+.82*u,.22*sin(6*u+arm)-.24*u,u,2+random()*4,j%4?scarlet:gold);
+    add(arm*tau/12+1.6*u,.65+.82*u,.22*sin(6*u+arm)-.24*u,u,2+random()*4,j%4?0:2);
   }
 }
 const stars=Array.from({length:960},()=>[random(),random(),random(),random()]);
-const buffer=new Float32Array(68000*6);
+const buffer=new Float32Array(76000*6);
 let cursor=0, lineCursor=0;
-const lines=new Float32Array(850*6*2*6);
+const lines=new Float32Array(1600*6*2*6);
 function streak(x,y,c,strength){
+  if(lineCursor+6>lines.length)return;
   lines[lineCursor++]=x;
   lines[lineCursor++]=y;
   lines[lineCursor++]=1;
   for(let k=0;k<3;k++)lines[lineCursor++]=c[k]*strength;
 }
 function point(x,y,size,c,intensity){
+  if(cursor+6>buffer.length)return;
   buffer[cursor++]=x;
   buffer[cursor++]=y;
   buffer[cursor++]=size;
@@ -160,6 +184,132 @@ canvas.addEventListener('webglcontextrestored',()=>{draw=renderer();dirty=true})
 
 let glass=false, clockwork;
 let rift=false, collapse=false, horizon, lensX=0, lensY=.05;
+const pointer = { nx: 0, ny: 0, active: false, lastMove: 0 };
+const trail = [], ripples = [], sparks = [], meteors = [];
+let lastTapTime = 0, lastBoomCycle = -1;
+
+function spawnBurst(nx, ny, mode) {
+  const fx = PALETTES[paletteIdx].fx;
+  if (mode === 'flower') {
+    ripples.push({ x: nx, y: ny, age: 0, maxAge: 1.5, petals: 6, color: fx });
+    for (let i = 0; i < 28; i++) {
+      const a = tau * i / 28 + Math.random() * 0.25;
+      const spd = 0.22 + Math.random() * 0.45;
+      sparks.push({ x: nx, y: ny, vx: cos(a) * spd, vy: sin(a) * spd, age: 0, maxAge: 1.1 + Math.random() * 0.6, color: i % 3 ? coral : gold, size: 2.8 + Math.random() * 2.4 });
+    }
+  } else if (mode === 'rift') {
+    ripples.push({ x: nx, y: ny, age: 0, maxAge: 1.6, petals: 0, color: [.55, .92, 1] });
+    for (let i = 0; i < 24; i++) {
+      const a = tau * i / 24;
+      const spd = 0.32 + Math.random() * 0.35;
+      sparks.push({ x: nx, y: ny, vx: cos(a) * spd, vy: sin(a) * spd, age: 0, maxAge: 0.95 + Math.random() * 0.4, color: i % 2 ? [.55, .95, 1] : [.65, .45, 1], size: 2.5 + Math.random() * 2.2 });
+    }
+  } else if (mode === 'collapse') {
+    ripples.push({ x: nx, y: ny, age: 0, maxAge: 1.1, petals: 0, color: [.85, .95, 1] });
+    for (let i = 0; i < 32; i++) {
+      const ox = nx + (Math.random() - 0.5) * 0.14;
+      const oy = ny + (Math.random() - 0.5) * 0.14;
+      const dx = lensX - ox, dy = lensY - oy;
+      const d = Math.hypot(dx, dy) + 0.01;
+      // Give tangential orbital kick so meteors spiral gracefully into the horizon
+      const tang = 0.38 + Math.random() * 0.36;
+      meteors.push({
+        x: ox, y: oy, px: ox, py: oy,
+        vx: (-dy / d) * tang + (Math.random() - 0.5) * 0.12,
+        vy: (dx / d) * tang + (Math.random() - 0.5) * 0.12,
+        age: 0, maxAge: 3.4 + Math.random() * 1.4,
+        color: i % 3 === 0 ? [1, .86, .58] : i % 2 ? [.45, .86, 1] : [1, .52, .22],
+        size: 2.2 + Math.random() * 2.4
+      });
+    }
+  }
+  dirty = true;
+}
+
+function stepFx(dt) {
+  if (pointer.active && performance.now() - pointer.lastMove > 2200) pointer.active = false;
+  for (let i = trail.length - 1; i >= 0; i--) {
+    trail[i].age += dt;
+    if (trail[i].age >= trail[i].maxAge) trail.splice(i, 1);
+  }
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    ripples[i].age += dt;
+    if (ripples[i].age >= ripples[i].maxAge) ripples.splice(i, 1);
+  }
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const s = sparks[i];
+    s.age += dt;
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.vx *= Math.exp(-dt * 1.9);
+    s.vy *= Math.exp(-dt * 1.9);
+    if (s.age >= s.maxAge) sparks.splice(i, 1);
+  }
+  for (let i = meteors.length - 1; i >= 0; i--) {
+    const m = meteors[i];
+    m.age += dt;
+    m.px = m.x; m.py = m.y;
+    const dx = lensX - m.x, dy = lensY - m.y;
+    const dist = Math.hypot(dx, dy) + 0.02;
+    const g = 0.62 / (dist * dist + 0.045);
+    m.vx += (dx / dist) * g * dt;
+    m.vy += (dy / dist) * g * dt;
+    m.vx *= Math.exp(-dt * 0.22);
+    m.vy *= Math.exp(-dt * 0.22);
+    m.x += m.vx * dt;
+    m.y += m.vy * dt;
+    if (dist < 0.08 || m.age >= m.maxAge) {
+      if (dist < 0.08) {
+        for (let k = 0; k < 2; k++) {
+          const a = Math.random() * tau;
+          sparks.push({ x: lensX + cos(a) * 0.08, y: lensY + sin(a) * 0.08, vx: cos(a) * 0.4, vy: sin(a) * 0.4, age: 0, maxAge: 0.45, color: [.78, .94, 1], size: 2.5 });
+        }
+      }
+      meteors.splice(i, 1);
+    }
+  }
+  return trail.length || ripples.length || sparks.length || meteors.length;
+}
+
+function drawFx(w, h, dot) {
+  const aspect = w / h;
+  const fx = PALETTES[paletteIdx].fx;
+  for (const p of trail) {
+    const life = 1 - p.age / p.maxAge;
+    point(p.x, p.y, (1.8 + 3.2 * life) * dot, fx, life * 0.55);
+  }
+  for (const r of ripples) {
+    const u = r.age / r.maxAge;
+    const rad = (0.04 + u * 0.48) * (r.petals ? 1 : 1.15);
+    const alpha = (1 - u) * (1 - u) * 0.9;
+    const segs = 48;
+    for (let i = 0; i < segs; i++) {
+      const a = tau * i / segs + u * 1.4;
+      const mod = r.petals ? 1 + 0.18 * sin(r.petals * a) : 1;
+      const px = r.x + cos(a) * rad * mod / aspect;
+      const py = r.y + sin(a) * rad * mod;
+      point(px, py, (2.2 + 2.4 * (1 - u)) * dot, r.color, alpha);
+    }
+  }
+  for (const s of sparks) {
+    const life = 1 - s.age / s.maxAge;
+    point(s.x, s.y, s.size * life * dot, s.color, life * 0.95);
+  }
+  for (const m of meteors) {
+    const life = Math.min(1, m.age * 4) * (1 - m.age / m.maxAge);
+    streak(m.px, m.py, m.color, life * 0.35);
+    streak(m.x, m.y, m.color, life * 0.9);
+    point(m.x, m.y, m.size * dot, m.color, life);
+  }
+  if (pointer.active && !collapse) {
+    const segs = 18;
+    const rad = 0.055;
+    for (let i = 0; i < segs; i++) {
+      const a = tau * i / segs + t * 1.2;
+      point(pointer.nx + cos(a) * rad / aspect, pointer.ny + sin(a) * rad, 1.5 * dot, fx, 0.24);
+    }
+  }
+}
 function moveLens(dx,dy){
   lensX=clamp(lensX+dx,-.84,.84);
   lensY=clamp(lensY+dy,-.8,.8);
@@ -183,11 +333,13 @@ function particles(){
   if(collapse)horizon(w,h,unit,dot);
   else if(rift)riftFrame(w,h,unit,dot);
   else flower(w,h,unit,dot,cy,sy);
+  drawFx(w,h,dot);
   draw();
 }
 function flower(w,h,unit,dot,cy,sy){
   const scatter=ease((t-17)/6.8);
   const fade=1-ease((t-20)/3.7);
+  const aspect=w/h;
   for(const b of beads){
     const grow=ease((t-.2-b.u*2-b.jitter*.45)/4.5);
     if(!grow || !fade) continue;
@@ -200,9 +352,22 @@ function flower(w,h,unit,dot,cy,sy){
     const distance=4.5/zoom-depth;
     if(distance<.1) continue;
     const scale=4.5/distance;
-    const bright=(.7+.35*sin(b.jitter*27+t*2)+.22*b.u)*grow*fade;
-    point(2*x*unit*scale/w,.05+2*(y*cy-z*sy)*unit*scale/h,
-      b.size*dot*Math.min(scale,5),b.color,bright);
+    let sx=2*x*unit*scale/w, sy2=.05+2*(y*cy-z*sy)*unit*scale/h;
+    let bright=(.7+.35*sin(b.jitter*27+t*2)+.22*b.u)*grow*fade;
+    let col=b.color;
+    if(pointer.active){
+      const dx=(sx-pointer.nx)*aspect, dy=sy2-pointer.ny;
+      const d=Math.hypot(dx,dy);
+      if(d<.34){
+        const push=(1-d/.34);
+        const f=push*push;
+        sx+=(dx/(d+.02))*f*.11/aspect;
+        sy2+=(dy/(d+.02))*f*.11;
+        bright+=f*.72;
+        if(push>.52)col=gold;
+      }
+    }
+    point(sx,sy2,b.size*dot*Math.min(scale,5),col,bright);
   }
   point(0,.05,21*dot,gold,1.35);
 }
@@ -211,10 +376,15 @@ function loop(now){
   const dt=Math.min(.06,(now-last)/1000);
   last=now;
   if(playing){
+    const prevT=t;
     t=(t+dt*speed)%24;
     if(touring) yaw+=dt*speed*.143;
+    if(collapse && prevT<14 && t>=14 && typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
+    if(typeof BloomAudio!=='undefined') BloomAudio.tick(t,playing,speed);
     dirty=true;
   }
+  if(stepFx(dt)) dirty=true;
+  if(glass && pointer.active) dirty=true;
   if(target!==zoom){
     zoom+= (target-zoom)*(reduced?1:1-Math.exp(-dt*6));
     if(Math.abs(target-zoom)<.001) zoom=target;
@@ -258,8 +428,11 @@ function scene(){
   if(collapse && !horizon)horizon=makeHorizon();
   $('#acts').value=glass?'glass':collapse?'collapse':rift?'rift':'flower';
   document.body.classList.toggle('collapse',collapse);
-  $('p').textContent=glass?'轻点任意位置击碎星钟　·　拖动偏转碎片　·　H 隐藏界面':collapse?'拖动黑洞弯折星河　·　滚轮或双指缩放　·　轻点空白隐藏界面':'拖动旋转　·　滚轮或双指缩放　·　轻点空白隐藏界面';
+  $('p').textContent=glass?'轻点任意位置击碎星钟　·　滑过碎片折射灵光　·　M 开关音效 / H 隐藏界面':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射隙间光环　·　拖动旋转　·　M 音效':'滑过拂动花瓣　·　轻点绽放符卡涟漪　·　拖动旋转　·　M 音效';
   lensX=0; lensY=.05;
+  ripples.length=sparks.length=meteors.length=trail.length=0;
+  if(typeof BloomAudio!=='undefined') BloomAudio.setAct(glass?'glass':collapse?'collapse':rift?'rift':'flower');
+  if(glass && clockwork && clockwork.setTheme) clockwork.setTheme(paletteIdx);
   document.body.classList.toggle('rift',rift);
   const title=$('#acts').selectedOptions[0].textContent.split(' · ')[1];
   document.title=title+' · 弹幕万华镜 | 幻想乡万象录';
@@ -311,8 +484,24 @@ function shatter(x,y){
   clockwork.fracture(x,y);
   t=3;
   play(true);
+  if(typeof BloomAudio!=='undefined') BloomAudio.pulse('shatter',x,y);
 }
-$('#dive').onclick=()=>{if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);return}target=target>2?1:(rift?2.6:7)};
+$('#dive').onclick=()=>{if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
+$('#palette').onclick=()=>{
+  applyPalette(paletteIdx+1);
+  if(typeof BloomAudio!=='undefined') BloomAudio.chime(587.33 + paletteIdx * 110, 1.0, 0.1, 'sine');
+};
+function toggleSound(){
+  if(typeof BloomAudio==='undefined')return;
+  const on=BloomAudio.setEnabled(!BloomAudio.enabled);
+  const btn=$('#sound');
+  btn.setAttribute('aria-pressed',String(on));
+  btn.title=on?'关闭音效 (M)':'开启音效 (M)';
+  btn.ariaLabel=on?'关闭音效':'开启音效';
+  btn.classList.toggle('on',on);
+}
+$('#sound').onclick=toggleSound;
+applyPalette(0);
 $('#replay').onclick=()=>{t=0;play(true)};
 $('#speed').onclick=e=>{
   speed=({1:.5,.5:.25,.25:2,2:1})[speed];
@@ -339,13 +528,26 @@ function gap(){
   return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
 }
 canvas.onpointerdown=e=>{
+  if(typeof BloomAudio!=='undefined') BloomAudio.unlock();
   canvas.setPointerCapture(e.pointerId);
   fingers.set(e.pointerId,e);
   travel=fingers.size>1?10:0;
+  pointer.nx=e.x/innerWidth*2-1;
+  pointer.ny=1-e.y/innerHeight*2;
+  pointer.active=true;
+  pointer.lastMove=performance.now();
 };
 canvas.onpointermove=e=>{
+  const nx=e.x/innerWidth*2-1, ny=1-e.y/innerHeight*2;
+  const spd=Math.hypot(e.movementX||0,e.movementY||0);
+  pointer.nx=nx; pointer.ny=ny; pointer.active=true; pointer.lastMove=performance.now();
+  if(!fingers.has(e.pointerId)){
+    if(!collapse && !glass && trail.length<28 && spd>2) trail.push({x:nx,y:ny,age:0,maxAge:.55});
+    if(typeof BloomAudio!=='undefined' && spd>12) BloomAudio.stroke(e.x/innerWidth,e.y/innerHeight,spd);
+    dirty=true;
+    return;
+  }
   const prev=fingers.get(e.pointerId);
-  if(!prev)return;
   const before=fingers.size===2?gap():0;
   fingers.set(e.pointerId,e);
   if(before){magnify(gap()/before);return}
@@ -354,17 +556,42 @@ canvas.onpointermove=e=>{
   if(collapse && travel>5){moveLens(dx*2/innerWidth,-dy*2/innerHeight);return}
   if(travel>5)rotate(-dx*.008,dy*.008);
 };
+canvas.onpointerleave=()=>{pointer.active=false;dirty=true};
 canvas.onpointerup=e=>{
   fingers.delete(e.pointerId);
   if(travel>5)return;
-  if(glass && !document.body.classList.contains('clean'))shatter(e.x/innerWidth,e.y/innerHeight);
-  else hide();
+  if(document.body.classList.contains('clean')){hide();return}
+  const u=e.x/innerWidth, v=e.y/innerHeight;
+  const nx=u*2-1, ny=1-v*2;
+  if(glass){shatter(u,v);return}
+  if(collapse){
+    const now=performance.now();
+    if(now-lastTapTime<340){
+      t=13.5; play(true);
+      if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
+      lastTapTime=0;
+      return;
+    }
+    lastTapTime=now;
+    spawnBurst(nx,ny,'collapse');
+    if(typeof BloomAudio!=='undefined') BloomAudio.pulse('collapse',u,v);
+    return;
+  }
+  if(rift){
+    spawnBurst(nx,ny,'rift');
+    if(typeof BloomAudio!=='undefined') BloomAudio.pulse('rift',u,v);
+    return;
+  }
+  spawnBurst(nx,ny,'flower');
+  if(typeof BloomAudio!=='undefined') BloomAudio.pulse('flower',u,v);
 };
 canvas.onlostpointercapture=e=>fingers.delete(e.pointerId);
 document.onkeydown=e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape')document.body.classList.remove('clean');
   if(e.key.toLowerCase()==='h')hide();
+  if(e.key.toLowerCase()==='m')toggleSound();
+  if(e.key.toLowerCase()==='c')$('#palette').click();
   if(e.target.matches('button,input,a,select'))return;
   switch(e.key){
     case ' ':e.preventDefault();play(!playing);break;

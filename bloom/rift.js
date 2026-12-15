@@ -29,12 +29,24 @@ function riftFrame(w,h,unit,dot){
     const depth=camera-z;
     const distance=depth*cs-py*sn;
     if(distance<.2)continue;
-    const dx=px*sx/distance, dy=(py*cs+depth*sn)*sy/distance;
+    let dx=px*sx/distance, dy=(py*cs+depth*sn)*sy/distance;
     if(Math.abs(dx)>1.1||Math.abs(dy)>1.1)continue;
+    let boost=0;
+    if(typeof pointer!=='undefined' && pointer.active){
+      const rx=dx-pointer.nx, ry=dy+.05-pointer.ny;
+      const dist=Math.hypot(rx,ry);
+      if(dist<.32){
+        const k=(1-dist/.32);
+        const f=k*k;
+        dx+=(-ry/(dist+.03))*f*.09+rx*f*.08;
+        dy+=(rx/(dist+.03))*f*.09+ry*f*.08;
+        boost=f*.65;
+      }
+    }
     const tone=i%17===0?pearl:i%3?blue:violet;
     const chill=ice+warp*(.16+.84*along);
     for(let k=0;k<3;k++)mix[k]=b.color[k]*(1-chill)+tone[k]*chill;
-    const glow=(.64+.32*sin(j*31+t*tau/3))*(1-.25*warp);
+    const glow=(.64+.32*sin(j*31+t*tau/3))*(1-.25*warp)+boost;
     point(dx,dy+.05,b.size*dot*clamp(4.5/distance,.62,3)*(1+.76*warp),mix,glow);
   }
 

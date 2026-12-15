@@ -3,8 +3,15 @@ function makeGlass(){
   const screen=$('#glass'), ctx=screen.getContext('2d');
   const layer=()=>document.createElement('canvas').getContext('2d');
   const face=layer(), clocks=Array.from({length:4},layer);
-  let w,h,r,cx,cy, shards=[], hitX=.5, hitY=.475;
-  const brass='#ffd891', frost='#9ff8ff';
+  let w,h,r,cx,cy, shards=[], hitX=.5, hitY=.475, flash=0;
+  const themes=[
+    {brass:'#ffd891',frost:'#9ff8ff',bg:['#226985','#112b4e','#111634','#050818']},
+    {brass:'#ffd0e4',frost:'#d8b8ff',bg:['#5c2458','#2b143b','#160b27','#080412']},
+    {brass:'#b8f4ff',frost:'#72c8ff',bg:['#134e73','#0d2648','#09132b','#040814']},
+    {brass:'#ffe09a',frost:'#ff9e66',bg:['#6e3419','#3a1714','#1d0a12','#0a0409']}
+  ];
+  let themeIdx=0;
+  let brass=themes[0].brass, frost=themes[0].frost;
   function ring(c,x,y,rad,color,width=1){
     c.beginPath(); c.arc(x,y,rad,0,tau);
     c.strokeStyle=color; c.lineWidth=width; c.stroke();
@@ -25,7 +32,7 @@ function makeGlass(){
   function engrave(){
     const c=face;
     const glow=c.createRadialGradient(cx,cy,0,cx,cy,r*1.65);
-    ['#226985','#112b4e','#111634','#050818'].forEach((v,i)=>glow.addColorStop(i/3,v));
+    themes[themeIdx].bg.forEach((v,i)=>glow.addColorStop(i/3,v));
     c.fillStyle=glow;c.fillRect(0,0,w,h);
     for(let i=0;i<stars.length;i++){
       const [x,y,z,f]=stars[i];
@@ -82,7 +89,7 @@ function makeGlass(){
 
   // Shared vertices on consecutive radial bands keep every seam closed at rest.
   function fracture(x,y){
-    hitX=x;hitY=y;shards=[];
+    hitX=x;hitY=y;shards=[];flash=1;
     let seed=8329;
     const rand=()=> (seed=seed*16807%2147483647)/2147483647;
     const n=21, origin=[x*w,y*h];
@@ -151,8 +158,19 @@ function makeGlass(){
       const tilt=fly*(flip*3.7+pitch-.91);
       const scale=1/(1-z*.7);
       const drift=fly*r*(.17+.64*Math.abs(spin));
-      const dx=cx+(X-cx)*scale+cos(a)*drift+z*r*.35*sin(yaw);
-      const dy=cy+(Y-cy)*scale+sin(a)*drift+z*r*.25*cos(yaw)+fly*r*.06*sin(t+spin*20);
+      let dx=cx+(X-cx)*scale+cos(a)*drift+z*r*.35*sin(yaw);
+      let dy=cy+(Y-cy)*scale+sin(a)*drift+z*r*.25*cos(yaw)+fly*r*.06*sin(t+spin*20);
+      let hoverGlow=0;
+      if(typeof pointer!=='undefined' && pointer.active){
+        const mx=(pointer.nx+1)*.5*w, my=(1-pointer.ny)*.5*h;
+        const dist=Math.hypot(dx-mx,dy-my);
+        if(dist<r*.55){
+          const pull=1-dist/(r*.55);
+          hoverGlow=pull*pull;
+          dx+=(dx-mx)/(dist+1)*hoverGlow*r*.09;
+          dy+=(dy-my)/(dist+1)*hoverGlow*r*.09;
+        }
+      }
       ctx.save();
       ctx.translate(dx,dy);ctx.rotate(theta);ctx.scale(scale*cos(tilt),scale);ctx.translate(-X,-Y);
       ctx.beginPath();for(const [x,y] of pts)ctx.lineTo(x,y);
@@ -160,7 +178,7 @@ function makeGlass(){
       ctx.save();ctx.clip();
       ctx.drawImage(clocks[s.clock].canvas,fly*flip*r*.36,fly*spin*r*.3);
       ctx.restore();
-      if(crack){
+      if(crack || hoverGlow>.05){
         const [a,b]=pts;
         const shine=ctx.createLinearGradient(a[0],a[1],b[0],b[1]);
         shine.addColorStop(0,'#adfcffad');
@@ -168,14 +186,38 @@ function makeGlass(){
         shine.addColorStop(.49+.23*sin(tilt+t*.7),'#1f1f6120');
         shine.addColorStop(.87,'#c091fc50');
         shine.addColorStop(1,'#fff1c4ad');
-        ctx.globalAlpha=fly*(.52+.48*Math.abs(sin(tilt)));
+        ctx.globalAlpha=Math.min(1,fly*(.52+.48*Math.abs(sin(tilt)))+hoverGlow*.55);
         ctx.fillStyle=shine;ctx.fill();
-        ctx.strokeStyle=spin>.23?brass:frost;
-        ctx.lineWidth=.6+Math.abs(spin)*2;ctx.globalAlpha=crack*(.44+.54*Math.abs(flip));
+        ctx.strokeStyle=hoverGlow>.25?'#ffffff':spin>.23?brass:frost;
+        ctx.lineWidth=.6+Math.abs(spin)*2+hoverGlow*1.6;ctx.globalAlpha=Math.min(1,crack*(.44+.54*Math.abs(flip))+hoverGlow*.7);
         ctx.stroke();
       }
       ctx.restore();
     }
+    if(flash>.01){
+      flash*=.91;
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      const rad=(1-flash)*r*1.15;
+      ring(ctx,hitX*w,hitY*h,rad,frost,3*flash);
+      ring(ctx,hitX*w,hitY*h,rad*.62,brass,1.5*flash);
+      ctx.restore();
+    }
+    if(typeof pointer!=='undefined' && pointer.active){
+      const mx=(pointer.nx+1)*.5*w, my=(1-pointer.ny)*.5*h;
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      const lg=ctx.createRadialGradient(mx,my,0,mx,my,r*.35);
+      lg.addColorStop(0,'#ffffff44');lg.addColorStop(.35,'#9ff8ff22');lg.addColorStop(1,'#00000000');
+      ctx.fillStyle=lg;ctx.fillRect(mx-r*.35,my-r*.35,r*.7,r*.7);
+      ctx.restore();
+    }
   }
-  return {frame,fracture};
+  function setTheme(idx){
+    themeIdx=idx%themes.length;
+    brass=themes[themeIdx].brass;
+    frost=themes[themeIdx].frost;
+    if(w&&h)engrave();
+  }
+  return {frame,fracture,setTheme};
 }

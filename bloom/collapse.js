@@ -9,9 +9,14 @@ function makeHorizon(){
     orbit:random()*tau, radius:random()**1.8,
     scatter:random()-.5, phase:random()*tau, spark:i%23===0
   }));
-  const amber=[1,.29,.044], ivory=[1,.73,.33], cyan=[.12,.72,1],
-    indigo=[.32,.32,1], copper=[1,.13,.035], white=[.78,.92,1];
+  const themes=[
+    {amber:[1,.29,.044],ivory:[1,.73,.33],cyan:[.12,.72,1],indigo:[.32,.32,1],copper:[1,.13,.035],white:[.78,.92,1]},
+    {amber:[.96,.38,.72],ivory:[1,.8,.92],cyan:[.62,.45,1],indigo:[.38,.18,.88],copper:[.82,.16,.52],white:[.96,.88,1]},
+    {amber:[.18,.78,1],ivory:[.82,.96,1],cyan:[.55,.95,1],indigo:[.22,.42,1],copper:[.1,.45,.92],white:[.9,1,1]},
+    {amber:[1,.58,.12],ivory:[1,.92,.58],cyan:[1,.36,.18],indigo:[.95,.18,.12],copper:[.95,.25,.05],white:[1,.96,.82]}
+  ];
   return function horizon(w,h,unit,dot){
+    const {amber,ivory,cyan,indigo,copper,white}=themes[typeof paletteIdx==='number'?paletteIdx%themes.length:0];
     const time=t*tau/24;
     const fall=ease((t-10)/4), burst=ease((t-14)/6), settle=ease((t-19)/5);
     const energy=fall-settle;

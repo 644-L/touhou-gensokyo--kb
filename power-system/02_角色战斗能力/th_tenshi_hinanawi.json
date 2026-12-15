@@ -1,0 +1,110 @@
+{
+  "character_id": "th_tenshi_hinanawi",
+  "name_zh": "比那名居天子",
+  "is_combatant": true,
+  "combat_style": "天界神体与大地操纵型。手持洞悉气质的绯想之剑，驾驭镇压大地的要石，拥有幻想乡最硬物理天人体魄",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "attack_power": "要石从天而降砸碎地脉，一击砸塌博丽神社",
+        "attack_range": "全图地震冲击波",
+        "danmaku_density": "天界宝珠与要石激光交织的密不透风弹幕网"
+      },
+      "description": "要石从天而降砸碎地脉，大地剧烈震荡引发全图地震冲击波",
+      "known_performance": "绯想天终决战一击砸塌博丽神社",
+      "evidence": "《东方绯想天》Stage 6",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "construction": "「全人类的绯想天」「天地开辟」的大规模阵地构筑",
+        "trajectory_variation": "要石落点与地脉震动的多重组合"
+      },
+      "description": "将天界宝珠与要石激光化为密不透风的坚不可摧弹幕网",
+      "known_performance": "「全人类的绯想天」「天地开辟」",
+      "evidence": "《东方绯想天》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "flight_ability": "乘坐要石御空飞行",
+        "move_speed": "天界神力驱使下的威猛机动（高空俯冲轰击）"
+      },
+      "description": "乘坐要石御空飞行，天界神力驱使下机动极其威猛霸道",
+      "known_performance": "高空俯冲轰击",
+      "evidence": "《东方非想天则》《东方心绮楼》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "special_defense": "【天界至刚体魄】食用天界仙桃化为金刚不坏，常规利刃与钝击无法伤其毫毛",
+        "damage_tolerance": "硬抗灵梦御币与咲夜飞刀毫发无损"
+      },
+      "description": "【天界至刚体魄】食用天界仙桃使得肉体凡胎化为金刚不坏，常规利刃与钝击无法伤其毫毛",
+      "known_performance": "硬抗灵梦御币与咲夜飞刀毫发无损",
+      "evidence": "《东方求闻口授》《东方绯想天》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "spirit_reserves": "天人寿与天齐，体质远超凡人与普通妖怪",
+        "protracted_combat": "在有顶天长年打闹精力旺盛，不知疲倦"
+      },
+      "description": "天人寿与天齐，体质远超凡人与普通妖怪，活力充沛不知疲倦",
+      "known_performance": "在有顶天长年打闹精力旺盛",
+      "evidence": "《东方求闻口授》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "tactics": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "sub_attributes": {
+        "situational_judgment": "性格任性骄纵，容易因冲动落入对手圈套",
+        "tactical_design": "缺乏深谋远虑，纯因「天界太无聊」而四处惹事",
+        "opponent_analysis": "轻视对手倾向明显（【合理推断】由其行事风格推及）"
+      },
+      "description": "性格任性骄纵、傲慢无礼，缺乏深谋远虑，纯因「天界太无聊」而四处惹事",
+      "known_performance": "容易因冲动落入对手圈套",
+      "evidence": "《东方绯想天》剧情",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "顶尖强者",
+    "summary": "格斗作大BOSS。在符卡规则下依靠无与伦比的肉体硬度和要石重量碾压对手，综合硬实力名列前茅",
+    "signature_spellcards": [
+      "要石「天空之矢」",
+      "乾坤「荒构神之怒」",
+      "「全人类的绯想天」"
+    ],
+    "rules_adaptation": "高度适应。将符卡作为排解天界无聊日子的绝佳游乐场"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "天灾级威胁（覆灭幻想乡）",
+    "summary": "能操纵要石引发波及整个关东/幻想乡的九级大地震，能将地壳撕裂。其肉体免疫常规毒药与物理斩杀，是极度难缠的攻防一体天人",
+    "physical_threat": "顶尖（金刚不坏，神剑斩断气质）",
+    "concept_threat": "强大（绯想之剑直接斩断与吸收对手气质弱点）",
+    "lethal_potential": "陆沉级地脉破坏",
+    "unrestricted_weaknesses": "容易得意忘形；受更高阶幽冥概念克制"
+  },
+  "combat_conditions_and_quirks": [
+    "极度欠揍的高傲大小姐性格，好战且喜欢被击打后的愉悦感（抖M属性/官方名鉴）"
+  ],
+  "overall_credibility": "高"
+}

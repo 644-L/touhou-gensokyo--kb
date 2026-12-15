@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>魔界七卷 · 藏卷</title>
+<style>
+body{background:#102622;color:#f6e6be;max-width:1380px;margin:auto;padding:3vw;font:16px/1.6 system-ui}
+a{color:inherit;text-decoration:none}a:hover{color:#fff}h1,h2{font-family:serif;letter-spacing:.1em}
+h1{margin:0}p,div{color:#d5be91;font-size:14px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:26px 20px}
+article{border-bottom:1px solid #ad975377;padding-bottom:12px}img{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:6px}
+h2{font-size:21px;margin:5px 0}div a{float:right;color:#ffe8b8}
+input{box-sizing:border-box;width:min(100%,32em);padding:12px;background:#203d36;color:inherit;border:1px solid #a78853;border-radius:6px;font:inherit}input::placeholder{color:#decba5}
+output{display:block;margin:10px 0;color:#eac68e}article span a{display:inline-block;margin:4px;padding:2px 7px;border:1px solid #967a4f;border-radius:4px}
+</style><h1>魔界七卷</h1><p><a href="gallery.html">全部绘卷 ↗</a>　／　点画面打开行旅图　／　点「看原画」欣赏无字全卷　／　<a href="../network/index.html">规划路线 ↗</a>　／　<a href="index.html">初稿与地名索引 ↗</a></p>
+<input type="search" aria-label="检索绘卷" placeholder="搜地点、别称或卷名"><output aria-live="polite"></output>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+ const input=document.querySelector('input'),cards=document.querySelectorAll('article');
+ function filter(){
+  const q=input.value.trim().normalize('NFKC').toLowerCase();
+  let count=0;
+  for(const card of cards){
+   const link=card.querySelector('a');
+   const hits=Object.entries(JSON.parse(card.dataset.index)).filter(([n,other])=>q&&[n,...other].some(v=>v.normalize('NFKC').toLowerCase().includes(q)));
+   card.hidden=!hits.length&&!link.textContent.toLowerCase().includes(q);
+   card.querySelector('span')?.remove();
+   if(card.hidden)continue;
+   count++;
+   const list=document.createElement('span');
+   for(const [name] of hits){
+    const a=document.createElement('a');a.textContent='定位 · '+name;
+    a.href=link.pathname.split('/').pop()+'?place='+encodeURIComponent(name);list.append(a)
+   }
+   card.append(list)
+  }
+  document.querySelector('output').textContent=count?count+' 卷'+(q?' · 点定位查看朱点':''):'没有匹配的绘卷，试试更短的地名';
+ }
+ input.oninput=filter;filter()
+})
+</script><main><article data-index="{&quot;魔界入口&quot;: [&quot;魔界入口&quot;, &quot;魔界入口&quot;], &quot;魔空间&quot;: [&quot;魔空间&quot;, &quot;魔空间&quot;], &quot;魔界都市&quot;: [&quot;魔界都市&quot;, &quot;魔界都市&quot;], &quot;冰雪世界&quot;: [&quot;冰雪世界&quot;, &quot;冰雪世界&quot;], &quot;万魔殿&quot;: [&quot;万魔殿&quot;, &quot;万魔殿&quot;, &quot;万魔殿&quot;, &quot;万魔殿&quot;], &quot;仙境&quot;: [&quot;仙境&quot;, &quot;仙境&quot;], &quot;维纳的废墟&quot;: [&quot;维纳的废墟&quot;, &quot;维纳的废墟&quot;], &quot;堕落神殿&quot;: [&quot;堕落神殿&quot;, &quot;堕落神殿&quot;, &quot;堕落神殿&quot;, &quot;堕落神殿&quot;], &quot;魔界上空&quot;: [&quot;魔界上空&quot;, &quot;魔界上空&quot;], &quot;法界&quot;: [&quot;法界&quot;, &quot;法界&quot;]}"><a href="makai-v1.html">
+    <img loading="lazy" alt="魔界全境 · 星流卷" src="makai-v1.png">
+    <h2>魔界全境 · 星流卷</h2></a>
+    <div>10 处标记　·　1774 × 887<a href="makai-v1.png">看原画 ↗</a></div></article>
+<article data-index="{&quot;魔界入口&quot;: [&quot;魔界入口&quot;, &quot;魔界入口&quot;], &quot;魔空间&quot;: [&quot;魔空间&quot;, &quot;魔空间&quot;], &quot;魔界都市&quot;: [&quot;魔界都市&quot;, &quot;魔界都市&quot;]}"><a href="makai-gate-v1.html">
+    <img loading="lazy" alt="魔界入口 · 双扉卷" src="makai-gate-v1.png">
+    <h2>魔界入口 · 双扉卷</h2></a>
+    <div>3 处标记　·　1024 × 1536<a href="makai-gate-v1.png">看原画 ↗</a></div></article>
+<article data-index="{&quot;门前迎宾街&quot;: [&quot;门前迎宾街&quot;], &quot;魔导书与工坊区&quot;: [&quot;魔导书与工坊区&quot;], &quot;中央暗夜市集&quot;: [&quot;中央暗夜市集&quot;], &quot;水晶高塔住宅区&quot;: [&quot;水晶高塔住宅区&quot;]}"><a href="makai-city-v1.html">
+    <img loading="lazy" alt="魔界都市 · 夜市卷" src="makai-city-v1.png">
+    <h2>魔界都市 · 夜市卷</h2></a>
+    <div>4 处标记　·　1536 × 1024<a href="makai-city-v1.png">看原画 ↗</a></div></article>
+<article data-index="{&quot;魔界都市&quot;: [&quot;魔界都市&quot;, &quot;魔界都市&quot;], &quot;冰雪世界&quot;: [&quot;冰雪世界&quot;, &quot;冰雪世界&quot;], &quot;万魔殿&quot;: [&quot;万魔殿&quot;, &quot;万魔殿&quot;, &quot;万魔殿&quot;, &quot;万魔殿&quot;]}"><a href="makai-ice-v1.html">
+    <img loading="lazy" alt="冰雪世界 · 霜境卷" src="makai-ice-v1.png">
+    <h2>冰雪世界 · 霜境卷</h2></a>
+    <div>3 处标记　·　1536 × 1024<a href="makai-ice-v1.png">看原画 ↗</a></div></article>
+<article data-index="{&quot;迎宾庭院&quot;: [&quot;迎宾庭院&quot;], &quot;水晶大厅&quot;: [&quot;水晶大厅&quot;], &quot;宝座间&quot;: [&quot;宝座间&quot;], &quot;藏书回廊&quot;: [&quot;藏书回廊&quot;], &quot;梦子的事务室&quot;: [&quot;梦子的事务室&quot;], &quot;爱丽丝的旧房间&quot;: [&quot;爱丽丝的旧房间&quot;], &quot;家常茶室&quot;: [&quot;家常茶室&quot;], &quot;神绮的寝室&quot;: [&quot;神绮的寝室&quot;], &quot;梦子的卧室&quot;: [&quot;梦子的卧室&quot;]}"><a href="makai-palace-v1.html">
+    <img loading="lazy" alt="万魔殿 · 六翼卷" src="makai-palace-v1.png">
+    <h2>万魔殿 · 六翼卷</h2></a>
+    <div>9 处标记　·　1536 × 1024<a href="makai-palace-v1.png">看原画 ↗</a></div></article>
+<article data-index="{&quot;仙境&quot;: [&quot;仙境&quot;, &quot;仙境&quot;], &quot;维纳的废墟&quot;: [&quot;维纳的废墟&quot;, &quot;维纳的废墟&quot;], &quot;堕落神殿&quot;: [&quot;堕落神殿&quot;, &quot;堕落神殿&quot;, &quot;堕落神殿&quot;, &quot;堕落神殿&quot;]}"><a href="makai-wonder-v1.html">
+    <img loading="lazy" alt="仙境与遗迹 · 双景卷" src="makai-wonder-v1.png">
+    <h2>仙境与遗迹 · 双景卷</h2></a>
+    <div>3 处标记　·　1774 × 887<a href="makai-wonder-v1.png">看原画 ↗</a></div></article>
+<article data-index="{&quot;魔界上空&quot;: [&quot;魔界上空&quot;, &quot;魔界上空&quot;], &quot;法界&quot;: [&quot;法界&quot;, &quot;法界&quot;]}"><a href="makai-hokkai-v1.html">
+    <img loading="lazy" alt="法界 · 残印卷" src="makai-hokkai-v1.png">
+    <h2>法界 · 残印卷</h2></a>
+    <div>2 处标记　·　1024 × 1536<a href="makai-hokkai-v1.png">看原画 ↗</a></div></article></main></html>

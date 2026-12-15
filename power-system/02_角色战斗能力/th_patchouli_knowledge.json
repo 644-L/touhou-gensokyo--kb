@@ -1,0 +1,129 @@
+{
+  "character_id": "th_patchouli_knowledge",
+  "name_zh": "帕秋莉·诺蕾姬",
+  "is_combatant": true,
+  "combat_style": "重型固定炮台魔法使。专精五行加日月（七曜）多属性复合精灵法术，以极端恐怖的属性克制与大范围轰炸压制战局，但机动与体能存在致命短板",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "attack_power": "顶尖属性破坏力。火属性烈焰、水属性洪流、金属性飞刃均具备摧城级威能",
+        "attack_range": "超广域（法术波及整座大图书馆及周边地下空洞）",
+        "danmaku_density": "顶尖（七曜多重法阵展开时弹幕交织密不透风）",
+        "attack_speed": "快（咒文成型后法术以光速或亚音速倾泻）",
+        "fire_sustainability": "强大（只要魔力供应未绝且呼吸平稳，可维系连续轰炸）"
+      },
+      "description": "幻想乡最强元素炮台之一，掌握七大属性任意两两组合的复合大魔法",
+      "known_performance": "红魔乡4面展示五行生克弹幕；萃梦想中召唤「贤者之石」进行全屏属性灭杀",
+      "evidence": "《东方红魔乡》Stage 4、《东方萃梦想》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "precision": "数学般精确的元素反应配比与几何魔法阵构筑",
+        "construction": "五行相生相克图谱、七曜星轨与古代卢恩符文完美融合",
+        "multi_type_control": "顶尖（能同时操控水、火、木三种完全互斥的法术而不失控）",
+        "trajectory_variation": "强大（激光、光球、环状扩散与跟踪符文复合）",
+        "complexity": "极其复杂（根据对手属性弱点实时重构法术回路）"
+      },
+      "description": "理论派魔法学者巅峰，将元素生克演绎到了极致",
+      "known_performance": "「火水木金土符『贤者之石』」展现了完美的五元平衡控制",
+      "evidence": "《东方红魔乡》EX面道中、《东方萃梦想》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 2,
+      "rating_label": "基础",
+      "sub_attributes": {
+        "flight_ability": "勉强悬浮与慢速漂移，极度抗拒剧烈空中机动",
+        "move_speed": "慢（常态移动速度仅与普通人散步相当）",
+        "acceleration": "极其迟缓",
+        "turning_ability": "差（体质孱弱导致无法承受急转急停的物理负荷）",
+        "aerial_agility": "差（在格斗作中被戏称为行动最笨重的自机之一）"
+      },
+      "description": "严重的机动缺陷，极度依赖原地魔法阵或使魔代步",
+      "known_performance": "多次在被高速近战贴身时因无法及时拉开身位而陷入劣势",
+      "evidence": "《东方求闻史纪》明确其患有哮喘与贫血、《东方萃梦想》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "sub_attributes": {
+        "evasion": "极差（难以依靠肉身身法擦弹躲避密集弹幕）",
+        "defense_means": "以攻代守，依靠元素护盾与对冲消解弹幕",
+        "shields_barriers": "强大（「水符『水精灵』」与土结界能抵御强力物理冲击）",
+        "damage_tolerance": "【玻璃大炮】本体严重贫血营养不良，遭受实弹直击极易瞬间休克",
+        "special_defense": "对精神干涉、暗属性诅咒与常规毒素有极高抗性（纯血魔女体质）"
+      },
+      "description": "依靠厚重的元素结界防护，一旦护盾被破本体防线瞬间瓦解",
+      "known_performance": "在魔理沙或灵梦贴面大招破盾后往往一击即溃",
+      "evidence": "《东方红魔乡》《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 2,
+      "rating_label": "基础",
+      "sub_attributes": {
+        "spirit_reserves": "魔力储备极为惊人（百年纯血魔女），堪称海洋级别",
+        "energy_recovery": "生理恢复极差，需长期服用草药与静卧休养",
+        "continuous_casting": "【致命瓶颈】施法受肺活量限制，连续念诵高位咒文会导致哮喘发作",
+        "protracted_combat": "极差（无法支撑数小时以上的剧烈对抗）",
+        "consumption_rate": "魔力消耗可自我调谐，但心肺与体力消耗呈指数级衰竭"
+      },
+      "description": "魔力虽如渊似海，但肉体发动机严重制约了输出工况与作战时间",
+      "known_performance": "多次在长线战斗中途因「喘不上气」「咳嗽」而被迫中止对决",
+      "evidence": "《东方红魔乡》4面登场对话明确提到今天身体不舒服、《东方香霖堂》",
+      "credibility": "高",
+      "unconfirmed_aspects": "在完全治愈哮喘假设下的极限续航能力（仅存在于理论）"
+    },
+    "tactics": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "combat_experience": "百年以上的全套系统魔法典籍研习与实操推演",
+        "situational_judgment": "顶尖（极速洞察战场环境、空气湿度、日照风向并化为己用）",
+        "opponent_analysis": "全幻想乡数一数二的属性弱点识别者（瞬间分析敌方五行弱门）",
+        "adaptability": "高（只要给予施法时间，能即时调配克制配方）",
+        "tactical_design": "大兵团与大阵地级别的防御法阵设计师"
+      },
+      "description": "红魔馆乃至全幻想乡首屈一指的理论大学者与法术架构师",
+      "known_performance": "《地灵殿》中作为场外支援为魔理沙提供无懈可击的情报与战术指引",
+      "evidence": "《东方地灵殿》《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "强力战斗者",
+    "summary": "在符卡规则下受限于身体状况，综合被评为强力战斗者（4面关底）。一旦对手能经受住前三波属性狂轰滥炸，其体能衰退后便极易被逆转；但在纯粹法术造诣与压迫感上具备一流强者的威力",
+    "signature_spellcards": [
+      "火水木金土符「贤者之石」（Philosopher's Stone）",
+      "月木符「卫星向日葵」（Satellite Himawari）",
+      "日符「皇家烈焰」（Royal Flare）",
+      "水符「水精灵」（Bury in Lake）"
+    ],
+    "rules_adaptation": "适应良好。符卡规则严禁将哮喘病人直接击毙，使其能安全地在规则庇护下享受学术切磋"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "高度危险（灭村级）",
+    "summary": "在无规则死斗中，如果给予其完备的法术准备时间（防守大图书馆），其护馆魔法足以瞬间将成建制的妖怪群烧成灰烬；但若在开阔平原被刺客型角色突脸近身，极可能在数秒内因肉体猝死而陨落，属于走极端的重炮样本",
+    "physical_threat": "极其微弱（近战攻击力低于普通人类成年男性）",
+    "concept_threat": "强大（掌握高阶神性魔法与元素法则湮灭）",
+    "lethal_potential": "区域毁灭级（日符「皇家烈焰」可将整片街区化为焦土）",
+    "unrestricted_weaknesses": "近战贴身必死；强风或窒息气体引发哮喘导致施法打断；惧怕魔导书被夺或焚毁"
+  },
+  "combat_conditions_and_quirks": [
+    "随身携带魔导书，离开魔导书或法杖施法效率折半",
+    "极度讨厌户外日晒、雨淋与剧烈运动",
+    "面对同为魔法使的魔理沙时容易产生学术好胜心"
+  ],
+  "overall_credibility": "高"
+}

@@ -1,0 +1,28 @@
+{
+  "ability_id": "ab_junko_purification",
+  "ability_name": "纯化程度的能力",
+  "character_id": "th_junko",
+  "category": "因果、命运及其他特殊概念",
+  "official_description": "纯化程度的能力。将事物的杂质剔除，使其返归最原始、最纯粹的状态。能将自身的杀意与怨恨纯化为神力，亦能将生命的妖力或灵力纯化，甚至消除神佛妖精的界限（绀珠传）。",
+  "actual_demonstrated_effects": "将月球地表原本微弱的妖精纯化为纯粹生命力的狂暴化身（克劳恩皮丝等），使其无惧月球污秽；将自己的弹幕纯化为无法被相生相克抵消的原初能量，逼退月之都全军。",
+  "theoretical_extrapolations": "【合理推断】概念级天花板。如果将对手的思维纯化，对手可能瞬间退化为单细胞或原初概念；如果将自身纯化，自身将不生不灭。",
+  "activation_conditions": "以神念引动自身无尽的怨憎概念。",
+  "known_limits": "主要由复仇执念驱动，对与嫦娥无关的普通事物缺乏纯化兴趣。",
+  "known_weaknesses": "执念太深，情感过于极端单一，缺乏多变的人情通融。",
+  "countermeasures": "极度复杂的复合混沌概念（无法被单一纯化）；以博丽巫女毫无杂质的天然纯真对冲。",
+  "impact_on_spellcard_rules": "弹幕毫无复杂轨迹，纯粹依靠巨大圆形光环与超高出膛速度碾压对手。",
+  "impact_on_unrestricted_combat": "彻底抹除一切后天修得的法术抗性，使对手退化并湮灭。",
+  "sources": [
+    {
+      "work": "东方绀珠传",
+      "section": "角色设定与访谈",
+      "evidence_type": "原作明确"
+    },
+    {
+      "work": "东方人妖名鉴 常世篇",
+      "section": "纯狐专栏",
+      "evidence_type": "原作明确"
+    }
+  ],
+  "credibility": "高"
+}

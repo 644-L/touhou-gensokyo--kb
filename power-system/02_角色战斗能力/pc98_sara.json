@@ -1,0 +1,80 @@
+{
+  "character_id": "pc98_sara",
+  "name_zh": "萨拉",
+  "is_combatant": true,
+  "combat_style": "初级门卫拦截型。官方简介直言「很弱」，仅以基础魔力弹幕试图阻拦闯入者",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 2,
+      "rating_label": "基础",
+      "description": "1面入门级基础弹幕",
+      "known_performance": "《东方怪绮谈》1面Boss战",
+      "evidence": "《东方怪绮谈》Stage 1",
+      "credibility": "高",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "danmaku_control": {
+      "rating": 2,
+      "rating_label": "基础",
+      "description": "简单散射与直线弹",
+      "known_performance": "1面常规拦截",
+      "evidence": "《东方怪绮谈》Stage 1",
+      "credibility": "高",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "mobility": {
+      "rating": 2,
+      "rating_label": "基础",
+      "description": "基础空中移动",
+      "known_performance": "洞窟入口拦截",
+      "evidence": "《东方怪绮谈》Stage 1",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "defense": {
+      "rating": 1,
+      "rating_label": "非常有限",
+      "description": "《Omake》明言「很弱」",
+      "known_performance": "1面即被自机迅速击败",
+      "evidence": "《东方怪绮谈》Omake",
+      "credibility": "高",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "endurance": {
+      "rating": 2,
+      "rating_label": "基础",
+      "description": "短暂拦截战续航",
+      "known_performance": "1面战斗",
+      "evidence": "《东方怪绮谈》Stage 1",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "tactics": {
+      "rating": 2,
+      "rating_label": "基础",
+      "description": "虚张声势喝止来敌，实则易慌乱",
+      "known_performance": "被击败后抱怨「才没有被秒杀」",
+      "evidence": "《东方怪绮谈》Stage 1 对话",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "熟练战斗者",
+    "summary": "《东方怪绮谈》1面门卫，冻结标定为熟练战斗者（官方明确评价「很弱」）。",
+    "signature_spellcards": [],
+    "rules_adaptation": "旧作无符卡；适合作为入门级守门对手。"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "微弱威胁",
+    "summary": "面对真正强者几乎不构成威胁，主要承担看门职责。",
+    "physical_threat": "较低",
+    "concept_threat": "无",
+    "lethal_potential": "基础魔力弹幕",
+    "unrestricted_weaknesses": "整体实力明确偏弱"
+  },
+  "combat_conditions_and_quirks": [
+    "官方设定明确写明「魔界的门卫，很弱」"
+  ],
+  "overall_credibility": "高"
+}

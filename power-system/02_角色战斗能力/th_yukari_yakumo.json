@@ -1,0 +1,113 @@
+{
+  "character_id": "th_yukari_yakumo",
+  "name_zh": "八云紫",
+  "is_combatant": true,
+  "combat_style": "概念与空间操纵者。游走于虚实与空间缝隙之中，操纵境界法则、隙间折跃、召唤火车与物理投掷物进行维度降维打击",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "attack_power": "隙间连接深空宇宙与外界，倾泻无尽弹幕与废弃电车",
+        "attack_range": "全图级乃至跨界级（妖妖梦终极符卡「弹幕结界」）",
+        "danmaku_density": "境界开合间的高密度压场"
+      },
+      "description": "隙间直接连接深空宇宙与外界，倾泻无尽弹幕与废弃电车",
+      "known_performance": "红魔乡后、妖妖梦终极神主符卡「弹幕结界」",
+      "evidence": "《东方妖妖梦》《东方萃梦想》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "trajectory_variation": "全幻想乡最不可捉摸的弹幕轨迹，可在空间中来回穿梭重叠",
+        "multi_type_control": "光与暗、生与死、动与静的多重境界操控",
+        "construction": "境界几何的自由编排"
+      },
+      "description": "全幻想乡最不可捉摸的弹幕轨迹，能在空间中来回穿梭重叠",
+      "known_performance": "光与暗、生与死、动与静的境界操控",
+      "evidence": "《东方妖妖梦》《东方绯想天》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "flight_ability": "空间隙间瞬间移动，无视任何物理距离与几何障碍",
+        "move_speed": "眨眼间出现在幻想乡甚至月之都任意角落"
+      },
+      "description": "空间隙间瞬间移动，无视任何物理距离与几何障碍",
+      "known_performance": "眨眼间出现在幻想乡甚至月之都任意角落",
+      "evidence": "《东方儚月抄》《东方香霖堂》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "special_defense": "将自身置于境界彼端，大部分物理攻击穿体而过无法命中",
+        "defense_means": "防御手段几乎超越常规概念"
+      },
+      "description": "将自身置于境界彼端，大部分物理攻击穿体而过无法命中",
+      "known_performance": "防御手段几乎超越常规概念",
+      "evidence": "《东方求闻史纪》《东方凭依华》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "spirit_reserves": "存活千年以上的神话大妖怪，妖力与境界本源连接",
+        "protracted_combat": "不知疲倦，但日常嗜睡显得慵懒"
+      },
+      "description": "存活千年以上的神话大妖怪，妖力与境界本源连接",
+      "known_performance": "不知疲倦，但因日常嗜睡显得慵懒",
+      "evidence": "《东方求闻史纪》《东方萃梦想》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "tactics": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "tactical_design": "幻想乡第一谋略家，千年来整个幻想乡大局的暗中布局者",
+        "situational_judgment": "运筹帷幄，算无遗策",
+        "opponent_analysis": "对各方势力底牌的长期掌控（【合理推断】由其监柢者定位推及）"
+      },
+      "description": "幻想乡第一谋略家，千年来整个幻想乡大局的暗中布局者",
+      "known_performance": "运筹帷幄，算无遗策",
+      "evidence": "《东方儚月抄》《东方茨歌仙》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "超规格强者",
+    "summary": "幻想乡建构者之一。符卡规则对其而言不过是一场哄孩子入睡的微服私访游戏，终符「弹幕结界」是考验自机综合实力的终极考题",
+    "signature_spellcards": [
+      "境符「波与粒的境界」",
+      "魍魉「二重黑死蝶」",
+      "外道「八云紫之神隐」",
+      "结界「生与死之境」"
+    ],
+    "rules_adaptation": "规则之上的执棋者。极少认真，多以考察与戏弄为主"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "天灾级威胁（覆灭幻想乡）",
+    "summary": "无规则死斗下属于真正的神话主宰。能操纵水面与倒影的境界直接将月之都拖入决战，能操纵昼夜、生死、虚实境界瞬间将强敌放逐于虚数空间深渊",
+    "physical_threat": "大妖怪肉体，极少亲自肉搏",
+    "concept_threat": "因果/神格级不可测（概念修改）",
+    "lethal_potential": "全域放逐与概念抹除",
+    "unrestricted_weaknesses": "冬季冬眠期反应迟钝；大结界若是受损本体亦会受到反噬牵连"
+  },
+  "combat_conditions_and_quirks": [
+    "日常极度嗜睡，往往委托八云蓝代为出战",
+    "战斗中习惯手持阳伞优雅围观，戏弄对手"
+  ],
+  "overall_credibility": "高"
+}

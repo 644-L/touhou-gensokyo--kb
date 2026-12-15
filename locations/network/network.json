@@ -1,0 +1,5502 @@
+{
+  "schema": 1,
+  "nodes": {
+    "V01": {
+      "name": "人间之里",
+      "parent": null,
+      "risk": [
+        "极低（人类安全区）"
+      ],
+      "kind": "聚落",
+      "action": "到街口问路，找个能落脚的地方",
+      "people": [
+        "上白泽慧音",
+        "稗田阿求",
+        "本居小铃",
+        "奥野田美宵"
+      ],
+      "aliases": [
+        "人类村落",
+        "人里"
+      ],
+      "loc": [
+        "LOC-03"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          808,
+          471
+        ]
+      ]
+    },
+    "V02": {
+      "name": "人间之里集市",
+      "parent": "V01",
+      "risk": [],
+      "kind": "街区",
+      "action": "比价买菜，问摊主有没有送货短工",
+      "people": [
+        "秋穰子"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "village-v1",
+          443,
+          452
+        ]
+      ]
+    },
+    "V03": {
+      "name": "人间之里公告墙",
+      "parent": "V01",
+      "risk": [],
+      "kind": "设施",
+      "action": "翻看新贴的委托和失物告示",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "village-v1",
+          319,
+          487
+        ]
+      ]
+    },
+    "V04": {
+      "name": "寺子屋",
+      "parent": "V01",
+      "risk": [
+        "极低"
+      ],
+      "kind": "建筑",
+      "action": "先问慧音能否旁听或帮忙整理教材",
+      "people": [
+        "上白泽慧音"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-04"
+      ],
+      "pins": [
+        [
+          "village-v1",
+          283,
+          207
+        ]
+      ]
+    },
+    "V05": {
+      "name": "铃奈庵",
+      "parent": "V01",
+      "risk": [
+        "极低"
+      ],
+      "kind": "店铺",
+      "action": "借还书、找旧书，妖魔书另问许可",
+      "people": [
+        "本居小铃"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-05"
+      ],
+      "pins": [
+        [
+          "village-v1",
+          1043,
+          454
+        ]
+      ]
+    },
+    "V06": {
+      "name": "鲵吞亭",
+      "parent": "V01",
+      "risk": [
+        "极低（夜间偶有妖怪酒客）"
+      ],
+      "kind": "店铺",
+      "action": "问问今天的菜和街坊传闻",
+      "people": [
+        "奥野田美宵"
+      ],
+      "aliases": [
+        "鯢吞亭"
+      ],
+      "loc": [
+        "LOC-06"
+      ],
+      "pins": [
+        [
+          "village-v1",
+          909,
+          702
+        ]
+      ]
+    },
+    "V07": {
+      "name": "稗田邸",
+      "parent": "V01",
+      "risk": [
+        "极低"
+      ],
+      "kind": "私宅",
+      "action": "递上拜帖，询问地方史料",
+      "people": [
+        "稗田阿求"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-07"
+      ],
+      "pins": [
+        [
+          "village-v1",
+          735,
+          98
+        ]
+      ]
+    },
+    "V08": {
+      "name": "人间之里河埠",
+      "parent": "V01",
+      "risk": [],
+      "kind": "设施",
+      "action": "打听船期和卸货的活计",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "village-v1",
+          817,
+          800
+        ]
+      ]
+    },
+    "V09": {
+      "name": "人间之里染坊",
+      "parent": "V01",
+      "risk": [],
+      "kind": "店铺",
+      "action": "询问染布报价和交期",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "village-v1",
+          229,
+          782
+        ]
+      ]
+    },
+    "V10": {
+      "name": "人间之里陶窑",
+      "parent": "V01",
+      "risk": [],
+      "kind": "工坊",
+      "action": "询问烧制茶具的价钱",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "village-v1",
+          1333,
+          825
+        ]
+      ]
+    },
+    "S01": {
+      "name": "妖怪兽道",
+      "parent": null,
+      "risk": [
+        "中高（妖怪可合法袭击人类的路段）"
+      ],
+      "kind": "道路",
+      "action": "先向附近居民打听路况，入夜慎行",
+      "people": [
+        "米斯蒂娅·萝蕾拉"
+      ],
+      "aliases": [
+        "兽道"
+      ],
+      "loc": [
+        "LOC-41"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          1355,
+          403
+        ],
+        [
+          "hakurei-v1",
+          199,
+          1310
+        ]
+      ]
+    },
+    "S02": {
+      "name": "博丽神社",
+      "parent": null,
+      "risk": [
+        "中（日常安全但妖怪常聚）"
+      ],
+      "kind": "建筑",
+      "action": "参拜，问巫女最近有无异样",
+      "people": [
+        "博丽灵梦",
+        "高丽野阿吽"
+      ],
+      "aliases": [
+        "博麗神社"
+      ],
+      "loc": [
+        "LOC-01"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          1645,
+          234
+        ],
+        [
+          "hakurei-v1",
+          578,
+          556
+        ]
+      ]
+    },
+    "S03": {
+      "name": "博丽神社本殿",
+      "parent": "S02",
+      "risk": [],
+      "kind": "建筑",
+      "action": "在殿前参拜或投香火钱",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakurei-v1",
+          583,
+          400
+        ]
+      ]
+    },
+    "S04": {
+      "name": "博丽神社茶间",
+      "parent": "S02",
+      "risk": [],
+      "kind": "房间",
+      "action": "获邀后坐下喝茶",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakurei-v1",
+          843,
+          475
+        ]
+      ]
+    },
+    "S05": {
+      "name": "博丽神社后山",
+      "parent": null,
+      "risk": [
+        "高（兽道崎岖、猛兽与妖怪出没）"
+      ],
+      "kind": "区域",
+      "action": "问清山路和洞窟禁忌",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-02"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          1706,
+          143
+        ],
+        [
+          "hakurei-v1",
+          689,
+          192
+        ]
+      ]
+    },
+    "S06": {
+      "name": "博丽神社附近的温泉",
+      "parent": null,
+      "risk": [],
+      "kind": "设施",
+      "action": "问清是否开放再入浴",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "landscape-v2",
+          1500,
+          127
+        ],
+        [
+          "hakurei-v1",
+          287,
+          373
+        ]
+      ]
+    },
+    "S07": {
+      "name": "博丽大结界边缘",
+      "parent": null,
+      "risk": [],
+      "kind": "边界",
+      "action": "远观边界，向巫女请教",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakurei-v1",
+          985,
+          645
+        ]
+      ]
+    },
+    "S08": {
+      "name": "妖精树屋",
+      "parent": null,
+      "risk": [],
+      "kind": "私宅",
+      "action": "到树下轻声招呼",
+      "people": [
+        "桑尼米尔克",
+        "露娜切露德",
+        "斯塔萨菲雅"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "mysticwood-v1",
+          1632,
+          197
+        ]
+      ]
+    },
+    "S09": {
+      "name": "妖怪小径",
+      "parent": null,
+      "risk": [],
+      "kind": "道路",
+      "action": "沿林缘寻找歇脚处",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "walks-v1",
+          386,
+          686
+        ]
+      ]
+    },
+    "S10": {
+      "name": "妖怪小径雨亭",
+      "parent": "S09",
+      "risk": [],
+      "kind": "设施",
+      "action": "避雨时听听来往行人的消息",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakurei-v1",
+          209,
+          1101
+        ],
+        [
+          "walks-v1",
+          124,
+          479
+        ]
+      ]
+    },
+    "T01": {
+      "name": "命莲寺",
+      "parent": null,
+      "risk": [
+        "低（妖僧友爱但多妖怪）"
+      ],
+      "kind": "建筑",
+      "action": "参拜或问询法会",
+      "people": [
+        "圣白莲",
+        "寅丸星",
+        "云居一轮",
+        "封兽鵺"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-08"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          911,
+          399
+        ],
+        [
+          "village-v1",
+          1218,
+          147
+        ],
+        [
+          "myouren-v1",
+          854,
+          252
+        ]
+      ]
+    },
+    "T02": {
+      "name": "命莲寺山门",
+      "parent": "T01",
+      "risk": [],
+      "kind": "入口",
+      "action": "在门外询问拜访规矩",
+      "people": [
+        "幽谷响子"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "myouren-v1",
+          768,
+          788
+        ]
+      ]
+    },
+    "T03": {
+      "name": "命莲寺墓地",
+      "parent": "T01",
+      "risk": [],
+      "kind": "区域",
+      "action": "安静祭扫，不打扰守墓人",
+      "people": [
+        "宫古芳香",
+        "多多良小伞"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "landscape-v2",
+          1037,
+          431
+        ],
+        [
+          "village-v1",
+          1407,
+          133
+        ],
+        [
+          "myouren-v1",
+          1361,
+          228
+        ]
+      ]
+    },
+    "T04": {
+      "name": "命莲寺钟楼",
+      "parent": "T01",
+      "risk": [],
+      "kind": "建筑",
+      "action": "听钟声，询问敲钟时辰",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "myouren-v1",
+          1322,
+          533
+        ]
+      ]
+    },
+    "T05": {
+      "name": "命莲寺斋堂",
+      "parent": "T01",
+      "risk": [],
+      "kind": "房间",
+      "action": "询问斋饭或帮忙备菜",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "myouren-v1",
+          385,
+          665
+        ]
+      ]
+    },
+    "T06": {
+      "name": "圣辇船",
+      "parent": null,
+      "risk": [],
+      "kind": "载具",
+      "action": "打听往日航程和现时去向",
+      "people": [
+        "村纱水蜜"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "myouren-v1",
+          180,
+          88
+        ]
+      ]
+    },
+    "T07": {
+      "name": "梦殿大祀庙",
+      "parent": null,
+      "risk": [],
+      "kind": "遗址",
+      "action": "查阅复活事件的旧记录",
+      "people": [
+        "物部布都"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "tao-v1",
+          679,
+          271
+        ]
+      ]
+    },
+    "T08": {
+      "name": "神灵庙地宫",
+      "parent": "T07",
+      "risk": [],
+      "kind": "遗址",
+      "action": "调查地宫旧迹与石刻",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "tao-v1",
+          335,
+          596
+        ]
+      ]
+    },
+    "T09": {
+      "name": "神灵庙",
+      "parent": null,
+      "risk": [
+        "中（仅受邀或修行者可入）"
+      ],
+      "kind": "建筑",
+      "action": "请教修行入门条件",
+      "people": [
+        "丰聪耳神子",
+        "物部布都",
+        "苏我屠自古",
+        "霍青娥"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-36"
+      ],
+      "pins": [
+        [
+          "tao-v1",
+          1445,
+          326
+        ]
+      ]
+    },
+    "F01": {
+      "name": "魔法森林",
+      "parent": null,
+      "risk": [
+        "高（瘴气蘑菇、迷路风险、妖怪多）"
+      ],
+      "kind": "区域",
+      "action": "先认清林口，找人带路",
+      "people": [
+        "雾雨魔理沙",
+        "矢田寺成美"
+      ],
+      "aliases": [
+        "魔法之森"
+      ],
+      "loc": [
+        "LOC-10"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          328,
+          412
+        ]
+      ]
+    },
+    "F02": {
+      "name": "香霖堂",
+      "parent": "F01",
+      "risk": [
+        "低至中"
+      ],
+      "kind": "店铺",
+      "action": "请店主辨认旧物或询价",
+      "people": [
+        "森近霖之助"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-09"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          475,
+          521
+        ],
+        [
+          "forest-v1",
+          1320,
+          675
+        ]
+      ]
+    },
+    "F03": {
+      "name": "雾雨魔法店",
+      "parent": "F01",
+      "risk": [
+        "中"
+      ],
+      "kind": "私宅",
+      "action": "敲门请教魔法材料",
+      "people": [
+        "雾雨魔理沙"
+      ],
+      "aliases": [
+        "雾雨邸"
+      ],
+      "loc": [
+        "LOC-11"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          155,
+          424
+        ],
+        [
+          "forest-v1",
+          322,
+          258
+        ]
+      ]
+    },
+    "F04": {
+      "name": "爱丽丝邸",
+      "parent": "F01",
+      "risk": [
+        "中"
+      ],
+      "kind": "私宅",
+      "action": "敲门请教人偶手艺",
+      "people": [
+        "爱丽丝·玛格特洛依德"
+      ],
+      "aliases": [
+        "玛格特洛依德邸",
+        "玛格特罗依德邸"
+      ],
+      "loc": [
+        "LOC-12"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          262,
+          526
+        ],
+        [
+          "forest-v1",
+          377,
+          653
+        ]
+      ]
+    },
+    "F05": {
+      "name": "魔法森林蘑菇坡",
+      "parent": "F01",
+      "risk": [],
+      "kind": "区域",
+      "action": "请熟手辨认菌类，不试吃",
+      "people": [
+        "雾雨魔理沙"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "forest-v1",
+          134,
+          390
+        ]
+      ]
+    },
+    "F06": {
+      "name": "森林深处",
+      "parent": "F01",
+      "risk": [],
+      "kind": "区域",
+      "action": "留下回程标记",
+      "people": [
+        "矢田寺成美"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "forest-v1",
+          842,
+          233
+        ]
+      ]
+    },
+    "F07": {
+      "name": "废洋馆",
+      "parent": null,
+      "risk": [],
+      "kind": "遗址",
+      "action": "从安全位置查看外墙与旧物",
+      "people": [],
+      "aliases": [
+        "废弃洋馆"
+      ],
+      "loc": [],
+      "pins": [
+        [
+          "forest-v1",
+          1291,
+          138
+        ]
+      ]
+    },
+    "F08": {
+      "name": "太阳花田",
+      "parent": null,
+      "risk": [
+        "极高（花田主人极厌恶践踏花朵者）"
+      ],
+      "kind": "区域",
+      "action": "沿田埂赏花，不擅自采摘",
+      "people": [
+        "风见幽香"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-19"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          205,
+          726
+        ],
+        [
+          "wildflowers-v1",
+          518,
+          372
+        ]
+      ]
+    },
+    "F09": {
+      "name": "无名之丘",
+      "parent": null,
+      "risk": [
+        "高（铃兰毒气极强）"
+      ],
+      "kind": "区域",
+      "action": "在远处辨认铃兰，避开毒雾",
+      "people": [
+        "梅蒂欣·梅兰可莉"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-20"
+      ],
+      "pins": [
+        [
+          "wildflowers-v1",
+          1314,
+          464
+        ]
+      ]
+    },
+    "F10": {
+      "name": "迷途之家",
+      "parent": null,
+      "risk": [],
+      "kind": "聚落",
+      "action": "留意迷途时偶遇的猫",
+      "people": [
+        "橙"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "mysticwood-v1",
+          218,
+          390
+        ]
+      ]
+    },
+    "F11": {
+      "name": "妖怪狸之森",
+      "parent": null,
+      "risk": [],
+      "kind": "区域",
+      "action": "问路时留意幻术",
+      "people": [
+        "二岩猯藏"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "mysticwood-v1",
+          863,
+          181
+        ]
+      ]
+    },
+    "F12": {
+      "name": "妖怪狸之森戏台",
+      "parent": "F11",
+      "risk": [],
+      "kind": "设施",
+      "action": "打听今晚演什么",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "mysticwood-v1",
+          929,
+          525
+        ]
+      ]
+    },
+    "L01": {
+      "name": "雾之湖",
+      "parent": null,
+      "risk": [
+        "中（午后大雾易迷失，妖精群聚）"
+      ],
+      "kind": "水域",
+      "action": "看清雾中岸线再沿湖走",
+      "people": [
+        "琪露诺",
+        "大妖精",
+        "若鹭姬"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-13"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          390,
+          201
+        ],
+        [
+          "scarlet-v1",
+          1337,
+          354
+        ]
+      ]
+    },
+    "L02": {
+      "name": "雾之湖薄冰浅滩",
+      "parent": "L01",
+      "risk": [],
+      "kind": "区域",
+      "action": "在岸上观察结冰情况",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "walks-v1",
+          1510,
+          653
+        ]
+      ]
+    },
+    "L03": {
+      "name": "雾之湖沉船",
+      "parent": "L01",
+      "risk": [],
+      "kind": "遗址",
+      "action": "向船家打听沉船来历",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "scarlet-v1",
+          1375,
+          850
+        ]
+      ]
+    },
+    "L04": {
+      "name": "红魔馆正门",
+      "parent": "L05",
+      "risk": [],
+      "kind": "入口",
+      "action": "请门卫代为通报",
+      "people": [
+        "红美铃"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "scarlet-v1",
+          648,
+          716
+        ]
+      ]
+    },
+    "L05": {
+      "name": "红魔馆",
+      "parent": null,
+      "risk": [
+        "高（外人擅闯极危险，受邀则尚可）"
+      ],
+      "kind": "建筑",
+      "action": "向女仆长说明来意",
+      "people": [
+        "十六夜咲夜",
+        "蕾米莉亚·斯卡蕾特"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-14"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          191,
+          176
+        ],
+        [
+          "scarlet-v1",
+          563,
+          330
+        ]
+      ]
+    },
+    "L06": {
+      "name": "红魔馆花园",
+      "parent": "L05",
+      "risk": [],
+      "kind": "区域",
+      "action": "获邀后在花园散步",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "landscape-v2",
+          246,
+          237
+        ],
+        [
+          "scarlet-v1",
+          211,
+          567
+        ]
+      ]
+    },
+    "L07": {
+      "name": "红魔馆温室",
+      "parent": "L05",
+      "risk": [],
+      "kind": "建筑",
+      "action": "询问异种植物的养护",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "scarlet-v1",
+          977,
+          345
+        ]
+      ]
+    },
+    "L08": {
+      "name": "红魔馆大图书馆",
+      "parent": "L05",
+      "risk": [
+        "高"
+      ],
+      "kind": "房间",
+      "action": "询问藏书和借阅限制",
+      "people": [
+        "帕秋莉·诺蕾姬",
+        "小恶魔"
+      ],
+      "aliases": [
+        "大图书馆"
+      ],
+      "loc": [
+        "LOC-15"
+      ],
+      "pins": [
+        [
+          "library-v1",
+          673,
+          414
+        ]
+      ]
+    },
+    "L09": {
+      "name": "红魔馆地下室",
+      "parent": "L05",
+      "risk": [
+        "极高"
+      ],
+      "kind": "房间",
+      "action": "先打听探访规矩，图示仅为入口",
+      "people": [
+        "芙兰朵露·斯卡蕾特"
+      ],
+      "aliases": [
+        "地下室"
+      ],
+      "loc": [
+        "LOC-16"
+      ],
+      "pins": [
+        [
+          "library-v1",
+          1449,
+          739
+        ]
+      ]
+    },
+    "B01": {
+      "name": "迷途竹林",
+      "parent": null,
+      "risk": [
+        "极高（方向感失效、妖怪与兔群出没）"
+      ],
+      "kind": "区域",
+      "action": "请向导指路，不单凭旧路标前行",
+      "people": [
+        "今泉影狼"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-17"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          870,
+          697
+        ],
+        [
+          "bamboo-v1",
+          774,
+          836
+        ]
+      ]
+    },
+    "B02": {
+      "name": "妹红的篝火营地",
+      "parent": "B01",
+      "risk": [],
+      "kind": "营地",
+      "action": "寻找引路人，营地可能已迁移",
+      "people": [
+        "藤原妹红"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "bamboo-v1",
+          169,
+          323
+        ]
+      ]
+    },
+    "B03": {
+      "name": "永远亭",
+      "parent": "B01",
+      "risk": [
+        "低（问诊安全，但需找得到路）"
+      ],
+      "kind": "建筑",
+      "action": "在门前问诊或托人通报",
+      "people": [
+        "铃仙·优昙华院·因幡",
+        "因幡帝"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-18"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          1049,
+          685
+        ],
+        [
+          "bamboo-v1",
+          1049,
+          239
+        ]
+      ]
+    },
+    "B04": {
+      "name": "永远亭诊室",
+      "parent": "B03",
+      "risk": [],
+      "kind": "房间",
+      "action": "问询候诊次序和诊费",
+      "people": [
+        "八意永琳"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "bamboo-v1",
+          1402,
+          339
+        ]
+      ]
+    },
+    "B05": {
+      "name": "竹林药草圃",
+      "parent": "B03",
+      "risk": [],
+      "kind": "区域",
+      "action": "获准后帮忙照料药草",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "bamboo-v1",
+          1106,
+          559
+        ]
+      ]
+    },
+    "B06": {
+      "name": "永远亭月见台",
+      "parent": "B03",
+      "risk": [],
+      "kind": "设施",
+      "action": "获邀后赏月",
+      "people": [
+        "蓬莱山辉夜"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "bamboo-v1",
+          678,
+          346
+        ]
+      ]
+    },
+    "Y01": {
+      "name": "妖怪之山",
+      "parent": null,
+      "risk": [
+        "极高（天狗哨戒、外人严禁擅闯）"
+      ],
+      "kind": "区域",
+      "action": "在山脚确认登山许可和天气",
+      "people": [
+        "射命丸文",
+        "犬走椛",
+        "河城荷取",
+        "饭纲丸龙"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-21"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          875,
+          94
+        ]
+      ]
+    },
+    "Y02": {
+      "name": "妖怪树海",
+      "parent": "Y01",
+      "risk": [
+        "高"
+      ],
+      "kind": "区域",
+      "action": "留心山道岔口",
+      "people": [
+        "山城高岭",
+        "键山雏"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-25"
+      ],
+      "pins": [
+        [
+          "summit-v1",
+          391,
+          1252
+        ]
+      ]
+    },
+    "Y03": {
+      "name": "玄武涧",
+      "parent": "Y01",
+      "risk": [
+        "中至高"
+      ],
+      "kind": "水域",
+      "action": "观察溪流水位，打听河童工坊",
+      "people": [
+        "河城荷取"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-24"
+      ],
+      "pins": [
+        [
+          "mountain-v1",
+          150,
+          1410
+        ]
+      ]
+    },
+    "Y04": {
+      "name": "河童工房",
+      "parent": "Y03",
+      "risk": [],
+      "kind": "工坊",
+      "action": "询问修理和委托价格",
+      "people": [
+        "河城荷取"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "landscape-v2",
+          1168,
+          342
+        ],
+        [
+          "mountain-v1",
+          498,
+          1210
+        ]
+      ]
+    },
+    "Y05": {
+      "name": "大蛤蟆之池",
+      "parent": "Y01",
+      "risk": [
+        "中"
+      ],
+      "kind": "水域",
+      "action": "在远处观察水面",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-27"
+      ],
+      "pins": [
+        [
+          "mountain-v1",
+          857,
+          1088
+        ]
+      ]
+    },
+    "Y06": {
+      "name": "九天瀑布",
+      "parent": "Y01",
+      "risk": [
+        "高"
+      ],
+      "kind": "水域",
+      "action": "在瀑布附近向巡逻者问路",
+      "people": [
+        "犬走椛"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-23"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          537,
+          161
+        ],
+        [
+          "mountain-v1",
+          170,
+          750
+        ]
+      ]
+    },
+    "Y07": {
+      "name": "天狗哨所",
+      "parent": "Y01",
+      "risk": [],
+      "kind": "设施",
+      "action": "说明来意并等候通行答复",
+      "people": [
+        "犬走椛"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "mountain-v1",
+          98,
+          203
+        ]
+      ]
+    },
+    "Y08": {
+      "name": "天狗聚落",
+      "parent": "Y01",
+      "risk": [],
+      "kind": "聚落",
+      "action": "向接待者打听报社",
+      "people": [
+        "饭纲丸龙",
+        "射命丸文"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "landscape-v2",
+          850,
+          222
+        ],
+        [
+          "mountain-v1",
+          530,
+          493
+        ]
+      ]
+    },
+    "Y09": {
+      "name": "文文新闻编辑间",
+      "parent": "Y08",
+      "risk": [],
+      "kind": "房间",
+      "action": "递交线索或询问旧报",
+      "people": [
+        "射命丸文"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "interiors-v1",
+          226,
+          580
+        ]
+      ]
+    },
+    "Y10": {
+      "name": "妖怪之山索桥",
+      "parent": "Y01",
+      "risk": [],
+      "kind": "道路",
+      "action": "确认风势和桥面状况",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "landscape-v2",
+          1263,
+          174
+        ],
+        [
+          "mountain-v1",
+          702,
+          712
+        ]
+      ]
+    },
+    "Y11": {
+      "name": "虹龙洞",
+      "parent": "Y01",
+      "risk": [
+        "极高（缺氧、龙珠矿毒、百百世领地）"
+      ],
+      "kind": "洞窟",
+      "action": "打听矿藏和入洞条件",
+      "people": [
+        "姬虫百百世"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-26"
+      ],
+      "pins": [
+        [
+          "mountain-v1",
+          952,
+          352
+        ]
+      ]
+    },
+    "Y12": {
+      "name": "索道",
+      "parent": "Y01",
+      "risk": [],
+      "kind": "载具",
+      "action": "问班次、费用与停运情况",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "mountain-v1",
+          757,
+          557
+        ]
+      ]
+    },
+    "Y13": {
+      "name": "风神之湖",
+      "parent": "Y01",
+      "risk": [
+        "中（对人类信徒相对友善，但山路难行）"
+      ],
+      "kind": "水域",
+      "action": "远望湖中御柱",
+      "people": [
+        "八坂神奈子",
+        "洩矢诹访子",
+        "东风谷早苗"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-22"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          1010,
+          133
+        ],
+        [
+          "mountain-v1",
+          618,
+          200
+        ]
+      ]
+    },
+    "Y14": {
+      "name": "守矢神社",
+      "parent": "Y01",
+      "risk": [
+        "中（对人类信徒相对友善，但山路难行）"
+      ],
+      "kind": "建筑",
+      "action": "参拜并请教山上的风俗",
+      "people": [
+        "东风谷早苗",
+        "八坂神奈子",
+        "洩矢诹访子"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-22"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          949,
+          97
+        ],
+        [
+          "mountain-v1",
+          465,
+          143
+        ]
+      ]
+    },
+    "Y15": {
+      "name": "守矢神社绘马廊",
+      "parent": "Y14",
+      "risk": [],
+      "kind": "设施",
+      "action": "写一块绘马寄托心愿",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "walks-v1",
+          676,
+          420
+        ]
+      ]
+    },
+    "Y16": {
+      "name": "华扇的修行所",
+      "parent": null,
+      "risk": [],
+      "kind": "私宅",
+      "action": "请主人指引进入仙界",
+      "people": [
+        "茨木华扇"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "summit-v1",
+          485,
+          593
+        ]
+      ]
+    },
+    "Y17": {
+      "name": "月虹市场",
+      "parent": null,
+      "risk": [],
+      "kind": "事件",
+      "action": "等待月虹和交易条件",
+      "people": [
+        "天弓千亦"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "summit-v1",
+          511,
+          163
+        ]
+      ]
+    },
+    "Y18": {
+      "name": "山麓圣域",
+      "parent": null,
+      "risk": [
+        "极高（不可踏足之地，外人止步）"
+      ],
+      "kind": "区域",
+      "action": "观察古神社遗迹",
+      "people": [
+        "尘塚姥芽",
+        "封兽魑魅",
+        "孙美天",
+        "坂田合欢",
+        "道神驯子"
+      ],
+      "aliases": [
+        "圣域",
+        "圣域森林"
+      ],
+      "loc": [
+        "LOC-43"
+      ],
+      "pins": [
+        [
+          "sanctum-v1",
+          524,
+          229
+        ]
+      ]
+    },
+    "Y19": {
+      "name": "浅间净秽山",
+      "parent": "Y18",
+      "risk": [
+        "极高（月之都核心设施，严禁进入）"
+      ],
+      "kind": "遗址",
+      "action": "调查地下结构，先确认入口",
+      "people": [
+        "维缦·浅间",
+        "绵月丰姬",
+        "磐永阿梨夜",
+        "渡里贝子"
+      ],
+      "aliases": [
+        "地底金字塔"
+      ],
+      "loc": [
+        "LOC-44"
+      ],
+      "pins": [
+        [
+          "sanctum-v1",
+          494,
+          716
+        ]
+      ]
+    },
+    "Y20": {
+      "name": "山麓圣域化石洞",
+      "parent": "Y18",
+      "risk": [],
+      "kind": "洞窟",
+      "action": "远观化石森林与污染痕迹",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "sanctum-v1",
+          736,
+          1301
+        ]
+      ]
+    },
+    "H01": {
+      "name": "玄云海",
+      "parent": null,
+      "risk": [],
+      "kind": "空域",
+      "action": "留意异常云色与预警",
+      "people": [
+        "永江衣玖"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "heaven-v1",
+          215,
+          1273
+        ]
+      ]
+    },
+    "H02": {
+      "name": "天界",
+      "parent": null,
+      "risk": [
+        "高（一般地上人无法抵达）"
+      ],
+      "kind": "异界",
+      "action": "确认天人接引与本局时点",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-35"
+      ],
+      "pins": [
+        [
+          "heaven-v1",
+          311,
+          621
+        ]
+      ]
+    },
+    "H03": {
+      "name": "有顶天",
+      "parent": "H02",
+      "risk": [
+        "高（一般地上人无法抵达）"
+      ],
+      "kind": "区域",
+      "action": "赏桃花，打听天子的近况",
+      "people": [
+        "比那名居天子"
+      ],
+      "aliases": [
+        "云顶天",
+        "桃林"
+      ],
+      "loc": [
+        "LOC-35"
+      ],
+      "pins": [
+        [
+          "heaven-v1",
+          696,
+          385
+        ]
+      ]
+    },
+    "N01": {
+      "name": "再思之道",
+      "parent": null,
+      "risk": [
+        "极高（生者极易寻死或遇毒花）"
+      ],
+      "kind": "道路",
+      "action": "观察路旁花色和旧物",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-31"
+      ],
+      "pins": [
+        [
+          "landscape-v2",
+          1413,
+          656
+        ],
+        [
+          "muenzuka-v1",
+          516,
+          634
+        ]
+      ]
+    },
+    "N02": {
+      "name": "无缘塚",
+      "parent": null,
+      "risk": [
+        "高（与外界、冥界接壤的结界稀薄处）"
+      ],
+      "kind": "区域",
+      "action": "祭奠无名者，辨认外界遗物",
+      "people": [
+        "娜兹玲"
+      ],
+      "aliases": [
+        "无缘冢"
+      ],
+      "loc": [
+        "LOC-42"
+      ],
+      "pins": [
+        [
+          "muenzuka-v1",
+          1220,
+          274
+        ]
+      ]
+    },
+    "N03": {
+      "name": "中有之道",
+      "parent": null,
+      "risk": [
+        "极高（生者极易寻死或遇毒花）"
+      ],
+      "kind": "道路",
+      "action": "沿摊铺打听渡船",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-31"
+      ],
+      "pins": [
+        [
+          "higan-v1",
+          296,
+          531
+        ]
+      ]
+    },
+    "N04": {
+      "name": "三途河渡口",
+      "parent": "N05",
+      "risk": [],
+      "kind": "入口",
+      "action": "先询问摆渡资格和船资",
+      "people": [
+        "小野塚小町"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "landscape-v2",
+          1610,
+          708
+        ],
+        [
+          "higan-v1",
+          742,
+          638
+        ]
+      ]
+    },
+    "N05": {
+      "name": "三途河",
+      "parent": null,
+      "risk": [
+        "极高（河水毫无浮力、绝灭龙栖息）"
+      ],
+      "kind": "水域",
+      "action": "听船夫讲渡河规矩",
+      "people": [
+        "小野塚小町"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-32"
+      ],
+      "pins": [
+        [
+          "higan-v1",
+          1107,
+          487
+        ]
+      ]
+    },
+    "N06": {
+      "name": "彼岸",
+      "parent": null,
+      "risk": [
+        "不对外开放（死后审判之地）"
+      ],
+      "kind": "异界",
+      "action": "了解彼岸的审判秩序",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-33"
+      ],
+      "pins": [
+        [
+          "higan-v1",
+          1325,
+          288
+        ]
+      ]
+    },
+    "N07": {
+      "name": "是非曲直厅",
+      "parent": "N06",
+      "risk": [
+        "不对外开放（死后审判之地）"
+      ],
+      "kind": "建筑",
+      "action": "向接待者询问办事流程",
+      "people": [
+        "四季映姬·夜摩仙那度"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-33"
+      ],
+      "pins": [
+        [
+          "higan-v1",
+          1458,
+          190
+        ]
+      ]
+    },
+    "N08": {
+      "name": "彼岸审判厅",
+      "parent": "N07",
+      "risk": [],
+      "kind": "房间",
+      "action": "等候传唤，图上仅示建筑方位",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "higan-v1",
+          1562,
+          213
+        ]
+      ]
+    },
+    "N09": {
+      "name": "幽明结界",
+      "parent": null,
+      "risk": [],
+      "kind": "边界",
+      "action": "确认结界状态",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakugyokurou-v1",
+          510,
+          1270
+        ]
+      ]
+    },
+    "N10": {
+      "name": "冥界",
+      "parent": null,
+      "risk": [
+        "中（对生者需穿越大结界，但主人好客）"
+      ],
+      "kind": "异界",
+      "action": "询问通往白玉楼的长阶",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-34"
+      ],
+      "pins": [
+        [
+          "hakugyokurou-v1",
+          250,
+          976
+        ]
+      ]
+    },
+    "N11": {
+      "name": "白玉楼庭园",
+      "parent": "N12",
+      "risk": [],
+      "kind": "区域",
+      "action": "问候庭师，欣赏庭景",
+      "people": [
+        "魂魄妖梦"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakugyokurou-v1",
+          472,
+          644
+        ]
+      ]
+    },
+    "N12": {
+      "name": "白玉楼",
+      "parent": "N10",
+      "risk": [
+        "中（对生者需穿越大结界，但主人好客）"
+      ],
+      "kind": "建筑",
+      "action": "递上拜帖",
+      "people": [
+        "西行寺幽幽子"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-34"
+      ],
+      "pins": [
+        [
+          "hakugyokurou-v1",
+          567,
+          374
+        ]
+      ]
+    },
+    "N13": {
+      "name": "白玉楼厨房",
+      "parent": "N12",
+      "risk": [],
+      "kind": "房间",
+      "action": "询问备餐需要什么",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakugyokurou-v1",
+          934,
+          354
+        ]
+      ]
+    },
+    "N14": {
+      "name": "西行妖",
+      "parent": "N11",
+      "risk": [],
+      "kind": "地标",
+      "action": "远观封印，勿触碰",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "hakugyokurou-v1",
+          786,
+          179
+        ]
+      ]
+    },
+    "U01": {
+      "name": "幻想风穴",
+      "parent": null,
+      "risk": [],
+      "kind": "入口",
+      "action": "确认下行通道",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "old-hell-v1",
+          106,
+          128
+        ]
+      ]
+    },
+    "U02": {
+      "name": "阻绝人迹之桥",
+      "parent": "U03",
+      "risk": [],
+      "kind": "道路",
+      "action": "过桥前问路",
+      "people": [
+        "水桥帕露西"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "old-hell-v1",
+          238,
+          299
+        ]
+      ]
+    },
+    "U03": {
+      "name": "旧地狱",
+      "parent": null,
+      "risk": [
+        "极高（地上与地底有互不干涉契约）"
+      ],
+      "kind": "异界",
+      "action": "打听旧都风俗",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-28"
+      ],
+      "pins": [
+        [
+          "geyser-v1",
+          302,
+          782
+        ]
+      ]
+    },
+    "U04": {
+      "name": "旧都",
+      "parent": "U03",
+      "risk": [
+        "极高（地上与地底有互不干涉契约）"
+      ],
+      "kind": "聚落",
+      "action": "询问当地规矩",
+      "people": [
+        "星熊勇仪"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-28"
+      ],
+      "pins": [
+        [
+          "old-hell-v1",
+          541,
+          281
+        ]
+      ]
+    },
+    "U05": {
+      "name": "旧地狱街道",
+      "parent": "U04",
+      "risk": [],
+      "kind": "街区",
+      "action": "找酒馆歇脚",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "old-hell-v1",
+          887,
+          447
+        ]
+      ]
+    },
+    "U06": {
+      "name": "旧地狱公共澡堂",
+      "parent": "U04",
+      "risk": [],
+      "kind": "店铺",
+      "action": "询问浴资与开放时间",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "old-hell-v1",
+          535,
+          574
+        ]
+      ]
+    },
+    "U07": {
+      "name": "地灵殿中庭",
+      "parent": "U08",
+      "risk": [],
+      "kind": "区域",
+      "action": "在庭前等候通报",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "old-hell-v1",
+          1286,
+          251
+        ]
+      ]
+    },
+    "U08": {
+      "name": "地灵殿",
+      "parent": "U03",
+      "risk": [
+        "极高"
+      ],
+      "kind": "建筑",
+      "action": "请求会面",
+      "people": [
+        "古明地觉",
+        "古明地恋"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-29"
+      ],
+      "pins": [
+        [
+          "old-hell-v1",
+          1291,
+          145
+        ]
+      ]
+    },
+    "U09": {
+      "name": "地灵殿花厅",
+      "parent": "U08",
+      "risk": [],
+      "kind": "房间",
+      "action": "在主人邀请下喝茶",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "interiors-v1",
+          869,
+          463
+        ]
+      ]
+    },
+    "U10": {
+      "name": "灼热地狱遗址",
+      "parent": "U03",
+      "risk": [
+        "极高（超高温与怨灵聚集）"
+      ],
+      "kind": "遗址",
+      "action": "询问隔热和通行要求",
+      "people": [
+        "火焰猫燐"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-30"
+      ],
+      "pins": [
+        [
+          "old-hell-v1",
+          810,
+          946
+        ]
+      ]
+    },
+    "U11": {
+      "name": "地底核融合炉",
+      "parent": "U10",
+      "risk": [],
+      "kind": "设施",
+      "action": "在许可范围旁观运行",
+      "people": [
+        "灵乌路空"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "old-hell-v1",
+          1326,
+          621
+        ],
+        [
+          "geyser-v1",
+          682,
+          669
+        ]
+      ]
+    },
+    "U12": {
+      "name": "间歇泉地下中心",
+      "parent": null,
+      "risk": [],
+      "kind": "设施",
+      "action": "询问升降设施开放情况",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "geyser-v1",
+          905,
+          352
+        ]
+      ]
+    },
+    "U13": {
+      "name": "沉愁地狱",
+      "parent": null,
+      "risk": [
+        "极高（诅咒之血的黑水之海）"
+      ],
+      "kind": "区域",
+      "action": "从远处确认油池状态",
+      "people": [
+        "饕餮尤魔"
+      ],
+      "aliases": [
+        "旧血池地狱"
+      ],
+      "loc": [
+        "LOC-45"
+      ],
+      "pins": [
+        [
+          "geyser-v1",
+          518,
+          1305
+        ]
+      ]
+    },
+    "A01": {
+      "name": "畜生界",
+      "parent": null,
+      "risk": [
+        "极高（弱肉强食的地狱势力战场）"
+      ],
+      "kind": "异界",
+      "action": "了解组织势力范围",
+      "people": [
+        "吉吊八千慧",
+        "骊驹早鬼"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-39"
+      ],
+      "pins": [
+        [
+          "animal-v1",
+          359,
+          286
+        ]
+      ]
+    },
+    "A02": {
+      "name": "灵长园",
+      "parent": "A01",
+      "risk": [
+        "极高（弱肉强食的地狱势力战场）"
+      ],
+      "kind": "区域",
+      "action": "询问埴轮与工艺",
+      "people": [
+        "埴安神袿姬",
+        "杖刀偶磨弓"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-39"
+      ],
+      "pins": [
+        [
+          "animal-v1",
+          883,
+          316
+        ]
+      ]
+    },
+    "A03": {
+      "name": "后户之国",
+      "parent": null,
+      "risk": [
+        "极高（仅能从万物背后门扉进入）"
+      ],
+      "kind": "异界",
+      "action": "询问门的去向，不随便开启",
+      "people": [
+        "摩多罗隐岐奈",
+        "丁礼田舞",
+        "尔子田里乃"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-40"
+      ],
+      "pins": [
+        [
+          "hidden-v1",
+          751,
+          441
+        ]
+      ]
+    },
+    "A04": {
+      "name": "梦世界",
+      "parent": null,
+      "risk": [
+        "极高（易迷失自我、接触真实梦魂）"
+      ],
+      "kind": "异界",
+      "action": "请梦境引路人辨认通道",
+      "people": [
+        "哆来咪·苏伊特"
+      ],
+      "aliases": [
+        "梦境世界",
+        "第四槐安通道"
+      ],
+      "loc": [
+        "LOC-37"
+      ],
+      "pins": [
+        [
+          "dreamway-v1",
+          639,
+          374
+        ]
+      ]
+    },
+    "A05": {
+      "name": "梦世界倒影车站",
+      "parent": "A04",
+      "risk": [],
+      "kind": "设施",
+      "action": "观察倒影和钟面",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "dreamway-v1",
+          1274,
+          628
+        ]
+      ]
+    },
+    "A06": {
+      "name": "辉针城",
+      "parent": null,
+      "risk": [],
+      "kind": "建筑",
+      "action": "先辨别城堡朝向",
+      "people": [
+        "鬼人正邪"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "castle-v1",
+          528,
+          393
+        ]
+      ]
+    },
+    "A07": {
+      "name": "辉针城天守阁",
+      "parent": "A06",
+      "risk": [],
+      "kind": "房间",
+      "action": "确认天守阁的上下方向",
+      "people": [
+        "少名针妙丸"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "castle-v1",
+          519,
+          793
+        ]
+      ]
+    },
+    "A08": {
+      "name": "辉针城小人藏书间",
+      "parent": "A06",
+      "risk": [],
+      "kind": "房间",
+      "action": "获邀后阅读小人书册",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "interiors-v1",
+          1459,
+          521
+        ]
+      ]
+    },
+    "Q01": {
+      "name": "月都境界",
+      "parent": null,
+      "risk": [],
+      "kind": "边界",
+      "action": "等待引路和准入确认",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "lunar-v2",
+          1553,
+          173
+        ]
+      ]
+    },
+    "Q02": {
+      "name": "月之都",
+      "parent": null,
+      "risk": [
+        "极高（禁止地上污秽入内）"
+      ],
+      "kind": "异界",
+      "action": "了解当地禁忌与礼仪",
+      "people": [
+        "绵月依姬",
+        "绵月丰姬",
+        "稀神探女"
+      ],
+      "aliases": [
+        "月都"
+      ],
+      "loc": [
+        "LOC-38"
+      ],
+      "pins": [
+        [
+          "lunar-v2",
+          847,
+          135
+        ]
+      ]
+    },
+    "Q03": {
+      "name": "月都观星塔",
+      "parent": "Q02",
+      "risk": [],
+      "kind": "设施",
+      "action": "观察浑天仪",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "lunar-v2",
+          222,
+          482
+        ]
+      ]
+    },
+    "Q04": {
+      "name": "月都月兔营舍",
+      "parent": "Q02",
+      "risk": [],
+      "kind": "建筑",
+      "action": "在营外询问值勤安排",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "lunar-v2",
+          1371,
+          594
+        ]
+      ]
+    },
+    "M01": {
+      "name": "魔界入口",
+      "parent": null,
+      "risk": [
+        "中高（守门人驻守，魔界瘴气与魔物出没边界）"
+      ],
+      "kind": "边界",
+      "action": "说明来意，等候守门答复",
+      "people": [
+        "萨拉"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-46"
+      ],
+      "pins": [
+        [
+          "hakurei-v1",
+          856,
+          143
+        ],
+        [
+          "makai-v1",
+          197,
+          667
+        ],
+        [
+          "makai-gate-v1",
+          503,
+          1161
+        ]
+      ]
+    },
+    "M02": {
+      "name": "魔空间",
+      "parent": "R01",
+      "risk": [
+        "中高（异界过渡空域，魔法浓度升高）"
+      ],
+      "kind": "空域",
+      "action": "确认方向与落脚点",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-47"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          663,
+          748
+        ],
+        [
+          "makai-gate-v1",
+          534,
+          419
+        ]
+      ]
+    },
+    "M03": {
+      "name": "魔界都市",
+      "parent": "R01",
+      "risk": [
+        "未明确（关卡交锋不能代表日常街区风险）"
+      ],
+      "kind": "聚落",
+      "action": "询问住宿与货币",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-48"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          975,
+          451
+        ],
+        [
+          "makai-gate-v1",
+          770,
+          82
+        ],
+        [
+          "makai-ice-v1",
+          87,
+          895
+        ]
+      ]
+    },
+    "M04": {
+      "name": "门前迎宾街",
+      "parent": "M03",
+      "risk": [],
+      "kind": "街区",
+      "action": "打听旅店和向导",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-city-v1",
+          756,
+          828
+        ]
+      ]
+    },
+    "M05": {
+      "name": "魔导书与工坊区",
+      "parent": "M03",
+      "risk": [],
+      "kind": "街区",
+      "action": "询问委托和材料",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-city-v1",
+          191,
+          345
+        ]
+      ]
+    },
+    "M06": {
+      "name": "中央暗夜市集",
+      "parent": "M03",
+      "risk": [],
+      "kind": "街区",
+      "action": "比较特产与寄售价",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-city-v1",
+          758,
+          427
+        ]
+      ]
+    },
+    "M07": {
+      "name": "水晶高塔住宅区",
+      "parent": "M03",
+      "risk": [],
+      "kind": "街区",
+      "action": "打听长租宅邸",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-city-v1",
+          594,
+          144
+        ]
+      ]
+    },
+    "M08": {
+      "name": "冰雪世界",
+      "parent": "R01",
+      "risk": [
+        "高（极寒环境与强力魔法使出没）"
+      ],
+      "kind": "区域",
+      "action": "确认防寒、向导和回程",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-49"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          751,
+          239
+        ],
+        [
+          "makai-ice-v1",
+          794,
+          467
+        ]
+      ]
+    },
+    "M09": {
+      "name": "万魔殿",
+      "parent": "R01",
+      "risk": [
+        "极高（魔界之神居所，高阶女仆与神格坐镇）"
+      ],
+      "kind": "建筑",
+      "action": "递交拜访请求",
+      "people": [
+        "神绮",
+        "梦子"
+      ],
+      "aliases": [],
+      "loc": [
+        "LOC-50"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          890,
+          99
+        ],
+        [
+          "makai-ice-v1",
+          1314,
+          118
+        ]
+      ]
+    },
+    "M10": {
+      "name": "迎宾庭院",
+      "parent": "M09",
+      "risk": [],
+      "kind": "区域",
+      "action": "在庭院候见",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          764,
+          908
+        ]
+      ]
+    },
+    "M11": {
+      "name": "水晶大厅",
+      "parent": "M09",
+      "risk": [],
+      "kind": "房间",
+      "action": "等待引见",
+      "people": [
+        "梦子"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          772,
+          741
+        ]
+      ]
+    },
+    "M12": {
+      "name": "宝座间",
+      "parent": "M09",
+      "risk": [],
+      "kind": "房间",
+      "action": "获准后觐见",
+      "people": [
+        "神绮"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          774,
+          598
+        ]
+      ]
+    },
+    "M13": {
+      "name": "藏书回廊",
+      "parent": "M09",
+      "risk": [],
+      "kind": "房间",
+      "action": "询问借阅规矩",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          241,
+          621
+        ]
+      ]
+    },
+    "M14": {
+      "name": "梦子的事务室",
+      "parent": "M09",
+      "risk": [],
+      "kind": "房间",
+      "action": "预约会面",
+      "people": [
+        "梦子"
+      ],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          1285,
+          664
+        ]
+      ]
+    },
+    "M15": {
+      "name": "家常茶室",
+      "parent": "M09",
+      "risk": [],
+      "kind": "房间",
+      "action": "应邀喝茶",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          610,
+          367
+        ]
+      ]
+    },
+    "M16": {
+      "name": "神绮的寝室",
+      "parent": "M09",
+      "risk": [],
+      "kind": "私室",
+      "action": "先征得本人明确邀请",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          918,
+          364
+        ]
+      ]
+    },
+    "M17": {
+      "name": "梦子的卧室",
+      "parent": "M09",
+      "risk": [],
+      "kind": "私室",
+      "action": "先征得本人明确邀请",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          1211,
+          367
+        ]
+      ]
+    },
+    "M18": {
+      "name": "爱丽丝的旧房间",
+      "parent": "M09",
+      "risk": [],
+      "kind": "私室",
+      "action": "询问旧物的来历和参观许可",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": [
+        [
+          "makai-palace-v1",
+          278,
+          366
+        ]
+      ]
+    },
+    "M19": {
+      "name": "仙境",
+      "parent": "R01",
+      "risk": [
+        "极高（魔导书魔力爆发区域）"
+      ],
+      "kind": "区域",
+      "action": "寻找魔导书和棋盘线索",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-51"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          192,
+          150
+        ],
+        [
+          "makai-wonder-v1",
+          471,
+          228
+        ]
+      ]
+    },
+    "M20": {
+      "name": "魔界上空",
+      "parent": "R01",
+      "risk": [
+        "高（浓厚有毒瘴气，普通人难以通行）"
+      ],
+      "kind": "空域",
+      "action": "查阅宝船的航行记录",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-53"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          1620,
+          326
+        ],
+        [
+          "makai-hokkai-v1",
+          684,
+          166
+        ]
+      ]
+    },
+    "M21": {
+      "name": "法界",
+      "parent": "R01",
+      "risk": [
+        "解封后未明确"
+      ],
+      "kind": "遗址",
+      "action": "查询封印解除后的记载",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-52"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          1609,
+          624
+        ],
+        [
+          "makai-hokkai-v1",
+          509,
+          795
+        ]
+      ]
+    },
+    "M22": {
+      "name": "维纳的废墟",
+      "parent": "R01",
+      "risk": [
+        "高（古老魔界遗迹，恶魔出没）"
+      ],
+      "kind": "遗址",
+      "action": "参考古代路线，确认遗迹方位",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-54"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          114,
+          328
+        ],
+        [
+          "makai-wonder-v1",
+          1178,
+          574
+        ]
+      ]
+    },
+    "M23": {
+      "name": "堕落神殿",
+      "parent": "R01",
+      "risk": [
+        "极高（按旧作关卡表现估计）"
+      ],
+      "kind": "遗址",
+      "action": "远观神殿的残柱",
+      "people": [],
+      "aliases": [],
+      "loc": [
+        "LOC-55"
+      ],
+      "pins": [
+        [
+          "makai-v1",
+          302,
+          327
+        ],
+        [
+          "makai-wonder-v1",
+          1574,
+          192
+        ]
+      ]
+    },
+    "R01": {
+      "name": "魔界",
+      "parent": null,
+      "kind": "分区",
+      "action": "查阅各段门路",
+      "people": [],
+      "aliases": [],
+      "loc": [],
+      "pins": []
+    }
+  },
+  "edges": [
+    {
+      "start": "V01",
+      "end": "V02",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V02",
+      "end": "V03",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V02",
+      "end": "V05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "V04",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "V05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "V06",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V06",
+      "end": "V08",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "V08",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V08",
+      "end": "V09",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V08",
+      "end": "V10",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V04",
+      "end": "V05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留意营业时段",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "V07",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "私宅需要通报",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "V01",
+      "end": "S01",
+      "both": true,
+      "mode": "步行",
+      "source": "神社",
+      "note": "兽道有妖怪，入夜慎行",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "夜间"
+      ]
+    },
+    {
+      "start": "S01",
+      "end": "S02",
+      "both": true,
+      "mode": "步行",
+      "source": "神社",
+      "note": "兽道有妖怪，入夜慎行",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "S02",
+      "end": "S03",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留在公开参拜区域",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "S02",
+      "end": "S05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留在公开参拜区域",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "S02",
+      "end": "S06",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留在公开参拜区域",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "S05",
+      "end": "S07",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "留在公开参拜区域",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "S03",
+      "end": "S04",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "经主人同意",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "S05",
+      "end": "S08",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "经主人同意",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "V01",
+      "end": "S09",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "小径为浮生独立地点",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "S09",
+      "end": "S10",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "小径为浮生独立地点",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "T02",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先在山门问路",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "T02",
+      "end": "T01",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先在山门问路",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "T01",
+      "end": "T03",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先在山门问路",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "T01",
+      "end": "T04",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先在山门问路",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "T01",
+      "end": "T05",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "斋堂用餐需询问",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "T01",
+      "end": "T06",
+      "both": false,
+      "mode": "线索",
+      "source": "神庙",
+      "note": "船为历史形态，先确认本局是否可用",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "T03",
+      "end": "T08",
+      "both": false,
+      "mode": "史迹",
+      "source": "神庙",
+      "note": "复活事件中的旧址，不保证如今能走",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "T08",
+      "end": "T07",
+      "both": false,
+      "mode": "史迹",
+      "source": "神庙",
+      "note": "复活事件中的旧址，不保证如今能走",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "T07",
+      "end": "T09",
+      "both": false,
+      "mode": "线索",
+      "source": "神庙",
+      "note": "旧址与仙界道场没有已证实的直通路",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "T09",
+      "both": false,
+      "mode": "跨界",
+      "source": "设想",
+      "note": "需仙界主人指引",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "V01",
+      "end": "F02",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "向西找林口旧物店",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F02",
+      "end": "F01",
+      "both": true,
+      "mode": "步行",
+      "source": "林口",
+      "note": "沿林缘入林，注意瘴气",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F01",
+      "end": "F03",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "需要向导或熟路，先到门外",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F01",
+      "end": "F04",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "需要向导或熟路，先到门外",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F01",
+      "end": "F05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "需要向导或熟路，先到门外",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F01",
+      "end": "F06",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "需要向导或熟路，先到门外",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F06",
+      "end": "F07",
+      "both": false,
+      "mode": "线索",
+      "source": "设想",
+      "note": "废洋馆位置存在冲突，先查旧图",
+      "evidence": "同人推演",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "L01",
+      "end": "F07",
+      "both": false,
+      "mode": "线索",
+      "source": "设想",
+      "note": "废洋馆位置存在冲突，先查旧图",
+      "evidence": "同人推演",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "F08",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "按村民指路走田埂",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "F09",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "丘上有毒，止步外围",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y01",
+      "end": "F10",
+      "both": false,
+      "mode": "线索",
+      "source": "林间",
+      "note": "迷途偶遇，无法指定前往",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "F11",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "当心林中幻象",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F11",
+      "end": "F12",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "当心林中幻象",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "L01",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "只沿能看清的岸线走",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F02",
+      "end": "L01",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "只沿能看清的岸线走",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "L01",
+      "end": "L02",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "只沿能看清的岸线走",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "L01",
+      "end": "L04",
+      "both": true,
+      "mode": "步行",
+      "source": "湖畔",
+      "note": "仅到馆外，浓雾时停步",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "L04",
+      "end": "L05",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "先请门卫通报",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "L05",
+      "end": "L06",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "入内需获额外允许",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "L06",
+      "end": "L07",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "入内需获额外允许",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "L05",
+      "end": "L08",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "入内需获额外允许",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "L05",
+      "end": "L09",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "入内需获额外允许",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "L01",
+      "end": "L03",
+      "both": false,
+      "mode": "线索",
+      "source": "设想",
+      "note": "只能先在岸上打听，未设潜水路线",
+      "evidence": "同人推演",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "B01",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "从村边寻找竹林入口",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "B01",
+      "end": "B03",
+      "both": true,
+      "mode": "步行",
+      "source": "竹林",
+      "note": "需熟悉竹林的向导，抵达院门",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "B01",
+      "end": "B02",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "营地会迁移，须先确认位置",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "B03",
+      "end": "B04",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "先挂号或获得邀请",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "B03",
+      "end": "B05",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "先挂号或获得邀请",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "B03",
+      "end": "B06",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "先挂号或获得邀请",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "V01",
+      "end": "Y01",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "从村外到山脚",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "L01",
+      "end": "Y01",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "从村外到山脚",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y01",
+      "end": "Y02",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "询问山路和封山情况",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y02",
+      "end": "Y03",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "询问山路和封山情况",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y03",
+      "end": "Y05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "询问山路和封山情况",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y03",
+      "end": "Y06",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "询问山路和封山情况",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y06",
+      "end": "Y07",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "询问山路和封山情况",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y01",
+      "end": "Y12",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "询问山路和封山情况",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y03",
+      "end": "Y04",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "工坊需要接待许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "Y07",
+      "end": "Y10",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "天狗警戒区，须先获放行",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y10",
+      "end": "Y08",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "天狗警戒区，须先获放行",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y08",
+      "end": "Y13",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "天狗警戒区，须先获放行",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y13",
+      "end": "Y14",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "天狗警戒区，须先获放行",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y08",
+      "end": "Y09",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "请提前预约",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "Y08",
+      "end": "Y11",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "矿洞需专门许可和防护",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "Y12",
+      "end": "Y14",
+      "both": true,
+      "mode": "索道",
+      "source": "设想",
+      "note": "确认开行、班次和票价",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "Y14",
+      "end": "Y15",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "参拜区开放时",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y01",
+      "end": "Y16",
+      "both": false,
+      "mode": "跨界",
+      "source": "山间",
+      "note": "华扇引导进入仙界，不是普通山路",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "V01",
+      "end": "Y14",
+      "both": true,
+      "mode": "飞行",
+      "source": "设想",
+      "note": "仅作飞行设想，需山中许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "Y14",
+      "end": "Y17",
+      "both": false,
+      "mode": "飞行",
+      "source": "月虹",
+      "note": "仅在月虹出现及交易开放时",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "Y01",
+      "end": "Y18",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "只到圣域外围",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y18",
+      "end": "Y19",
+      "both": false,
+      "mode": "史迹",
+      "source": "圣域",
+      "note": "关卡探索次序，入口和通行待确认",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "Y19",
+      "end": "Y20",
+      "both": false,
+      "mode": "史迹",
+      "source": "圣域",
+      "note": "关卡探索次序，入口和通行待确认",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "Y13",
+      "end": "H01",
+      "both": false,
+      "mode": "飞行",
+      "source": "天界",
+      "note": "从山顶升空，绯云和雷暴时停止",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "H01",
+      "end": "H02",
+      "both": false,
+      "mode": "飞行",
+      "source": "天界",
+      "note": "需确认穿云能力和天界准入",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "H02",
+      "end": "H03",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "由天人引路，不预设天子在场",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "F06",
+      "end": "N01",
+      "both": true,
+      "mode": "步行",
+      "source": "无缘",
+      "note": "林深处沿花路走",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "N01",
+      "end": "N02",
+      "both": true,
+      "mode": "步行",
+      "source": "无缘",
+      "note": "林深处沿花路走",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y01",
+      "end": "N03",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "询问山背的路口",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "N03",
+      "end": "N04",
+      "both": true,
+      "mode": "步行",
+      "source": "中有",
+      "note": "顺摊铺寻找摆渡处",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "N04",
+      "end": "N05",
+      "both": false,
+      "mode": "渡船",
+      "source": "渡河",
+      "note": "先确认身份、船资和船夫同意，返程不明",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "N05",
+      "end": "N06",
+      "both": false,
+      "mode": "渡船",
+      "source": "渡河",
+      "note": "先确认身份、船资和船夫同意，返程不明",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "N06",
+      "end": "N07",
+      "both": false,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "仅限获准或被传唤时",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "N07",
+      "end": "N08",
+      "both": false,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "仅限获准或被传唤时",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "V01",
+      "end": "N09",
+      "both": false,
+      "mode": "飞行",
+      "source": "设想",
+      "note": "先查结界方位和开放情况",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "N09",
+      "end": "N10",
+      "both": false,
+      "mode": "跨界",
+      "source": "冥界",
+      "note": "仅限结界可通过时",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "N10",
+      "end": "N11",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "沿长阶至庭前",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "N11",
+      "end": "N12",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需主人同意",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "N12",
+      "end": "N13",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需主人同意",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "N11",
+      "end": "N14",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需主人同意",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "Y01",
+      "end": "U01",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "山麓入口方位属试排",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U01",
+      "end": "U02",
+      "both": true,
+      "mode": "跨界",
+      "source": "设想",
+      "note": "需地底向导和通行许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "U02",
+      "end": "U03",
+      "both": true,
+      "mode": "跨界",
+      "source": "设想",
+      "note": "需地底向导和通行许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "U03",
+      "end": "U04",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先问当地规矩",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U04",
+      "end": "U05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先问当地规矩",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U05",
+      "end": "U06",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先问当地规矩",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U05",
+      "end": "U07",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先问当地规矩",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U07",
+      "end": "U08",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "地灵殿须通报",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "U08",
+      "end": "U09",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "地灵殿须通报",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "U08",
+      "end": "U10",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "需隔热防护和设施许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U10",
+      "end": "U11",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "需隔热防护和设施许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "Y01",
+      "end": "U12",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "需隔热防护和设施许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U12",
+      "end": "U11",
+      "both": true,
+      "mode": "升降梯",
+      "source": "地底",
+      "note": "确认电梯运行和使用许可",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "U10",
+      "end": "U13",
+      "both": false,
+      "mode": "线索",
+      "source": "地底",
+      "note": "油池与核炉未确认直通",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "N06",
+      "end": "A01",
+      "both": false,
+      "mode": "线索",
+      "source": "兽界",
+      "note": "需另查进入畜生界的条件",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "A01",
+      "end": "A02",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先确认当地势力态度",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "A03",
+      "both": false,
+      "mode": "线索",
+      "source": "后户",
+      "note": "门的位置和出口不固定",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "V01",
+      "end": "A04",
+      "both": false,
+      "mode": "跨界",
+      "source": "梦境",
+      "note": "仅在入梦并获引导后",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "A04",
+      "end": "A05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "仅存在于特定梦境",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "A04",
+      "end": "Q01",
+      "both": false,
+      "mode": "跨界",
+      "source": "梦境",
+      "note": "第四槐安通道需确认入口、出口和准入",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "L01",
+      "end": "A06",
+      "both": false,
+      "mode": "飞行",
+      "source": "逆城",
+      "note": "需确认异变时期及城堡位置",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "A06",
+      "end": "A07",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "当心重力方向变化",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "A07",
+      "end": "A08",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需要小人允许",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "Q01",
+      "end": "Q02",
+      "both": false,
+      "mode": "跨界",
+      "source": "设想",
+      "note": "月都境界须先通过审查",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "Q02",
+      "end": "Q03",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需当地许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "Q02",
+      "end": "Q04",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需当地许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "S05",
+      "end": "M01",
+      "both": true,
+      "mode": "步行",
+      "source": "魔界",
+      "note": "进入洞窟只到门前",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "M01",
+      "end": "M02",
+      "both": false,
+      "mode": "跨界",
+      "source": "魔界",
+      "note": "守门人放行后方可通过，返程另查",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "入口"
+      ]
+    },
+    {
+      "start": "M02",
+      "end": "M03",
+      "both": false,
+      "mode": "飞行",
+      "source": "魔界",
+      "note": "沿关卡顺序推演，需跨越虚空",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "M03",
+      "end": "M04",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "沿门前街入市",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "M04",
+      "end": "M06",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "沿门前街入市",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "M04",
+      "end": "M05",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "沿门前街入市",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "M05",
+      "end": "M06",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "沿门前街入市",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "M06",
+      "end": "M07",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "沿门前街入市",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "M03",
+      "end": "M08",
+      "both": false,
+      "mode": "飞行",
+      "source": "魔界",
+      "note": "确认防寒、向导和返程条件",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "M08",
+      "end": "M09",
+      "both": false,
+      "mode": "飞行",
+      "source": "魔界",
+      "note": "确认防寒、向导和返程条件",
+      "evidence": "原作线索",
+      "routable": true,
+      "constraints": [
+        "天气"
+      ]
+    },
+    {
+      "start": "M09",
+      "end": "M10",
+      "both": true,
+      "mode": "步行",
+      "source": "设想",
+      "note": "先到迎宾庭院",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": []
+    },
+    {
+      "start": "M10",
+      "end": "M11",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需引见与分区许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M11",
+      "end": "M12",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需引见与分区许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M11",
+      "end": "M13",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需引见与分区许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M11",
+      "end": "M14",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需引见与分区许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M11",
+      "end": "M15",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "需引见与分区许可",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M15",
+      "end": "M16",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "私室须房主明确邀请",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M15",
+      "end": "M17",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "私室须房主明确邀请",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M15",
+      "end": "M18",
+      "both": true,
+      "mode": "拜访",
+      "source": "设想",
+      "note": "私室须房主明确邀请",
+      "evidence": "同人推演",
+      "routable": true,
+      "constraints": [
+        "许可"
+      ]
+    },
+    {
+      "start": "M09",
+      "end": "M19",
+      "both": false,
+      "mode": "线索",
+      "source": "魔界",
+      "note": "仙境与宫殿的相对方位不明",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "T06",
+      "end": "M20",
+      "both": false,
+      "mode": "史迹",
+      "source": "魔界",
+      "note": "宝船旧航迹，不作常规交通",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "M20",
+      "end": "M21",
+      "both": false,
+      "mode": "史迹",
+      "source": "魔界",
+      "note": "宝船旧航迹，不作常规交通",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "S02",
+      "end": "M22",
+      "both": false,
+      "mode": "史迹",
+      "source": "魔界",
+      "note": "灵异传关卡顺序，中间关卡略去，非神社后山门",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    },
+    {
+      "start": "M22",
+      "end": "M23",
+      "both": false,
+      "mode": "史迹",
+      "source": "魔界",
+      "note": "灵异传关卡顺序，中间关卡略去，非神社后山门",
+      "evidence": "原作线索",
+      "routable": false,
+      "constraints": []
+    }
+  ],
+  "volumes": {
+    "landscape-v2": {
+      "title": "山水卷 02",
+      "width": 1774,
+      "height": 887
+    },
+    "village-v1": {
+      "title": "人间之里 · 街市卷 01",
+      "width": 1536,
+      "height": 1024
+    },
+    "mountain-v1": {
+      "title": "妖怪之山 · 云瀑卷 01",
+      "width": 1024,
+      "height": 1536
+    },
+    "forest-v1": {
+      "title": "魔法森林 · 暮灯卷 01",
+      "width": 1536,
+      "height": 1024
+    },
+    "scarlet-v1": {
+      "title": "红魔馆 · 绯月卷 01",
+      "width": 1536,
+      "height": 1024
+    },
+    "hakugyokurou-v1": {
+      "title": "白玉楼 · 幽樱卷 01",
+      "width": 1024,
+      "height": 1536
+    },
+    "old-hell-v1": {
+      "title": "旧地狱 · 地灵卷 01",
+      "width": 1536,
+      "height": 1024
+    },
+    "bamboo-v1": {
+      "title": "迷途竹林 · 月隐卷 01",
+      "width": 1536,
+      "height": 1024
+    },
+    "hakurei-v1": {
+      "title": "博丽神社 · 四境卷 01",
+      "width": 1024,
+      "height": 1536
+    },
+    "lunar-v2": {
+      "title": "月之都 · 琉璃卷 01",
+      "width": 1774,
+      "height": 887
+    },
+    "makai-v1": {
+      "title": "魔界全境 · 星流卷",
+      "width": 1774,
+      "height": 887
+    },
+    "makai-gate-v1": {
+      "title": "魔界入口 · 双扉卷",
+      "width": 1024,
+      "height": 1536
+    },
+    "makai-city-v1": {
+      "title": "魔界都市 · 夜市卷",
+      "width": 1536,
+      "height": 1024
+    },
+    "makai-ice-v1": {
+      "title": "冰雪世界 · 霜境卷",
+      "width": 1536,
+      "height": 1024
+    },
+    "makai-palace-v1": {
+      "title": "万魔殿 · 六翼卷",
+      "width": 1536,
+      "height": 1024
+    },
+    "makai-wonder-v1": {
+      "title": "仙境与遗迹 · 双景卷",
+      "width": 1774,
+      "height": 887
+    },
+    "makai-hokkai-v1": {
+      "title": "法界 · 残印卷",
+      "width": 1024,
+      "height": 1536
+    },
+    "heaven-v1": {
+      "title": "天界 · 有顶天",
+      "width": 1024,
+      "height": 1536
+    },
+    "higan-v1": {
+      "title": "中有之道 · 三途渡",
+      "width": 1774,
+      "height": 887
+    },
+    "muenzuka-v1": {
+      "title": "再思之道 · 无缘塚",
+      "width": 1536,
+      "height": 1024
+    },
+    "wildflowers-v1": {
+      "title": "太阳花田与无名之丘",
+      "width": 1774,
+      "height": 887
+    },
+    "animal-v1": {
+      "title": "畜生界 · 灵长园",
+      "width": 1774,
+      "height": 887
+    },
+    "hidden-v1": {
+      "title": "后户之国 · 四季门",
+      "width": 1536,
+      "height": 1024
+    },
+    "dreamway-v1": {
+      "title": "梦世界 · 槐安通道",
+      "width": 1536,
+      "height": 1024
+    },
+    "castle-v1": {
+      "title": "辉针城 · 逆悬天守",
+      "width": 1024,
+      "height": 1536
+    },
+    "sanctum-v1": {
+      "title": "圣域 · 浅间净秽山",
+      "width": 1024,
+      "height": 1536
+    },
+    "tao-v1": {
+      "title": "梦殿大祀庙与仙界道场",
+      "width": 1774,
+      "height": 887
+    },
+    "myouren-v1": {
+      "title": "命莲寺 · 晨钟",
+      "width": 1536,
+      "height": 1024
+    },
+    "geyser-v1": {
+      "title": "地狱谷与沉愁地狱",
+      "width": 1024,
+      "height": 1536
+    },
+    "mysticwood-v1": {
+      "title": "迷途之家与林间三景",
+      "width": 1774,
+      "height": 887
+    },
+    "summit-v1": {
+      "title": "妖怪之山 · 云外三景",
+      "width": 1024,
+      "height": 1536
+    },
+    "library-v1": {
+      "title": "红魔馆 · 地下藏书",
+      "width": 1536,
+      "height": 1024
+    },
+    "interiors-v1": {
+      "title": "浮生拾景 · 书与花",
+      "width": 1774,
+      "height": 887
+    },
+    "walks-v1": {
+      "title": "浮生拾景 · 小径到湖畔",
+      "width": 1774,
+      "height": 887
+    }
+  },
+  "sources": {
+    "设想": "../atlas/SOURCES.md",
+    "魔界": "../../makai/02_魔界地理与地图关系.md",
+    "神社": "https://thwiki.cc/东方求闻史纪/博丽神社",
+    "林口": "https://thwiki.cc/东方求闻史纪/森近霖之助",
+    "湖畔": "https://thwiki.cc/东方求闻史纪/红魔馆",
+    "竹林": "https://thwiki.cc/东方求闻史纪/永远亭",
+    "林间": "https://thwiki.cc/游戏对话:东方妖妖梦/博丽灵梦",
+    "天界": "https://thwiki.cc/玄云海",
+    "圣域": "https://thwiki.cc/游戏对话:东方锦上京/博丽灵梦（绿）",
+    "山间": "https://thwiki.cc/茨华仙邸",
+    "月虹": "https://thwiki.cc/游戏对话:东方虹龙洞/博丽灵梦",
+    "无缘": "https://thwiki.cc/东方求闻史纪/无缘塚",
+    "渡河": "https://thwiki.cc/东方求闻史纪/三途河",
+    "中有": "https://thwiki.cc/东方求闻史纪/中有之道",
+    "冥界": "https://thwiki.cc/东方求闻史纪/白玉楼",
+    "地底": "https://thwiki.cc/间歇泉",
+    "兽界": "https://thwiki.cc/畜生界",
+    "后户": "https://thwiki.cc/后户之国",
+    "梦境": "https://thwiki.cc/第四槐安通道",
+    "逆城": "https://thwiki.cc/东方辉针城",
+    "神庙": "https://thwiki.cc/神灵庙（场景）"
+  },
+  "aliases": {
+    "丁礼田舞": [
+      "Teireida Mai",
+      "丁礼田 舞"
+    ],
+    "上白泽慧音": [
+      "Kamishirasawa Keine",
+      "上白沢 慧音"
+    ],
+    "东风谷早苗": [
+      "Kochiya Sanae",
+      "Kotiya Sanae",
+      "東風谷 早苗"
+    ],
+    "丰聪耳神子": [
+      "Toyosatomimi no Miko",
+      "豊聡耳 神子"
+    ],
+    "二岩猯藏": [
+      "Futatsuiwa Mamizou",
+      "Futatuiwa Mamizou",
+      "Hutatsuiwa Mamizou",
+      "Hutatuiwa Mamizou",
+      "二ッ岩 マミゾウ"
+    ],
+    "云居一轮": [
+      "Kumoi Ichirin",
+      "雲居 一輪"
+    ],
+    "今泉影狼": [
+      "Imaizumi Kagerou",
+      "今泉 影狼"
+    ],
+    "八坂神奈子": [
+      "Yasaka Kanako",
+      "八坂 神奈子"
+    ],
+    "八意永琳": [
+      "Yagokoro Eirin",
+      "八意 永琳"
+    ],
+    "十六夜咲夜": [
+      "Izayoi Sakuya",
+      "十六夜 咲夜"
+    ],
+    "博丽灵梦": [
+      "Hakurei Reimu",
+      "博麗 霊夢"
+    ],
+    "古明地恋": [
+      "Komeiji Koishi",
+      "古明地 こいし"
+    ],
+    "古明地觉": [
+      "Komeiji Satori",
+      "古明地 さとり",
+      "古明地悟"
+    ],
+    "吉吊八千慧": [
+      "Kitcho Yachie",
+      "Kitchou Yachie",
+      "吉弔 八千慧"
+    ],
+    "哆来咪·苏伊特": [
+      "Doremy Sweet",
+      "ドレミー・スイート"
+    ],
+    "四季映姬·夜摩仙那度": [
+      "Shikieiki Yamaxanadu",
+      "四季映姫・ヤマザナドゥ",
+      "四季映姬·亚玛萨那度"
+    ],
+    "因幡帝": [
+      "Inaba Tei",
+      "Inaba Tewi",
+      "因幡 てゐ"
+    ],
+    "圣白莲": [
+      "Hijiri Byakuren",
+      "Hiziri Byakuren",
+      "聖 白蓮"
+    ],
+    "坂田合欢": [
+      "Sakata Nemuno",
+      "坂田 ネムノ",
+      "坂田合欢乃",
+      "坂田合欢野"
+    ],
+    "埴安神袿姬": [
+      "Haniyasushin Keiki",
+      "埴安神 袿姫"
+    ],
+    "多多良小伞": [
+      "Tatara Kogasa",
+      "多々良 小傘"
+    ],
+    "大妖精": [
+      "Daiyousei"
+    ],
+    "天弓千亦": [
+      "Tenkyu Chimata",
+      "天弓 千亦"
+    ],
+    "奥野田美宵": [
+      "Okunoda Miyoi",
+      "奥野田 美宵"
+    ],
+    "姬虫百百世": [
+      "Himemushi Momoyo",
+      "姫虫 百々世"
+    ],
+    "娜兹玲": [
+      "Nazrin",
+      "ナズーリン",
+      "娜兹琳",
+      "纳兹琳",
+      "纳兹铃"
+    ],
+    "孙美天": [
+      "Son Biten",
+      "孫 美天"
+    ],
+    "宫古芳香": [
+      "Miyako Yoshika",
+      "宮古 芳香"
+    ],
+    "寅丸星": [
+      "Toramaru Shou",
+      "寅丸 星"
+    ],
+    "封兽魑魅": [
+      "Houju Chimi",
+      "封獣 チミ"
+    ],
+    "封兽鵺": [
+      "Houjuu Nue",
+      "封獣 ぬえ"
+    ],
+    "射命丸文": [
+      "Shameimaru Aya",
+      "Syameimaru Aya",
+      "射命丸 文",
+      "文文"
+    ],
+    "小恶魔": [
+      "Koakuma",
+      "Little Devil",
+      "小悪魔"
+    ],
+    "小野塚小町": [
+      "Komachi Onoduka",
+      "Onozuka Komachi",
+      "小野冢小町",
+      "小野塚 小町"
+    ],
+    "少名针妙丸": [
+      "Sukuna Shinmyoumaru",
+      "少名 針妙丸"
+    ],
+    "尔子田里乃": [
+      "Nishida Satono",
+      "爾子田 里乃"
+    ],
+    "尘塚姥芽": [
+      "Chirizuka Ubame",
+      "塵塚 ウバメ"
+    ],
+    "山城高岭": [
+      "Yamashiro Takane",
+      "山城 たかね"
+    ],
+    "帕秋莉·诺蕾姬": [
+      "Patchouli Knowledge",
+      "パチュリー・ノーレッジ",
+      "帕裘莉·诺蕾姬",
+      "帕邱莉·诺蕾姬"
+    ],
+    "幽谷响子": [
+      "Kasodani Kyouko",
+      "幽谷 響子"
+    ],
+    "摩多罗隐岐奈": [
+      "Matara Okina",
+      "摩多羅 隠岐奈"
+    ],
+    "斯塔萨菲雅": [
+      "Star Sapphire",
+      "スターサファイア",
+      "斯塔萨菲亚",
+      "斯塔萨菲尔"
+    ],
+    "星熊勇仪": [
+      "Hoshiguma Yugi",
+      "星熊 勇儀"
+    ],
+    "本居小铃": [
+      "Motoori Kosuzu",
+      "本居 小鈴"
+    ],
+    "村纱水蜜": [
+      "Captain Murasa Minamitsu",
+      "Murasa Minamitu",
+      "村紗 水蜜"
+    ],
+    "杖刀偶磨弓": [
+      "Joutougu Mayumi",
+      "杖刀偶 磨弓"
+    ],
+    "桑尼米尔克": [
+      "Sunny Milk",
+      "サニーミルク",
+      "桑妮米尔克"
+    ],
+    "梅蒂欣·梅兰可莉": [
+      "Medicine Melancholy",
+      "メディスン・メランコリー",
+      "梅蒂馨·梅兰可莉"
+    ],
+    "梦子": [
+      "Yumeko",
+      "夢子"
+    ],
+    "森近霖之助": [
+      "Morichika Rinnosuke",
+      "森近 霖之助"
+    ],
+    "橙": [
+      "Chen"
+    ],
+    "比那名居天子": [
+      "Hinanawi Tenshi",
+      "比那名居 天子"
+    ],
+    "水桥帕露西": [
+      "Mizuhashi Parsee",
+      "水桥帕露希",
+      "水桥帕露茜",
+      "水橋 パルスィ"
+    ],
+    "永江衣玖": [
+      "Nagae Iku",
+      "永江 衣玖"
+    ],
+    "河城荷取": [
+      "Kawasiro Nitori",
+      "河城 にとり",
+      "河城似鸟"
+    ],
+    "洩矢诹访子": [
+      "Moriya Suwako",
+      "洩矢 諏訪子"
+    ],
+    "渡里贝子": [
+      "Watari Nina",
+      "渡里 ニナ",
+      "渡里妮娜"
+    ],
+    "火焰猫燐": [
+      "Kaenbyou Rin",
+      "火焔猫 燐",
+      "阿燐"
+    ],
+    "灵乌路空": [
+      "Reiuji Utsuho",
+      "Reiuzi Utuho",
+      "霊烏路 空"
+    ],
+    "爱丽丝·玛格特洛依德": [
+      "Alice Margatroid",
+      "アリス・マーガトロイド",
+      "爱丽丝·玛格特罗伊德",
+      "爱丽丝·玛格特罗依德"
+    ],
+    "物部布都": [
+      "Mononobe no Futo",
+      "物部 布都"
+    ],
+    "犬走椛": [
+      "Inubashiri Momizi",
+      "犬走 椛"
+    ],
+    "琪露诺": [
+      "Cirno",
+      "チルノ",
+      "奇鲁诺"
+    ],
+    "矢田寺成美": [
+      "Yatadera Narumi",
+      "矢田寺 成美"
+    ],
+    "磐永阿梨夜": [
+      "Iwanaga Ariya",
+      "磐永 阿梨夜"
+    ],
+    "神绮": [
+      "Shinki",
+      "神綺",
+      "魔界之神",
+      "魔界女神"
+    ],
+    "秋穰子": [
+      "Aki Minoriko",
+      "秋 穣子"
+    ],
+    "稀神探女": [
+      "Kishin Sagume",
+      "Kisin Sagume",
+      "稀神 サグメ"
+    ],
+    "稗田阿求": [
+      "Hieda no Akyuu",
+      "稗田 阿求"
+    ],
+    "米斯蒂娅·萝蕾拉": [
+      "Mystia Lorelei",
+      "ミスティア・ローレライ"
+    ],
+    "红美铃": [
+      "Hoan Meirin",
+      "Hong Meirin",
+      "紅 美鈴",
+      "美铃"
+    ],
+    "维缦·浅间": [
+      "Yuiman Asama",
+      "ユイマン・浅間"
+    ],
+    "绵月丰姬": [
+      "Watatsuki Toyohime",
+      "Watatsuki no Toyohime",
+      "綿月 豊姫"
+    ],
+    "绵月依姬": [
+      "Watatsuki no Yorihime",
+      "綿月 依姫"
+    ],
+    "芙兰朵露·斯卡蕾特": [
+      "Flandre Scarlet",
+      "Frandle Scarlet",
+      "Frandre Scarlet",
+      "フランドール・スカーレット",
+      "二小姐",
+      "芙兰朵尔·斯卡雷特"
+    ],
+    "苏我屠自古": [
+      "Soga no Toziko",
+      "蘇我 屠自古"
+    ],
+    "若鹭姬": [
+      "Wakasagihime",
+      "わかさぎ姫"
+    ],
+    "茨木华扇": [
+      "Ibaraki Kasen",
+      "茨华仙",
+      "茨木 華扇"
+    ],
+    "萨拉": [
+      "Sara",
+      "サラ",
+      "沙罗",
+      "莎拉"
+    ],
+    "蓬莱山辉夜": [
+      "Houraisan Kaguya",
+      "蓬莱山 輝夜"
+    ],
+    "蕾米莉亚·斯卡蕾特": [
+      "Remilia Scarlet",
+      "レミリア・スカーレット",
+      "大小姐",
+      "蕾米莉雅·斯卡雷特"
+    ],
+    "藤原妹红": [
+      "Fujiwara no Mokou",
+      "Huziwara no Mokou",
+      "藤原 妹紅"
+    ],
+    "西行寺幽幽子": [
+      "Saigyouji Yuyuko",
+      "Yuyuko Saigyouzi",
+      "西行寺 幽々子"
+    ],
+    "道神驯子": [
+      "Michigami Nareko",
+      "道神 馴子"
+    ],
+    "铃仙·优昙华院·因幡": [
+      "Reisen Udongein Inaba",
+      "鈴仙・優曇華院・イナバ",
+      "铃仙·优昙华院·稻叶"
+    ],
+    "键山雏": [
+      "Kagiyama Hina",
+      "鍵山 雛"
+    ],
+    "雾雨魔理沙": [
+      "Kirisame Marisa",
+      "霧雨 魔理沙"
+    ],
+    "霍青娥": [
+      "Kaku Seiga",
+      "霍 青娥",
+      "青娥娘娘"
+    ],
+    "露娜切露德": [
+      "Luna Child",
+      "Lunar Child",
+      "ルナチャイルド",
+      "露娜切云德",
+      "露娜切尔德",
+      "露娜柴尔德",
+      "露娜洽尔德"
+    ],
+    "风见幽香": [
+      "Kazami Yuka",
+      "風見 幽香"
+    ],
+    "饕餮尤魔": [
+      "Toutetsu Yuma",
+      "Toutetu Yuma",
+      "饕餮 尤魔"
+    ],
+    "饭纲丸龙": [
+      "Iizunamaru Megumu",
+      "飯綱丸 龍"
+    ],
+    "骊驹早鬼": [
+      "Kurokoma Saki",
+      "驪駒 早鬼"
+    ],
+    "高丽野阿吽": [
+      "Komano Aun",
+      "Komano Aunn",
+      "高麗野 あうん"
+    ],
+    "鬼人正邪": [
+      "Kijin Seija",
+      "鬼人 正邪"
+    ],
+    "魂魄妖梦": [
+      "Konpaku Youmu",
+      "魂魄 妖夢"
+    ]
+  }
+}

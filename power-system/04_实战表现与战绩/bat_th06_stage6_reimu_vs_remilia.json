@@ -1,0 +1,40 @@
+{
+  "battle_id": "bat_th06_stage6_reimu_vs_remilia",
+  "battle_title": "红魔馆楼顶天台决战：博丽灵梦 对 蕾米莉亚·斯卡蕾特",
+  "participants": [
+    {
+      "character_id": "th_reimu_hakurei",
+      "role": "主动进攻方/自机",
+      "condition": "浴血连战五场后的极限状态"
+    },
+    {
+      "character_id": "th_remilia_scarlet",
+      "role": "守关方/BOSS",
+      "condition": "全盛状态"
+    }
+  ],
+  "work": "东方红魔乡 Stage 6",
+  "location": "红魔馆顶楼天台·红月之下",
+  "background_and_context": "红雾异变的决战。蕾米莉亚遮蔽日光以求自由出行，幻想乡生态面临枯萎危机。博丽灵梦直面吸血鬼领主展开终极裁决。",
+  "combat_objective": "灵梦要求蕾米莉亚立刻收回红雾认输；蕾米莉亚欲击败博丽巫女确立自身在幻想乡的霸权地位。",
+  "under_spellcard_rules": true,
+  "abilities_and_cards_used": [
+    "蕾米莉亚：天罚「Star of David」（大卫之星）、神罚「幼小的恶魔领主」、「Red Magic」（红魔法）",
+    "灵梦：灵符「梦想封印」、梦符「封魔阵」"
+  ],
+  "actual_performance": "蕾米莉亚展现了迅捷的飞行与狂暴的红色蝙蝠弹幕，蓄满魔力的红焰甚至将天台岩石彻底粉碎；灵梦在漫天红光中以超凡入圣的灵力结界与「梦想封印」强行对冲，在最后一丝微弱优势下破除「红色魔法」，蕾米莉亚认输撤除红雾。",
+  "result": "攻方获胜",
+  "victor_id": "th_reimu_hakurei",
+  "concessions_and_handicaps": "符卡规则下的首场正规大异变决战。蕾米莉亚因自负并未动用嗜血肉搏虐杀，完全遵守了新颁布的符卡规矩以优雅姿态对决。",
+  "validity_for_power_ranking": "完全有效（代表双方真实上限水平）",
+  "sources": [
+    "东方红魔乡 Stage 6 剧情与结局",
+    "东方求闻史纪",
+    "东方红魔乡 游戏内符卡表"
+  ],
+  "evidence_level": "原作明确",
+  "source_ids": [
+    "TH06",
+    "BOOK_PMISS"
+  ]
+}

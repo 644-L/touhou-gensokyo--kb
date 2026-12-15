@@ -1,0 +1,81 @@
+{
+  "character_id": "pc98_alice",
+  "name_zh": "爱丽丝（旧作角色）",
+  "is_combatant": true,
+  "combat_style": "魔导书爆发型魔法使。平时依靠人偶与基础魔法战斗，翻开究极魔导书后可释放高密度作弊级魔法弹幕",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 4,
+      "rating_label": "强大",
+      "description": "Extra 面动用魔导书后爆发极高密度多样弹幕",
+      "known_performance": "《东方怪绮谈》3面及 Extra Boss 连续迎战自机",
+      "evidence": "《东方怪绮谈》Stage 3 & Extra",
+      "credibility": "高",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "danmaku_control": {
+      "rating": 4,
+      "rating_label": "强大",
+      "description": "魔导书加持下可同时驾驭多种弹型与几何阵型",
+      "known_performance": "Extra 面多阶段复杂弹幕变换",
+      "evidence": "《东方怪绮谈》Extra Stage",
+      "credibility": "高",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "mobility": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "description": "常规魔法使空中机动水平",
+      "known_performance": "3面及 Extra 空中走位与追击",
+      "evidence": "《东方怪绮谈》Stage 3 & Extra",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "defense": {
+      "rating": 2,
+      "rating_label": "基础",
+      "description": "肉体耐久偏低，依赖魔法与弹幕对抗",
+      "known_performance": "3面战败后迅速哭鼻子撤退",
+      "evidence": "《东方怪绮谈》Stage 3",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "endurance": {
+      "rating": 4,
+      "rating_label": "强大",
+      "description": "魔导书提供高强度持续施法能力",
+      "known_performance": "Extra 长流程高烈度弹幕战",
+      "evidence": "《东方怪绮谈》Extra Stage",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "tactics": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "description": "败北后懂得回去苦修并换用强力魔导书再战",
+      "known_performance": "3面败后于 Extra 携《Grimoire of Alice》复仇",
+      "evidence": "《东方怪绮谈》Stage 3 & Extra",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "一流强者",
+    "summary": "旧作魔界魔法使，3面与 Extra Boss，冻结合理标定为一流强者。",
+    "signature_spellcards": [],
+    "rules_adaptation": "旧作无符卡规则；Extra 面翻看魔导书施法的爆发力极强。"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "高度危险（灭村级）",
+    "summary": "借助究极魔导书可发挥远超常规的魔法火力，但自身肉体较弱且施法高度依赖手持魔导书。",
+    "physical_threat": "较低（典型魔法使体质，整体表物理得分偏低）",
+    "concept_threat": "无明确概念能力",
+    "lethal_potential": "高密度魔法轰击",
+    "unrestricted_weaknesses": "施法必须边看魔导书边进行，且近身肉搏防御薄弱"
+  },
+  "combat_conditions_and_quirks": [
+    "所使高阶魔法需边看魔导书边施展",
+    "情绪较为年少外露，受挫容易抽噎但好胜心强"
+  ],
+  "overall_credibility": "中"
+}

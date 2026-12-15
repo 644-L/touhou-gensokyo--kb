@@ -1,0 +1,114 @@
+{
+  "character_id": "th_hecatia_lapislazuli",
+  "name_zh": "赫卡提亚·拉碧斯拉祖利",
+  "is_combatant": true,
+  "combat_style": "三位一体多元神格。同时拥有异界、地球、月球三具独立活动的神体，操纵星球重力、地狱狂气与多元维度法则",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "attack_power": "【论外级】红黄蓝三色异界星球弹幕，重力波与纯粹神力撕裂空间",
+        "attack_range": "绀珠传EX面全屏星球狂轰滥炸",
+        "danmaku_density": "多星体同时压场的高密度轰炸"
+      },
+      "description": "【论外级破坏】同时操控红、黄、蓝三色异界星球弹幕，重力波与纯粹神力撕裂空间",
+      "known_performance": "绀珠传EX面全屏狂暴星球狂轰滥炸",
+      "evidence": "《东方绀珠传》Extra关卡",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "multi_type_control": "三具神体多核并行协同施法",
+        "trajectory_variation": "弹道跨越维度与重力束缚",
+        "construction": "「地狱之非理想」与「异界星球」的交织编排"
+      },
+      "description": "三具神体多核并行协同施法，弹道轨迹完全跨越维度与重力束缚",
+      "known_performance": "「地狱之非理想」「异界星球」完美交织",
+      "evidence": "《东方绀珠传》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "flight_ability": "地球、月球与地狱之间如闲庭信步",
+        "move_speed": "瞬间往返多元现实",
+        "aerial_agility": "自由漫步于真空与虚空"
+      },
+      "description": "跨越地球、月球与地狱之间如闲庭信步，瞬间往返多元现实",
+      "known_performance": "自由漫步于真空与虚空",
+      "evidence": "《东方绀珠传》《东方外来韦编》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "special_defense": "神体不受单一世界法则制约，摧毁其中一具对本源毫无影响",
+        "damage_tolerance": "免疫幻想乡常规任何形式攻击"
+      },
+      "description": "神体不受单一世界法则制约，摧毁其中一具对本源毫无影响",
+      "known_performance": "完全免疫幻想乡常规任何形式攻击",
+      "evidence": "ZUN访谈官方确认",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "spirit_reserves": "原初地狱主神，神力连接多元宇宙地狱深渊",
+        "continuous_casting": "不知疲倦与枯竭为何物"
+      },
+      "description": "原初地狱主神，神力源头连接多元宇宙地狱深渊，永不衰竭",
+      "known_performance": "不知疲倦与枯竭为何物",
+      "evidence": "《东方绀珠传》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "tactics": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "situational_judgment": "与纯狐联手将月之都逼入绝境的大局观",
+        "tactical_design": "轻松掌控异界大势的战略级操盘",
+        "combat_experience": "性格前卫怪异，但格局超脱于世俗胜负"
+      },
+      "description": "性格前卫怪异但大局观超脱于世俗，与纯狐联手将月之都逼入绝境",
+      "known_performance": "轻易掌控异界大势",
+      "evidence": "《东方绀珠传》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "特殊顶级存在",
+    "summary": "官方明确的战力最高峰。在符卡规则下施展的只是配合纯狐演出的轻量游戏，是正作史上唯一被作者公认为完全不可战胜的绝对论外",
+    "signature_spellcards": [
+      "异界「地狱之非理想」",
+      "地球「地狱的蚀日」",
+      "月「宇宙的怪奇」",
+      "「三位一体地狱」"
+    ],
+    "rules_adaptation": "超脱于规则之上。纯粹是下凡体验人类新玩具"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "因果/神格级不可测",
+    "summary": "彻底超越幻想乡乃至月之都水平的完全破格存在。真身降临足以压塌单一小世界法则，可随意调动地狱千万妖魔与多元重力碾碎一切",
+    "physical_threat": "不可测神格神体",
+    "concept_threat": "多元世界法则主宰",
+    "lethal_potential": "世界观颠覆级",
+    "unrestricted_weaknesses": "审美怪异（热爱前卫T恤）；对世俗争斗缺乏持久的侵略欲"
+  },
+  "combat_conditions_and_quirks": [
+    "头上随时顶着象征地球、月球或异界的星体饰品",
+    "言行轻浮随和但眼神带有绝对威仪"
+  ],
+  "overall_credibility": "高"
+}

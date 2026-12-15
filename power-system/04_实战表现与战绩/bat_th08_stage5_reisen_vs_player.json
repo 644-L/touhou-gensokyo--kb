@@ -1,0 +1,54 @@
+{
+  "battle_id": "bat_th08_stage5_reisen_vs_player",
+  "battle_title": "永远亭境内对决：铃仙·优昙华院·因幡 对 博丽灵梦／雾雨魔理沙／东风谷早苗",
+  "participants": [
+    {
+      "character_id": "th_reisen_udongein_inaba",
+      "role": "守关方/BOSS",
+      "condition": "全盛（永夜抄五面 BOSS，守卫永远亭）"
+    },
+    {
+      "character_id": "th_reimu_hakurei",
+      "role": "主动进攻方/自机",
+      "condition": "连战疲惫（已突破永远亭兔群与帝的防线）"
+    },
+    {
+      "character_id": "th_marisa_kirisame",
+      "role": "主动进攻方/自机",
+      "condition": "连战疲惫"
+    },
+    {
+      "character_id": "th_sanae_kochiya",
+      "role": "主动进攻方/自机",
+      "condition": "连战疲惫"
+    }
+  ],
+  "work": "东方永夜抄 Stage 5",
+  "location": "迷途竹林 永远亭境内",
+  "background_and_context": "永夜异变期间，自机为追查异变真相而进入永远亭。铃仙作为永远亭的看门与守卫者迎战。东方永夜抄设定文档记载其『红色的瞳孔中寄宿着地上的兔子几倍以上的疯狂』，且『她是在地上人开始向月亮发起侵略的时候从月亮逃出来的月兔』。",
+  "combat_objective": "铃仙旨在守卫永远亭并阻止自机接近辉夜；自机旨在查明永夜异变的真相。东方永夜抄记载其能力可使敌人『辨别不出方向，只会摇摇摆摆地飞行』，属阻截性质。",
+  "under_spellcard_rules": true,
+  "abilities_and_cards_used": [
+    "铃仙：波符「赤眼催眠(Mind Shaker)」、幻波「赤眼催眠(Mind Blowing)」、狂符「幻视调律(Visionary Tuning)」、狂视「狂视调律(Illusion Seeker)」、懒符「生神停止(Idling Wave)」、散符「真实之月(Invisible Full Moon)」、月眼「月兔远程催眠术(Tele-Mesmerism)」、「幻胧月睨(Lunatic Red Eyes)」",
+    "灵梦：博丽护符、封魔阵、梦想封印",
+    "魔理沙：恋符「极限火花」、魔炮",
+    "早苗：秘术「Gray Thaumaturgy」、大奇迹「八坂之神风」"
+  ],
+  "actual_performance": "铃仙以波长操纵与疯狂系符卡应战。东方永夜抄记载其能力『可以使敌人辨别不出方向，只会摇摇摆摆地飞行』；东方非想天则记载『她所引起的幻觉直接作用于脑，甚至比光还快』；东方求闻史纪记载『注视铃仙的红眼与注视满月有相同的效果，即使人发狂』。东方求闻史纪同时记载其短板：『相比于其他妖兽，她移动较缓慢』。",
+  "result": "攻方获胜",
+  "victor_id": "th_reimu_hakurei",
+  "concessions_and_handicaps": "铃仙此战未见明确放水记录。其战斗目的为阻截而非歼灭。需注意其机动短板：东方求闻史纪明确记载『相比于其他妖兽，她移动较缓慢』。东方求闻口授官网称其『还没有融入地上的妖怪中因此自信较少』，可能影响其临场发挥。",
+  "validity_for_power_ranking": "仅代表符卡竞技水平（无法直接换算生死死斗）",
+  "sources": [
+    "东方永夜抄 Stage 5 对话与符卡回放",
+    "东方永夜抄 角色设定附带文档（五面Boss疯狂的月兔：红眼寄宿巨量疯狂）",
+    "东方求闻史纪 铃仙条目（注视红眼与注视满月效果相同、移动较缓慢）",
+    "东方非想天则（幻觉直接作用于脑，甚至比光还快）"
+  ],
+  "evidence_level": "原作明确",
+  "source_ids": [
+    "TH08",
+    "BOOK_PMISS",
+    "TH12.3"
+  ]
+}

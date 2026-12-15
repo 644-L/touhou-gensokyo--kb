@@ -1,0 +1,39 @@
+{
+  "battle_id": "bat_th11_extra_reimu_vs_koishi",
+  "battle_title": "守矢神社后山遭遇战：博丽灵梦 对 古明地恋",
+  "participants": [
+    {
+      "character_id": "th_reimu_hakurei",
+      "role": "主动进攻方/自机",
+      "condition": "全盛受托调查异动"
+    },
+    {
+      "character_id": "th_koishi_komeiji",
+      "role": "守关方/BOSS",
+      "condition": "无意识游荡，心情愉悦"
+    }
+  ],
+  "work": "东方地灵殿 Extra",
+  "location": "守矢神社后方树林",
+  "background_and_context": "地灵殿异变平息后，灵梦听闻守矢神社周边出现未知的无意识徘徊者，前往调查遭遇从地底溜出地表的古明地恋。",
+  "combat_objective": "灵梦调查可疑闯入者；恋恋纯粹出于好奇与「找强大对手玩弹幕游戏」的无意识冲动开战。",
+  "under_spellcard_rules": true,
+  "abilities_and_cards_used": [
+    "恋恋：表象「列祖列宗入梦来」、表象「弹幕偏执症」、本能「本我的解放」、深层「无意识的基因」、「地底蔷薇」",
+    "灵梦：自机火力与远隔灵击（TH11 的炸弹由地上支援角色代行，如八云紫的「非常识的里侧」）"
+  ],
+  "actual_performance": "恋恋展开了令灵梦完全无法预读的混沌蔷薇弹幕，数次险些擦碎灵梦护盾；灵梦放弃理性战术思考，将身心同样交由「无心」本能与博丽神力引导，在历经数十分钟的极度惊险擦弹后破尽恋恋十张大符，恋恋玩尽兴后笑嘻嘻地离开。",
+  "result": "攻方获胜",
+  "victor_id": "th_reimu_hakurei",
+  "concessions_and_handicaps": "恋恋从始至终毫无杀戮执念与胜负欲，纯属即兴游戏；灵梦亦未动用退治妖怪的下死手秘术，双方在极高密度的EX弹幕狂欢中收尾。",
+  "validity_for_power_ranking": "完全有效（代表双方真实上限水平）",
+  "sources": [
+    "东方地灵殿 Extra 关卡全流程与对话",
+    "东方求闻口授"
+  ],
+  "evidence_level": "原作明确",
+  "source_ids": [
+    "TH11",
+    "BOOK_SOP"
+  ]
+}

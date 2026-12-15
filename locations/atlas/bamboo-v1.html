@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幻想乡行旅图 · 迷途竹林 · 月隐卷 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102925;color:#ffecc0;font:16px/1.55 system-ui}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 2vw}
+h1{font:600 clamp(18px,2vw,27px) serif;margin:0 auto 0 0;letter-spacing:2px}
+button,a{font:inherit;color:inherit;border:1px solid #d6b57c66;background:#173531;padding:4px 10px;border-radius:4px;text-decoration:none;cursor:pointer}
+button:hover,a:hover,button[aria-pressed=true]{background:#963628;color:white}
+main{max-height:75vh;overflow:auto}section{position:relative;margin:auto}img{width:100%;display:block}
+.dot{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;padding:0;border:2px solid #fff4d9;box-shadow:0 1px 4px #321;background:#a02b20}
+.dot[aria-pressed=true]{outline:3px solid gold;outline-offset:4px}
+footer{padding:8px 2vw 0;color:#dec99f}strong{color:#fff2d0;margin-right:1em}nav{font-size:14px}
+</style>
+<header><h1>迷途竹林 · 月隐卷 01</h1><button id="minus">−</button><button id="plus">＋</button><button id="reset">全图</button><button id="dots" aria-pressed="true">标记</button><a href="bamboo-v1.png">原画</a></header>
+<main><section><img src="bamboo-v1.png" alt="迷途竹林 · 月隐卷 01"></section></main>
+<footer><strong aria-live="polite">点选地名或朱点</strong>同人构图试标 · 放大后可滚动看细节</footer><nav></nav>
+<script>
+const points={"迷途竹林": [774, 836], "妹红的篝火营地": [169, 323], "竹林药草圃": [1106, 559], "永远亭": [1049, 239], "永远亭诊室": [1402, 339], "永远亭月见台": [678, 346]};
+const get=s=>document.querySelector(s),paper=get('section'),frame=get('main'),img=get('img');
+let z=1,selected='';
+function center(){
+ const [x,y]=points[selected]||[img.naturalWidth/2,img.naturalHeight/2];
+ frame.scrollTo(x*paper.clientWidth/img.naturalWidth-frame.clientWidth/2,y*paper.clientHeight/img.naturalHeight-frame.clientHeight/2)
+}
+function zoom(v){z=Math.min(6,Math.max(1,v));paper.style.width=Math.floor(Math.min(frame.clientWidth,innerHeight*.745*img.naturalWidth/img.naturalHeight)*z)+'px';center()}
+get('#minus').onclick=()=>zoom(z-.5);get('#plus').onclick=()=>zoom(z+.5);
+get('#reset').onclick=()=>{zoom(1);frame.scrollTo(0,0)};
+function dots(on){
+ get('#dots').setAttribute('aria-pressed',on);
+ for(const b of paper.querySelectorAll('button'))b.hidden=!on
+}
+get('#dots').onclick=()=>dots(get('#dots').getAttribute('aria-pressed')!=='true');
+function init(){
+ zoom(1);window.addEventListener('resize',()=>zoom(z));
+ for(const [name,[x,y]] of Object.entries(points)){
+  const a=document.createElement('button'),b=document.createElement('button');
+  a.className='dot';a.title=name;a.setAttribute('aria-label',name);b.textContent=name;
+  a.style.left=x/img.naturalWidth*100+'%';a.style.top=y/img.naturalHeight*100+'%';
+  a.onclick=b.onclick=()=>{
+   selected=name;get('strong').textContent=name;dots(true);
+   for(const c of document.querySelectorAll('nav button,.dot'))c.setAttribute('aria-pressed',c.title===name||c.textContent===name);
+   if(innerWidth<700&&z<2.5)zoom(2.5);else center()
+  };
+  paper.append(a);get('nav').append(b)
+ }
+ if(innerWidth<700)dots(false)
+ const target=new URLSearchParams(location.search).get('place');
+ if(target)Array.from(get('nav').children).find(b=>b.textContent===target)?.click();
+}
+if(img.complete&&img.naturalWidth)init();else img.onload=init;
+</script></html>

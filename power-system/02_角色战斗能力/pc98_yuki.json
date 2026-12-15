@@ -1,0 +1,81 @@
+{
+  "character_id": "pc98_yuki",
+  "name_zh": "雪",
+  "is_combatant": true,
+  "combat_style": "炽热魔法强攻型魔女。擅长高热火焰风格弹幕，与舞双人协同作战，若舞先倒下则进入暴怒猛攻状态",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "description": "炽烈炎弹与高热风格弹幕",
+      "known_performance": "《东方怪绮谈》4面双子战及单人狂暴阶段",
+      "evidence": "《东方怪绮谈》Stage 4",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "danmaku_control": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "description": "配合搭档夹击与单人狂暴后的散射",
+      "known_performance": "4面双重配合及单挑爆发",
+      "evidence": "《东方怪绮谈》Stage 4",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "mobility": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "description": "常规空中魔女机动",
+      "known_performance": "4面冰雪世界空中交战",
+      "evidence": "《东方怪绮谈》Stage 4",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "defense": {
+      "rating": 2,
+      "rating_label": "基础",
+      "description": "典型魔法使体质，耐久有限",
+      "known_performance": "4面可被先手集中击破",
+      "evidence": "《东方怪绮谈》Stage 4",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "endurance": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "description": "具备完整4面战斗的魔力储备",
+      "known_performance": "双人战后接单人满血爆发阶段",
+      "evidence": "《东方怪绮谈》Stage 4",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    },
+    "tactics": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "description": "倾向双人围攻，情绪受同伴影响大",
+      "known_performance": "先失去舞时会因愤怒全力反扑",
+      "evidence": "《东方怪绮谈》Stage 4 分支",
+      "credibility": "中",
+      "unconfirmed_aspects": "PC-98 旧作无符卡与定量设定，基于关卡弹幕与对话文本评估"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "强力战斗者",
+    "summary": "《东方怪绮谈》4面黑色魔女，冻结标定为强力战斗者。",
+    "signature_spellcards": [],
+    "rules_adaptation": "旧作无符卡；与舞协作或进入单人爆发阶段时最具威胁。"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "危险级威胁",
+    "summary": "掌握高阶火系/高热魔法弹幕的中坚魔法使。",
+    "physical_threat": "较弱",
+    "concept_threat": "无",
+    "lethal_potential": "火焰系魔法杀伤",
+    "unrestricted_weaknesses": "感情外露易受激怒而露出破绽，缺乏强力物理防御"
+  },
+  "combat_conditions_and_quirks": [
+    "舞先倒下时会暴怒并回满状态全力攻击",
+    "自身战败后会大哭耍赖"
+  ],
+  "overall_credibility": "中"
+}

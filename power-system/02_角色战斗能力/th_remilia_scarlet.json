@@ -1,0 +1,129 @@
+{
+  "character_id": "th_remilia_scarlet",
+  "name_zh": "蕾米莉亚·斯卡蕾特",
+  "is_combatant": true,
+  "combat_style": "全能型霸道领主。拥有纯血吸血鬼的骇人怪力、超音速机动与超自然再生，配合操纵命运的神秘权能与神枪魔力轰炸",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "attack_power": "极其恐怖。投掷出的「冈格尼尔之枪」具备一击贯穿山岳的纯物理与魔力破坏力",
+        "attack_range": "全图级覆盖。能用深红妖雾笼罩整个幻想乡天空长达数周",
+        "danmaku_density": "顶尖（红魔乡最终符卡「红色魔法」展现出漫天密集血红弹幕）",
+        "attack_speed": "极快（神枪投掷速度突破音障，常规血弹速度极高）",
+        "fire_sustainability": "顶尖（500年纯血恶魔妖力储备充沛，几乎无回气迟滞）"
+      },
+      "description": "结合了毁灭性魔力与神话武装的霸道弹幕，声势浩大，压迫感极强",
+      "known_performance": "红魔乡6面释放红雾遮蔽烈日，投掷「神枪『冈格尼尔』」直接击穿地表结界",
+      "evidence": "《东方红魔乡》Stage 6、《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "precision": "投掷神枪必定命中目标（受命运操纵修正）",
+        "construction": "以血红蝙蝠、恶魔羽翼、十字锁链与命运线构筑",
+        "multi_type_control": "能同时操控实体蝙蝠群化身与高能激光弹幕",
+        "trajectory_variation": "强大（弹幕常带有追踪与诱导收缩特性）",
+        "complexity": "高（终符展现极其复杂的收束螺旋）"
+      },
+      "description": "弹幕构筑华贵威严，兼顾强压制力与必中意象",
+      "known_performance": "「红符『不夜城红』」「夜符『恶魔之王』」展现出顶级大妖怪的构筑威严",
+      "evidence": "《东方红魔乡》《东方永夜抄》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "flight_ability": "化作蝙蝠群或展翼高速巡航，无视常规重力与风阻",
+        "move_speed": "超越音速。求闻史纪明确记载其瞬间移动速度甚至肉眼难辨",
+        "acceleration": "瞬时达到极速，爆发力堪称幻想乡肉体第一梯队",
+        "turning_ability": "顶尖（格斗作中化为蝙蝠瞬间折射突进）",
+        "aerial_agility": "极其出众（兼具近身撕裂与滞空轰炸身法）"
+      },
+      "description": "纯血吸血鬼的顶级身体机能，近战贴身机动具备绝对碾压级优势",
+      "known_performance": "《萃梦想》《绯想天》中展现近乎瞬移般的超音速俯冲擒抱",
+      "evidence": "《东方求闻史纪》吸血鬼条目、《东方绯想天》动作设定",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "evasion": "依靠超音速机动与蝙蝠雾化规避",
+        "defense_means": "恶魔披风展开格挡、雾化分散、超自然再生",
+        "shields_barriers": "强大（自身妖气自然形成的深红防护障壁）",
+        "damage_tolerance": "【不死身再生】肉体被炸成碎块只要未伤及核心亦能在一瞬间由蝙蝠重组恢复",
+        "special_defense": "抗常规毒素、疾病与物理钝击免疫；但对流动水、大蒜、阳光、银桩严重过敏"
+      },
+      "description": "拥有吸血鬼的超常肉体韧性与超再生，但在弱点属性面前防御显著弱化",
+      "known_performance": "即便在激战中受创也能在数秒内由血液再构复原",
+      "evidence": "《东方求闻史纪》《东方红魔乡》附带文档",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "spirit_reserves": "500年积攒的深不可测的恶魔妖力",
+        "energy_recovery": "只要摄取少量血液即可迅速回满状态",
+        "continuous_casting": "能维持遮蔽全幻想乡的红雾长达数周而不显疲态",
+        "protracted_combat": "极高（夜间近乎永动机）",
+        "consumption_rate": "极低（体魄恢复能力远快于消耗）"
+      },
+      "description": "妖力储备深厚，夜间耐力近乎无穷无尽",
+      "known_performance": "发起并维持「红雾异变」数周，战后依旧神采奕奕",
+      "evidence": "《东方红魔乡》序章与终章",
+      "credibility": "高",
+      "unconfirmed_aspects": "白昼无遮阳环境下的妖力衰退速率缺乏定量数据"
+    },
+    "tactics": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "sub_attributes": {
+        "combat_experience": "500年以上的高阶战斗阅历",
+        "situational_judgment": "敏锐，但极易受到自身贵族傲慢与幼童任性性格的干扰",
+        "opponent_analysis": "习惯以绝对力量和威严碾碎对手，较少钻研精细克制战术",
+        "adaptability": "良好，但在遭遇预料之外的强敌时容易情绪化",
+        "tactical_design": "偏好正大光明的强攻与威慑，日常战术主要交由咲夜与帕秋莉代劳"
+      },
+      "description": "战术执行受限于高傲心性，往往以绝对硬实力碾压而轻视细致战术",
+      "known_performance": "在红魔乡面对灵梦时因过于自信而未在第一时间动用致死绝杀",
+      "evidence": "《东方红魔乡》6面对话、《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "顶尖强者",
+    "summary": "符卡规则的典型大BOSS代表。在规则限制下依然拥有窒息级的弹幕密度和极高移动速度，是检验自机是否踏入幻想乡一线强者的金牌试金石",
+    "signature_spellcards": [
+      "神枪「冈格尼尔之枪」（Spear the Gungnir）",
+      "红符「不夜城红」（Red the Nightless Castle）",
+      "夜王「德古拉摇篮」（Dracula Cradle）",
+      "「红色魔法」（Red Magic）"
+    ],
+    "rules_adaptation": "高度适应。符卡规则使她能够合法地宣泄威严与游戏欲望，而不必担心真正失手摧毁人里或屠尽妖怪"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "天灾级威胁（覆灭幻想乡）",
+    "summary": "无规则死斗下是货真价实的旧大陆血腥天灾。单凭超音速肉体撕裂、必定命中的因果神枪与近乎不灭的雾化超再生，就能在数小时内血洗人里；但吸血鬼固有致命弱点（阳光直射、流动水源）为其留下了明确可反制的物理破绽",
+    "physical_threat": "顶尖（单手撕裂钢筋岩石，拳风足以掀翻建筑）",
+    "concept_threat": "强大（操纵命运使其在关键搏杀中总能占得隐性先机）",
+    "lethal_potential": "天灾级（可将受害者完全转化为吸血鬼奴仆或吸干生机）",
+    "unrestricted_weaknesses": "阳光照射下身体迅速碳化溶解；无法涉过深度流动的溪流；受圣水、大蒜与宗教十字强力排斥"
+  },
+  "combat_conditions_and_quirks": [
+    "外出战斗极度依赖遮阳伞或红雾遮天",
+    "性格任性高傲，厌恶与满身泥污或毫无美感的对手贴身肉搏",
+    "面对弱小挑战者时喜好摆出高高在上的贵族气派故意放水"
+  ],
+  "overall_credibility": "高"
+}

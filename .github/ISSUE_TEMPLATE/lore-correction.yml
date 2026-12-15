@@ -1,0 +1,31 @@
+name: 一设考据纠错 / 错漏反馈
+description: 报告角色数据、势力考据、能力机制或时间线中的错漏或过时信息
+title: "[考据纠错] "
+labels: ["lore-correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助修正资料！请尽量提供官方一设依据（作品名、设定集、对话文本或 THBWiki 词条链接），以便快速核对更新。
+  - type: input
+    id: file_path
+    attributes:
+      label: 涉及的文件路径
+      description: 请填写仓库内的相对路径，例如 characters/人物/博丽灵梦.json
+      placeholder: characters/人物/...
+    validations:
+      required: true
+  - type: textarea
+    id: current_vs_expected
+    attributes:
+      label: 问题描述（原文与应修正内容）
+      description: 请指出哪里有误、缺失或与最新官方设定不符
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 一设依据 / 参考来源
+      description: 例如：《东方求闻史纪》xx节 / 《东方兽王园》某角色对话 / THBWiki 词条
+    validations:
+      required: true

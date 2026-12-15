@@ -1,0 +1,112 @@
+{
+  "character_id": "th_yuyuko_saigyouji",
+  "name_zh": "西行寺幽幽子",
+  "is_combatant": true,
+  "combat_style": "死亡概念与幽蝶折射型。优雅从容的亡灵歌舞，以死之幽蝶大范围封锁，配合直击灵魂本源的死亡诱导",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "attack_power": "冥界亡灵之海的浩瀚幽冥弹幕，兼具物理撞击与灵魂侵蚀",
+        "attack_range": "妖妖梦6面八分咲/九分咲反魂蝶的全屏漫天光彩",
+        "danmaku_density": "死蝶漫天飞舞的高密度华美弹幕"
+      },
+      "description": "冥界亡灵之海的浩瀚幽冥弹幕，漫天蝶羽兼具物理撞击与灵魂侵蚀",
+      "known_performance": "妖妖梦6面八分咲/九分咲反魂蝶全屏漫天光彩",
+      "evidence": "《东方妖妖梦》Stage 6",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "construction": "以扇为轴的死蝶螺旋与收束几何回路（「反魂蝶」「亡我乡」）",
+        "trajectory_variation": "步步惊心的复合蝶舞轨迹",
+        "precision": "漫无章法表象下的精密控制（【合理推断】由其弹幕几何推及）"
+      },
+      "description": "以扇为轴，死蝶漫天飞舞形成复杂的螺旋与收束几何回路",
+      "known_performance": "「反魂蝶」「亡我乡」构筑极度华贵且步步惊心",
+      "evidence": "《东方妖妖梦》《东方永夜抄》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "flight_ability": "亡灵幽魂无视物理重力，自如悬浮漂移",
+        "move_speed": "神出鬼没的浮游身法"
+      },
+      "description": "作为亡灵幽魂无视物理重力，自如悬浮漂移，飞行轨迹幽玄莫测",
+      "known_performance": "神出鬼没的浮游身法",
+      "evidence": "《东方萃梦想》《东方绯想天》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "special_defense": "【亡灵之身】本身即是死者，常规针对肉体的物理撕裂与毒素完全无效",
+        "damage_tolerance": "免疫凡间物理致命伤"
+      },
+      "description": "【亡灵之身】本身即是死者，常规针对肉体的物理撕裂与毒素对其完全无效",
+      "known_performance": "免疫凡间物理致命伤",
+      "evidence": "《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "spirit_reserves": "白玉楼千百年的死之领主，魂力储备近乎永恒",
+        "continuous_casting": "长年主持冥界幽魂渡化而神闲气定"
+      },
+      "description": "白玉楼千百年的死之领主，不老不灭，魂力储备近乎永恒",
+      "known_performance": "长年主持冥界幽魂渡化而神闲气定",
+      "evidence": "《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "tactics": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "tactical_design": "大智若愚，暗中策划春雪异变试探西行妖封印",
+        "situational_judgment": "看似贪吃糊涂实则洞察一切",
+        "opponent_analysis": "以数十年为单位的长线观察与布局视角"
+      },
+      "description": "大智若愚、看似贪吃糊涂实则洞察一切的大谋略家",
+      "known_performance": "暗中策划春雪异变试探西行妖封印",
+      "evidence": "《东方妖妖梦》《东方求闻口授》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "顶尖强者",
+    "summary": "正作终面BOSS标杆。在符卡规则下将死亡之美化为绝美幽蝶弹幕，对自机的微操擦弹与耐心提出最高要求",
+    "signature_spellcards": [
+      "死符「惊梦」（Ghastly Dream）",
+      "亡舞「生者必灭之理」",
+      "「反魂蝶 -八分咲-」"
+    ],
+    "rules_adaptation": "完美适应。主动限制了自身即死权能，尽情享受华丽弹幕博弈"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "天灾级威胁（覆灭幻想乡）",
+    "summary": "具备令任何生灵瞬间毙命的「诱导死亡程度的能力」。无规则死斗下对一切有生之物均有瞬间停搏的绝命权能，凡人与妖魔稍有接触即神魂俱灭",
+    "physical_threat": "无（灵体，不依赖肉体近战）",
+    "concept_threat": "因果/神格级不可测（绝对死亡概念裁决）",
+    "lethal_potential": "生命绝对剥夺",
+    "unrestricted_weaknesses": "对本身即是不死之身的蓬莱人（妹红、辉夜）毫无效果；对机械无效"
+  },
+  "combat_conditions_and_quirks": [
+    "日常言行极其跳脱，酷爱美食与宴会",
+    "极少真正动怒下死手"
+  ],
+  "overall_credibility": "高"
+}

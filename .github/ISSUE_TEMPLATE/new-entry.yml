@@ -1,0 +1,24 @@
+name: 新条目 / 模块补充建议
+description: 提议补充新的角色、能力档案、地点、异变编年史或节庆参考
+title: "[内容补充] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: module
+    attributes:
+      label: 所属模块
+      options:
+        - characters（角色百科）
+        - factions（势力与社会）
+        - power-system（能力与机制）
+        - calendar（岁时与节庆）
+        - 新模块建议（locations / incidents / glossary 等）
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 补充内容说明
+      description: 请描述建议新增或扩充的条目范围、数据结构或参考资料来源
+    validations:
+      required: true

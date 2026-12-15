@@ -1,0 +1,108 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BattleRecord",
+  "description": "幻想乡角色战力资料库·数据库04：实战表现与战绩档案规范",
+  "type": "object",
+  "required": [
+    "battle_id",
+    "battle_title",
+    "participants",
+    "work",
+    "background_and_context",
+    "combat_objective",
+    "under_spellcard_rules",
+    "actual_performance",
+    "result",
+    "concessions_and_handicaps",
+    "validity_for_power_ranking",
+    "sources",
+    "evidence_level"
+  ],
+  "properties": {
+    "battle_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "战斗记录唯一标识，例如 bat_th06_stage5_reimu_vs_sakuya"
+    },
+    "battle_title": {
+      "type": "string",
+      "description": "战斗概述标题，例如「红魔馆大厅对决：博丽灵梦 对 十六夜咲夜」"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character_id", "role", "condition"],
+        "properties": {
+          "character_id": { "type": "string", "description": "参与角色ID" },
+          "role": { "type": "string", "enum": ["主动进攻方/自机", "守关方/BOSS", "支援方", "旁观者/仲裁者"] },
+          "condition": { "type": "string", "description": "战前状态（全盛/消耗/抱恙/醉酒/被附身/日常试探）" }
+        }
+      },
+      "description": "战斗参与者列表"
+    },
+    "work": {
+      "type": "string",
+      "description": "战斗发生的官方作品名称与关卡，例如「东方红魔乡 Stage 5」"
+    },
+    "location": {
+      "type": "string",
+      "description": "战斗发生的具体场所，例如「红魔馆主走廊」"
+    },
+    "background_and_context": {
+      "type": "string",
+      "description": "战斗发生的事件背景与起因"
+    },
+    "combat_objective": {
+      "type": "string",
+      "description": "双方的战斗动机与目的（突破防线/击败异变黑幕/考察试探/宴会娱乐/生死搏杀）"
+    },
+    "under_spellcard_rules": {
+      "type": "boolean",
+      "description": "是否在博丽灵梦制定的符卡规则（Spell Card Rules）框架下进行"
+    },
+    "abilities_and_cards_used": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "本场对决中双方展现的主要技能、招式或符卡名称"
+    },
+    "actual_performance": {
+      "type": "string",
+      "description": "双方在战斗过程中的具体攻防交互、战术施展与实操表现"
+    },
+    "result": {
+      "type": "string",
+      "enum": ["攻方获胜", "守方获胜", "平局", "战斗中断/平息", "剧情撤退", "未知"],
+      "description": "战斗最终结果"
+    },
+    "victor_id": {
+      "type": ["string", "null"],
+      "description": "胜利方角色ID（如有明确胜负）"
+    },
+    "concessions_and_handicaps": {
+      "type": "string",
+      "description": "是否存在放水、让步、手下留情、规则制约或特殊不利环境（必须详细考据）"
+    },
+    "validity_for_power_ranking": {
+      "type": "string",
+      "enum": [
+        "完全有效（代表双方真实上限水平）",
+        "仅代表符卡竞技水平（无法直接换算生死死斗）",
+        "参考价值有限（存在严重放水/考察性质）",
+        "剧情杀/特殊机制破除（不代表常规硬实力）",
+        "低价值/纯娱乐戏耍"
+      ],
+      "description": "该战绩在角色真实战力标定中的参考权重与有效性判定"
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "官方游戏对话、Ending文本或出版物章节出处"
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": ["原作明确", "合理推断", "未知"],
+      "description": "证据确凿程度"
+    }
+  }
+}

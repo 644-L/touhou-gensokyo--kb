@@ -1,0 +1,55 @@
+{
+  "battle_id": "bat_th08_stage5mid_tewi_vs_player",
+  "battle_title": "永远亭兔群防线：因幡帝 对 博丽灵梦／雾雨魔理沙／东风谷早苗",
+  "participants": [
+    {
+      "character_id": "th_tewi_inaba",
+      "role": "守关方/BOSS",
+      "condition": "全盛（指挥兔子群抵抗入侵）"
+    },
+    {
+      "character_id": "th_reimu_hakurei",
+      "role": "主动进攻方/自机",
+      "condition": "全盛"
+    },
+    {
+      "character_id": "th_marisa_kirisame",
+      "role": "主动进攻方/自机",
+      "condition": "全盛"
+    },
+    {
+      "character_id": "th_sanae_kochiya",
+      "role": "主动进攻方/自机",
+      "condition": "全盛"
+    }
+  ],
+  "work": "东方永夜抄 Stage 5 道中",
+  "location": "迷途竹林 永远亭周边",
+  "background_and_context": "永夜异变期间自机进入永远亭。东方永夜抄剧情记载『天为指挥兔子们抵抗自机入侵永远亭，但是被自机击败』。东方风神录设定文档记载其为『在永远亭居住的她是兔子群的首领，但其容易冲动的性格较之妖怪来说更像是妖精』。",
+  "combat_objective": "帝旨在指挥兔子群抵抗自机入侵永远亭；自机旨在突破防线进入永远亭。",
+  "under_spellcard_rules": true,
+  "abilities_and_cards_used": [
+    "帝：「Ancient Duper」（远古的欺骗者）、兔符「开运大纹」、兔符「因幡的白兔」",
+    "灵梦：博丽护符、封魔阵、梦想封印",
+    "魔理沙：恋符「极限火花」、魔炮",
+    "早苗：秘术「Gray Thaumaturgy」"
+  ],
+  "actual_performance": "帝以兔群协同与幸运系符卡应战。东方永夜抄中其符卡为『「Ancient Duper」（远古的欺骗者）』。东方弹幕狂们的黑市中『蓄力速度 ★★★★★』为满值，『Extra攻击 兔玉』为『一蹦一蹦的子弹』，特技为『自动Bomb（生命值剩1时）』。",
+  "result": "攻方获胜",
+  "victor_id": "th_reimu_hakurei",
+  "concessions_and_handicaps": "帝此战未见明确放水记录，但其战力本身有限：东方求闻史纪记载其幸运能力效果『大约是能从迷途竹林回来没有迷路就结束的程度』，且东方幻存神签中 ZUN 明确表示『所谓的赐予幸运毫无疑问是诈骗』。东方风神录设定文档记载其『容易冲动的性格较之妖怪来说更像是妖精』，即缺乏战术规划能力。其主要战力来自兔群统率而非个人能力。",
+  "validity_for_power_ranking": "仅代表符卡竞技水平（无法直接换算生死死斗）",
+  "sources": [
+    "东方永夜抄 Stage 5 道中 对话与符卡回放",
+    "东方永夜抄 剧情（天为指挥兔子们抵抗自机入侵永远亭，但是被自机击败）",
+    "东方风神录 角色设定附带文档（兔子群首领、容易冲动的性格）",
+    "东方求闻史纪 因幡天为条目（幸运效果有限）",
+    "东方幻存神签（ZUN：所谓的赐予幸运毫无疑问是诈骗）"
+  ],
+  "evidence_level": "原作明确",
+  "source_ids": [
+    "TH08",
+    "TH10",
+    "BOOK_PMISS"
+  ]
+}

@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幻想乡行旅图 · 山水卷 02</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102925;color:#ffecc0;font:16px/1.55 system-ui}
+header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 2vw}
+h1{font:600 clamp(18px,2vw,27px) serif;margin:0 auto 0 0;letter-spacing:2px}
+button,a{font:inherit;color:inherit;border:1px solid #d6b57c66;background:#173531;padding:4px 10px;border-radius:4px;text-decoration:none;cursor:pointer}
+button:hover,a:hover,button[aria-pressed=true]{background:#963628;color:white}
+main{max-height:75vh;overflow:auto}section{position:relative;margin:auto}img{width:100%;display:block}
+.dot{position:absolute;transform:translate(-50%,-50%);width:14px;height:14px;border-radius:50%;padding:0;border:2px solid #fff4d9;box-shadow:0 1px 4px #321;background:#a02b20}
+.dot[aria-pressed=true]{outline:3px solid gold;outline-offset:4px}
+footer{padding:8px 2vw 0;color:#dec99f}strong{color:#fff2d0;margin-right:1em}nav{font-size:14px}
+</style>
+<header><h1>山水卷 02</h1><button id="minus">−</button><button id="plus">＋</button><button id="reset">全图</button><button id="dots" aria-pressed="true">标记</button><a href="landscape-v2.png">原画</a></header>
+<main><section><img src="landscape-v2.png" alt="山水卷 02"></section></main>
+<footer><strong aria-live="polite">点选地名或朱点</strong>同人构图试标 · 放大后可滚动看细节</footer><nav></nav>
+<script>
+const points={"人间之里": [808, 471], "命莲寺": [911, 399], "命莲寺墓地": [1037, 431], "博丽神社": [1645, 234], "妖怪兽道": [1355, 403], "博丽神社后山": [1706, 143], "博丽神社附近的温泉": [1500, 127], "妖怪之山": [875, 94], "风神之湖": [1010, 133], "守矢神社": [949, 97], "天狗聚落": [850, 222], "妖怪之山索桥": [1263, 174], "河童工房": [1168, 342], "九天瀑布": [537, 161], "雾之湖": [390, 201], "红魔馆": [191, 176], "红魔馆花园": [246, 237], "魔法森林": [328, 412], "雾雨魔法店": [155, 424], "爱丽丝邸": [262, 526], "香霖堂": [475, 521], "太阳花田": [205, 726], "迷途竹林": [870, 697], "永远亭": [1049, 685], "再思之道": [1413, 656], "三途河渡口": [1610, 708]};
+const get=s=>document.querySelector(s),paper=get('section'),frame=get('main'),img=get('img');
+let z=1,selected='';
+function center(){
+ const [x,y]=points[selected]||[img.naturalWidth/2,img.naturalHeight/2];
+ frame.scrollTo(x*paper.clientWidth/img.naturalWidth-frame.clientWidth/2,y*paper.clientHeight/img.naturalHeight-frame.clientHeight/2)
+}
+function zoom(v){z=Math.min(6,Math.max(1,v));paper.style.width=Math.floor(Math.min(frame.clientWidth,innerHeight*.745*img.naturalWidth/img.naturalHeight)*z)+'px';center()}
+get('#minus').onclick=()=>zoom(z-.5);get('#plus').onclick=()=>zoom(z+.5);
+get('#reset').onclick=()=>{zoom(1);frame.scrollTo(0,0)};
+function dots(on){
+ get('#dots').setAttribute('aria-pressed',on);
+ for(const b of paper.querySelectorAll('button'))b.hidden=!on
+}
+get('#dots').onclick=()=>dots(get('#dots').getAttribute('aria-pressed')!=='true');
+function init(){
+ zoom(1);window.addEventListener('resize',()=>zoom(z));
+ for(const [name,[x,y]] of Object.entries(points)){
+  const a=document.createElement('button'),b=document.createElement('button');
+  a.className='dot';a.title=name;a.setAttribute('aria-label',name);b.textContent=name;
+  a.style.left=x/img.naturalWidth*100+'%';a.style.top=y/img.naturalHeight*100+'%';
+  a.onclick=b.onclick=()=>{
+   selected=name;get('strong').textContent=name;dots(true);
+   for(const c of document.querySelectorAll('nav button,.dot'))c.setAttribute('aria-pressed',c.title===name||c.textContent===name);
+   if(innerWidth<700&&z<2.5)zoom(2.5);else center()
+  };
+  paper.append(a);get('nav').append(b)
+ }
+ if(innerWidth<700)dots(false)
+ const target=new URLSearchParams(location.search).get('place');
+ if(target)Array.from(get('nav').children).find(b=>b.textContent===target)?.click();
+}
+if(img.complete&&img.naturalWidth)init();else img.onload=init;
+</script></html>

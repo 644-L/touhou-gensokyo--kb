@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>幻想乡 · 行旅手册</title>
+<link rel="stylesheet" href="travel.css">
+<header><h1><b>旅</b> 幻想乡行旅手册</h1>
+<div id="lookup"><input type="search" id="search" placeholder="搜索地点、人物、活动…" aria-label="搜索地点、人物、活动" autocomplete="off"><div id="hits" hidden></div></div>
+<span style="display:inline-flex;gap:14px;white-space:nowrap;margin-left:auto"><a href="../../constellation/index.html">星图 ↗</a><a href="../atlas/gallery.html">画册 ↗</a></span></header>
+<main><section id="art">
+<div class="bar"><select id="volume" aria-label="绘卷"></select><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="reset">全图</button><button id="dots" aria-pressed="true">标记</button></div>
+<div id="frame"><div id="paper"><img id="view" draggable="false" alt=""><div id="pins"></div></div></div>
+<div id="local"></div></section>
+<aside>
+<div class="crumb" id="crumb"></div><h2 id="heading"></h2>
+<p id="action"></p><div id="risk" class="small"></div><div id="who"></div><div id="more"></div>
+<section class="trip">
+<div class="row"><h3>规划路线</h3><button id="set">从这里出发</button></div>
+<div id="origin"><label>从 <select id="start" aria-label="出发地"></select></label><button id="swap" title="交换起终点">⇄ 返程</button></div>
+<div id="modes"><label><input type="checkbox" checked value="飞行">飞行</label><label><input type="checkbox" checked value="跨界">跨界</label><label><input type="checkbox" checked value="交通">索道与渡船等</label><label><input type="checkbox" id="storm" value="恶劣天气">避开天气敏感路段</label></div>
+<div id="steps" aria-live="polite"></div>
+<div id="draftbox"><label for="draft">行动草稿</label><textarea id="draft" rows="3"></textarea><button id="copy">复制草稿</button></div>
+</section>
+<details id="related"><summary>相邻地点与线索</summary><div id="near"></div></details>
+<p class="small">离线试走 · 不读取存档。按最少路段规划，许可、天气与人物去向须在故事里确认。<a href="README.md">数据说明</a></p>
+</aside></main>
+<script>const data=/*DATA*/;</script><script src="route.js"></script><script src="travel.js"></script></html>

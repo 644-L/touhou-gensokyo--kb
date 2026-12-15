@@ -1,0 +1,113 @@
+{
+  "character_id": "th_youmu_konpaku",
+  "name_zh": "魂魄妖梦",
+  "is_combatant": true,
+  "combat_style": "高速二刀流剑士。手持楼观剑（斩杀妖怪）与白楼剑（斩断迷惘与幽灵），配合半灵分身进行超音速拔刀突刺",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "attack_power": "剑气化的银白剑刃弹幕，近距离剑斩可劈开白玉楼庭院巨石与石阶",
+        "attack_range": "弧月剑网的中近程覆盖",
+        "danmaku_density": "剑刃与斩击波交织的中高密度弹幕"
+      },
+      "description": "以剑气化为银白剑刃弹幕，穿透力强劲，近距离剑斩破坏力极高",
+      "known_performance": "一刀劈开白玉楼庭院巨石与石阶",
+      "evidence": "《东方妖妖梦》Stage 5",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "multi_type_control": "半灵协同发射追踪弹幕，本体挥刀构筑剑网",
+        "construction": "「狱界剑」「未来永劫斩」的纯熟剑理",
+        "precision": "剑道训练出的规整斩击轨迹"
+      },
+      "description": "半灵协同发射追踪弹幕，自身挥舞长刀斩击构筑弧月剑网",
+      "known_performance": "「狱界剑」「未来永劫斩」展现纯熟剑理",
+      "evidence": "《东方妖妖梦》《东方花映塚》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "move_speed": "瞬时冲刺速度名列幻想乡前茅，拔刀术突破肉眼极限",
+        "acceleration": "格斗作中顶尖的疾退与瞬步"
+      },
+      "description": "瞬时冲刺速度在全幻想乡名列前茅，拔刀术「未来永劫斩」突破肉眼极限",
+      "known_performance": "格斗作中顶尖的疾退与瞬步",
+      "evidence": "《东方绯想天》《东方非想天则》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "sub_attributes": {
+        "defense_means": "以剑招招架弹幕，半灵可抵挡部分后背攻击",
+        "damage_tolerance": "半人类体质，受重击会受伤（不如纯血大妖怪）"
+      },
+      "description": "以剑招招架弹幕，半灵可抵挡部分后背攻击；但肉身为半人类体质，受重击会受伤",
+      "known_performance": "肉体承受力不如纯血大妖怪",
+      "evidence": "《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "spirit_reserves": "每日严苛剑道苦修，体能与气魄极其充沛",
+        "continuous_casting": "长时间练剑与巡查白玉楼的持续作业能力"
+      },
+      "description": "每日进行严苛的剑道苦修，体能与气魄极其充沛",
+      "known_performance": "长时间练剑与巡查白玉楼",
+      "evidence": "《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "tactics": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "sub_attributes": {
+        "combat_experience": "剑理扎实但实战谋略板正",
+        "situational_judgment": "性格直率认死理，易被战术欺诈或虚张声势迷惑",
+        "opponent_analysis": "常被幽幽子戏弄（对上位的读心与算计缺乏抵抗力）"
+      },
+      "description": "性格直率甚至有点单纯认死理，容易被对手的战术欺诈或虚张声势所迷惑",
+      "known_performance": "常被幽幽子戏弄，战术应变偏向板正",
+      "evidence": "《东方妖妖梦》《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "一流强者",
+    "summary": "自机近战利刃。符卡规则下将剑道奥义转化为凌厉的剑气与慢速心象斩击，是自机近身压制力的代表",
+    "signature_spellcards": [
+      "狱界剑「二百由旬之一闪」",
+      "人界剑「悟入幻想」",
+      "天上剑「五衰相现」",
+      "人神剑「共死之理」"
+    ],
+    "rules_adaptation": "高度适应。剑招兼具美感与严谨法度"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "高度危险（灭村级）",
+    "summary": "无规则死斗下是无情的斩断者。楼观剑传闻一击可斩杀百匹幽魂，白楼剑可直接斩断对手的灵魂与神识，配合瞬息拔刀是极度危险的近身死神",
+    "physical_threat": "强大（超音速剑技，斩金断铁）",
+    "concept_threat": "强大（斩断迷惘与灵魂概念）",
+    "lethal_potential": "肢体断裂与灵魂斩灭",
+    "unrestricted_weaknesses": "容易受到精神幻觉与惊吓干扰（胆小怕鬼）"
+  },
+  "combat_conditions_and_quirks": [
+    "极度害怕真正的可怕鬼怪，容易在鬼怪怪谈前动摇",
+    "对幽幽子指令绝对服从"
+  ],
+  "overall_credibility": "高"
+}

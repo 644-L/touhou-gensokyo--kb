@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CharacterMatchup",
+  "description": "幻想乡角色战力资料库·数据库05：角色对抗关系档案规范",
+  "type": "object",
+  "required": [
+    "matchup_id",
+    "character_a_id",
+    "character_b_id",
+    "matchup_type",
+    "advantage_side",
+    "advantage_rationale",
+    "trigger_conditions",
+    "invalidation_conditions",
+    "sources",
+    "credibility"
+  ],
+  "properties": {
+    "matchup_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "对抗关系唯一标识符，例如 mat_sakuya_vs_patchouli"
+    },
+    "character_a_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "角色A的唯一ID"
+    },
+    "character_b_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "角色B的唯一ID"
+    },
+    "matchup_type": {
+      "type": "string",
+      "enum": [
+        "属性克制",
+        "战斗风格克制",
+        "特殊机制破解/反制",
+        "生理/种族弱点压制",
+        "攻防节奏压制",
+        "硬实力显著优劣",
+        "互相克制/双刃剑",
+        "待研究/缺乏证据"
+      ],
+      "description": "对决相性与对抗类型"
+    },
+    "advantage_side": {
+      "type": "string",
+      "enum": [
+        "character_a",
+        "character_b",
+        "均势/势均力敌",
+        "高度依赖先手/环境",
+        "待研究/无确凿结论"
+      ],
+      "description": "客观占据优势的一方"
+    },
+    "advantage_rationale": {
+      "type": "string",
+      "description": "优势产生的底层逻辑、物理/魔法/概念机制原因分析"
+    },
+    "trigger_conditions": {
+      "type": "string",
+      "description": "优势成立所依赖的前提条件（如中近距离、宽阔场地、符卡规则等）"
+    },
+    "invalidation_conditions": {
+      "type": "string",
+      "description": "优势可能被逆转或失效的特殊情况与变数"
+    },
+    "counter_strategy": {
+      "type": "string",
+      "description": "劣势方在战术或配装上的可能破局策略"
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "原作对话、战绩或设定集推论依据"
+    },
+    "credibility": {
+      "type": "string",
+      "enum": ["高", "中", "低", "待研究"],
+      "description": "判断结论的可信度（无充分依据必须标记为待研究）"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幻想乡行旅图 · 山水卷</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#112d2b;color:#faeaca;font:16px/1.65 system-ui}main{display:grid;grid-template-columns:1fr 320px;height:100dvh}article{min-width:0;display:flex;flex-direction:column;justify-content:center}header{display:flex;align-items:center;gap:8px;padding:10px 16px}b,h2{font-family:serif;letter-spacing:2px}b{margin-right:auto;font-size:clamp(16px,2vw,25px)}button,input,select{color:inherit;background:#ffffff0b;border:1px solid #bba57288;border-radius:5px;padding:7px 10px;font:inherit;cursor:pointer}button:hover,.active{background:#943c2b;color:white}aside{background:#f5edd9;color:#353629;padding:20px;overflow:auto}aside>*{width:100%;margin:5px 0}#frame{overflow:auto;min-height:0}#paper{position:relative;margin:auto;width:100%}img{width:100%;display:block}.pin{position:absolute;transform:translate(-50%,-50%);font:bold clamp(11px,1vw,16px) serif;white-space:nowrap;background:#fff4d7eb;color:#302b20;border:1px solid #573c25;padding:4px;box-shadow:0 1px 5px #302b2077}#details{white-space:pre-line;padding:12px;background:#e7dfca;border-left:3px solid #a04930}#list{display:flex;flex-wrap:wrap;gap:5px}small{color:#666042}a{color:#7a3424}@media(max-width:800px){main{display:block}header{padding:6px}header button{padding:4px}#frame{max-height:62vh}.pin{font-size:10px;padding:2px}.pin[data-peak]{margin-top:-6px}}
+</style><main><article><header><b>幻想乡行旅图</b><button id="less">−</button><button id="more">＋</button><button id="reset">全图</button><a style="color:inherit" href="landscape-v1.png">原画</a></header><div id="frame"><div id="paper"><img alt="幻想乡山水卷"></div></div></article>
+<aside><small>山水卷　／　构图试验 01</small><h2>从人里出发</h2><select id="route" aria-label="路线"><option value="">选择一条路线</option></select><div id="details">点图上的地名，或在下方查找其他地方。标记位置均为试排。</div><a id="ref" hidden target="_blank" rel="noopener">查阅《求闻史纪》相关章节 ↗</a><input type="search" id="search" placeholder="查地名、别称或 LOC 编号"><small id="count"></small><div id="list"></div></aside></main>
+<script>
+const data=/*ATLAS*/;
+const $=id=>document.getElementById(id),paper=$('paper'),frameEl=$('frame'),pins=new Map(),places=new Map(data.places.map(p=>[p.name,p]));
+paper.querySelector('img').src=data.image;
+let zoom=1;
+function resize(z){zoom=Math.min(4,Math.max(1,z));paper.style.width=zoom*100+'%'}
+$('more').onclick=()=>resize(zoom+.5);$('less').onclick=()=>resize(zoom-.5);$('reset').onclick=()=>resize(1);
+function show(names,copy,source){
+ for(const [name,b] of pins)b.classList.toggle('active',names.includes(name));
+ $('details').textContent=copy;$('ref').hidden=!source;
+ if(source)$('ref').href='https://thwiki.cc/东方求闻史纪/'+source;
+}
+function selectPlace(p){
+ $('route').value='';
+ let parent=p;
+ while(!parent.xy&&parent.parent)parent=places.get(parent.parent);
+ show([parent.name],p.name+' · '+p.scope+'\n'+(parent.xy?(parent===p?'本卷有标记':'定位至上级区域 '+parent.name):'本卷未定位')+'\n'+Object.entries(p.sources).map(([k,v])=>k+' · '+v).join('\n'));
+ if(parent.xy){
+ const [x,y]=parent.xy;frameEl.scrollTo(x/data.size[0]*paper.clientWidth-frameEl.clientWidth/2,y/data.size[1]*paper.clientHeight-frameEl.clientHeight/2)}
+}
+function button(p){const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>selectPlace(p);return b}
+for(const p of data.places)if(p.xy){
+ const b=button(p);b.className='pin';if(p.name==='守矢神社')b.dataset.peak='1';b.style.left=100*p.xy[0]/data.size[0]+'%';b.style.top=100*p.xy[1]/data.size[1]+'%';pins.set(p.name,b);paper.append(b)}
+data.routes.forEach((r,i)=>$('route').add(new Option(r.name,i)));
+$('route').onchange=()=>{
+ const r=data.routes[$('route').value];resize(1);
+ if(r)show(r.via,r.via.join(' → ')+'\n'+r.note,r.source);else show([],'选择一条路线或点击地名。')};
+function search(){
+ const q=$('search').value.trim().toLowerCase(),hits=data.places.filter(p=>[p.name,...Object.keys(p.sources),...Object.values(p.sources)].some(s=>s.toLowerCase().includes(q)));
+ $('count').textContent=hits.length+' 处 · 含待考名称';$('list').replaceChildren(...hits.map(button))}
+$('search').oninput=search;search()
+</script></html>

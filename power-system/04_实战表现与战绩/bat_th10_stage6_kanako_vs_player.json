@@ -1,0 +1,47 @@
+{
+  "battle_id": "bat_th10_stage6_kanako_vs_player",
+  "battle_title": "守矢神社本殿对决：八坂神奈子 对 博丽灵梦／雾雨魔理沙",
+  "participants": [
+    {
+      "character_id": "th_kanako_yasaka",
+      "role": "守关方/BOSS",
+      "condition": "全盛但明显余裕（符卡战中摆明手下留情）"
+    },
+    {
+      "character_id": "th_reimu_hakurei",
+      "role": "主动进攻方/自机",
+      "condition": "连战疲惫（已突破五面早苗防线）"
+    },
+    {
+      "character_id": "th_marisa_kirisame",
+      "role": "主动进攻方/自机",
+      "condition": "连战疲惫（已突破五面早苗防线）"
+    }
+  ],
+  "work": "东方风神录 Stage 6",
+  "location": "妖怪之山 守矢神社本殿",
+  "background_and_context": "神奈子将守矢神社迁入幻想乡后，以『妖怪的玩伴』形式顺利收集到山中部分妖怪的信仰，并意图利用博丽神社收集山脚下人类与妖怪的信仰。东方风神录设定文档记载其『为了取回幻想乡的平衡，之后也必须取得山脚下的妖怪和人类的信仰才行吧』，自机因此找上门来。神奈子作为六面 BOSS 迎战并被击败。",
+  "combat_objective": "神奈子旨在以弹幕击退干涉其信仰经营计划的自机；自机旨在击败神奈子以阻止其利用博丽神社。战斗结束后神奈子仍成功争取到在自机家中建造分社，满足了其要求。",
+  "under_spellcard_rules": true,
+  "abilities_and_cards_used": [
+    "神奈子：神祭「Expanded Onbashira」（扩大御柱）、神秘「Yamato Torus」（大和环面）、天龙「雨之源泉」、筒粥「神之粥」、忘谷「Unremembered Crop」（遗忘之谷）、贽符「御射山御狩神事」",
+    "灵梦：博丽护符、封魔阵、梦想封印",
+    "魔理沙：恋符「极限火花」、魔炮"
+  ],
+  "actual_performance": "神奈子以御柱弹幕为核心，配合天水、稻谷、蛇形注连绳等意象施放多张符卡。魔理沙的魔法书评价其『神祭「Expanded Onbashira」』为『这是一道摆明了告诉对手自己手下留情，惹人火大的符卡』，并称『我觉得神奈子的这道弹幕仿佛是在说，如果我全力以赴的话投掷出的御柱会让你毫无喘息之机』，同时评价『神符「神所踏足之御神渡」』为『从符卡角度而言弹幕结构相对简单，没有什么威压感，威力也很弱』。",
+  "result": "攻方获胜",
+  "victor_id": "th_reimu_hakurei",
+  "concessions_and_handicaps": "存在明确的放水记录：魔理沙的魔法书评价其符卡『摆明了告诉对手自己手下留情』，且评价『神所踏足之御神渡』『威力也很弱』。神奈子在战斗中表现出明显的余裕与玩弄对手的倾向。需注意：神奈子作为神明，其力量直接系于信仰心——风神录设定文档记载其将神社迁入幻想乡时『虽然失去了残存的全部信仰会暂时失去力量』，即战时其信仰基础尚未稳固。",
+  "validity_for_power_ranking": "参考价值有限（存在严重放水/考察性质）",
+  "sources": [
+    "东方风神录 Stage 6 对话与符卡回放",
+    "东方风神录 角色设定附带文档（六面Boss山与湖的化身 八坂神奈子）",
+    "魔理沙的魔法书 神祭「Expanded Onbashira」、神符「神所踏足之御神渡」评价",
+    "东方求闻口授 八坂神奈子条目"
+  ],
+  "evidence_level": "原作明确",
+  "source_ids": [
+    "TH10",
+    "BOOK_SOP"
+  ]
+}

@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{--jade:#163c38;--gold:#eac887;--paper:#faf4e4;--ink:#243835;--red:#923c30}
+body{margin:0;background:#0e2727;color:var(--paper);font:16px/1.55 "Microsoft YaHei",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #90784d63;border-radius:6px;background:transparent;padding:6px 10px;min-width:0}
+button,select{cursor:pointer}a{color:inherit}button:hover,a:hover{color:#b95a37}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d49a48}
+[hidden]{display:none!important}header,.bar,.row,#origin,#modes,#local,#who,#more{display:flex;align-items:center;gap:9px}
+header{background:var(--jade);padding:14px 2%;border-bottom:1px solid #b7975d80;gap:28px}
+h1,h2,h3{margin:0;font-family:STSong,"Songti SC",serif}h1{font-size:23px;color:#ffe4ac;white-space:nowrap}
+h1 b{display:inline-block;font-size:20px;background:var(--red);color:#fff0ce;border:1px solid #f4cd96;padding:0 5px;border-radius:5px;transform:rotate(-5deg);margin-right:6px}
+#lookup{position:relative;width:min(500px,50vw);margin:auto}#search{width:100%;background:#0d2a28;border-color:#c4b48f80;padding:9px 16px}#search::placeholder{color:#c2cfc4}
+#hits{position:absolute;top:100%;width:100%;max-height:56vh;overflow:auto;z-index:9;box-shadow:0 15px 25px #0004;background:var(--paper);color:var(--ink)}
+#hits button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #ebe1cc;padding:10px 14px}
+#hits button:hover{background:#f5e8cc}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,29vw,475px);height:calc(100dvh - 74px)}
+#art{display:flex;flex-direction:column;min-height:0;min-width:0;justify-content:center}
+.bar{padding:12px 2%;color:var(--gold);font-size:14px}.bar select{margin-right:auto;max-width:55%;font-weight:bold}.bar option{background:#17322f}
+#frame{overflow:auto;min-height:0;flex:1;display:flex;scrollbar-color:#896c47 #0e2727}
+#paper{position:relative;margin:auto;flex:none}#view{display:block;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #ffefbf;box-shadow:0 1px 4px #0009;background:#943425;border-radius:100%;padding:0;width:16px;height:16px}
+.pin:before{position:absolute;content:"";inset:-5px}
+.pin.current,.pin:hover,.pin:focus-visible{z-index:2;outline:2px solid #ffeab6;outline-offset:3px}
+.pin.current:after,.pin:hover:after,.pin:focus-visible:after{position:absolute;content:attr(aria-label);background:#10302dee;border:1px solid #d7b578;color:white;white-space:nowrap;bottom:21px;left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:4px;pointer-events:none}
+.pin.low:after{bottom:auto;top:22px}.pin.right:after{left:auto;right:-25px;transform:none}.pin.left:after{left:-20px;transform:none}
+#local{flex-wrap:wrap;max-height:17vh;overflow:auto;padding:12px 2%;gap:6px}#local button{font-size:14px;padding:4px 8px}
+#local .current,#copy{background:var(--red);color:white}
+aside{background:var(--paper);color:var(--ink);padding:24px;overflow:auto;scrollbar-color:#ad9472 var(--paper)}
+h2{font-size:32px;margin-top:4px}h3{font-size:21px}
+#action{margin:5px 0 12px}#who,#more,#modes{flex-wrap:wrap;font-size:14px;margin:12px 0}
+#who button,#more button,.crumb button{padding:2px 6px;color:var(--red)}.crumb button{border:0;text-decoration:underline}
+.small,.crumb,small{color:#6f6555;font-size:13px}
+.trip,details{border-top:1px solid #cfbd9f;margin-top:20px;padding-top:16px}
+.row,#origin{justify-content:space-between}#origin{margin:10px 0}#origin label{flex:1;min-width:0}#start{max-width:85%}
+aside button,aside select{font-size:14px}
+input{accent-color:var(--jade)}
+#steps ol{padding-left:20px}li{padding:0 0 10px 4px}li::marker{color:var(--red)}
+#steps small,#near small{display:block}
+#draft{width:100%;resize:vertical;background:#fffaf1;display:block;font-size:15px;margin:7px 0}#copy{width:100%}
+summary{cursor:pointer}#near div{margin-top:10px}
+@media(max-width:850px){
+header{flex-wrap:wrap;gap:8px;padding:9px 4%}header a{margin-left:auto}h1{font-size:20px}#lookup{order:3;width:100%}
+main{display:block;height:auto}#art{height:56dvh}.bar{gap:4px}.bar button{padding:5px 7px}#local{max-height:11vh;padding:6px}aside{padding:18px}#local button{font-size:13px}
+.pin{width:12px;height:12px}.pin.current:after{font-size:12px}
+}

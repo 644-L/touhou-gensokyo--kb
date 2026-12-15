@@ -1,0 +1,114 @@
+{
+  "character_id": "th_marisa_kirisame",
+  "name_zh": "雾雨魔理沙",
+  "is_combatant": true,
+  "combat_style": "高速重炮直线轰炸型。以魔法扫帚的高速突进、小型八卦炉的极限魔炮火力与星形弹幕见长",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "attack_power": "「极限火花」具有全幻想乡顶级的直线穿透贯通威力",
+        "attack_range": "星尘与激光矩阵的大范围覆盖（「星光台风」「地球仪」）",
+        "danmaku_density": "火力至上风格的密集倾泻",
+        "attack_speed": "魔炮蓄力后的瞬间全宽释放"
+      },
+      "description": "火力至上主义者。代表招式「极限火花」具有全幻想乡最顶级的直线穿透贯通威力",
+      "known_performance": "一炮击穿山岩与巨树，将大理石化为齑粉",
+      "evidence": "《东方红魔乡》《东方永夜抄》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "danmaku_control": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "precision": "中规中矩，偏向大开大合",
+        "construction": "星光与激光矩阵的熟练魔力阵构筑",
+        "trajectory_variation": "直线魔炮与散射星尘的两极运用"
+      },
+      "description": "控制力中规中矩偏向大开大合，星光与激光矩阵覆盖范围广",
+      "known_performance": "「星光台风」「地球仪」展现熟练魔力阵",
+      "evidence": "《东方妖妖梦》《东方花映塚》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 5,
+      "rating_label": "顶尖",
+      "sub_attributes": {
+        "flight_ability": "骑乘魔法扫帚巡航",
+        "move_speed": "幻想乡人类中飞行速度绝对第一梯队",
+        "acceleration": "高速直线冲刺突破多道防线"
+      },
+      "description": "骑乘魔法扫帚巡航，幻想乡人类中飞行速度绝对第一梯队",
+      "known_performance": "高速直线冲刺突破多道防线",
+      "evidence": "《东方求闻史纪》《东方萃梦想》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "sub_attributes": {
+        "evasion": "完全依靠高机动擦弹规避",
+        "damage_tolerance": "凡人身躯，缺乏强力护盾（档案：易在无法穿插的密集弹幕中受创）"
+      },
+      "description": "完全依靠高机动擦弹规避，缺乏强力护盾，肉体同样为凡人身躯",
+      "known_performance": "易在极度密集且无法依靠速度穿插的弹幕中受创",
+      "evidence": "《东方红魔乡》《东方地灵殿》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "endurance": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "spirit_reserves": "依靠后天苦练与自制魔法药剂维持魔力",
+        "protracted_combat": "体力在人类中堪称怪物级（常年高强度钻研与连夜巡逻）"
+      },
+      "description": "依靠后天苦练与自制魔法药剂维持魔力，体力在人类中堪称怪物级",
+      "known_performance": "常年高强度钻研与连夜巡逻",
+      "evidence": "《东方香霖堂》《东方永夜抄》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "tactics": {
+      "rating": 4,
+      "rating_label": "强大",
+      "sub_attributes": {
+        "combat_experience": "勤奋的学习型学者，记录、解构并模仿他人招数",
+        "tactical_design": "将幽香的魔炮解构改造为自己的标志招式",
+        "adaptability": "实战中灵活换装与道具运用（【合理推断】由其试验风格推及）"
+      },
+      "description": "勤奋的学习型学者，擅长记录、解构并模仿其他强者的招数",
+      "known_performance": "将幽香的魔炮解构改造为自己的标志招式",
+      "evidence": "《东方求闻史纪》《东方文花帖》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "一流强者",
+    "summary": "自机招牌人物。在符卡规则下以极高移速与狂暴魔炮压制对手，拥有幻想乡最爽快的暴力美学",
+    "signature_spellcards": [
+      "魔符「星光台风」",
+      "恋符「极限火花」（Master Spark）",
+      "光符「地球光仪」"
+    ],
+    "rules_adaptation": "高度适应。符卡规则使她能够合法地在安全的距离外宣泄极高热量的火炮"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "高度危险（灭村级）",
+    "summary": "无规则死斗下其八卦炉极限火花足以在千米外将整个村庄或阵地蒸发；但由于缺乏概念级即死防壁，被大妖近身或遭受诅咒攻击极易瞬间致命",
+    "physical_threat": "高机动凡人体魄",
+    "concept_threat": "中等（纯粹热量与魔力暴击）",
+    "lethal_potential": "高爆蒸发级",
+    "unrestricted_weaknesses": "依赖八卦炉与扫帚等道具；肉体脆弱"
+  },
+  "combat_conditions_and_quirks": [
+    "坚信火力能解决一切问题",
+    "好胜心极强，决不向妖怪认输"
+  ],
+  "overall_credibility": "高"
+}

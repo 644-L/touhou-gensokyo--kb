@@ -1,0 +1,39 @@
+{
+  "battle_id": "bat_th07_stage6_reimu_vs_yuyuko",
+  "battle_title": "白玉楼西行妖树下决战：博丽灵梦 对 西行寺幽幽子",
+  "participants": [
+    {
+      "character_id": "th_reimu_hakurei",
+      "role": "主动进攻方/自机",
+      "condition": "突破冥界阶梯，全力以赴"
+    },
+    {
+      "character_id": "th_yuyuko_saigyouji",
+      "role": "守关方/BOSS",
+      "condition": "全盛优雅（主持聚春仪式）"
+    }
+  ],
+  "work": "东方妖妖梦 Stage 6",
+  "location": "冥界·白玉楼西行妖庭院",
+  "background_and_context": "春雪异变爆发，冥界主人西行寺幽幽子为使封印尸体的妖怪樱花西行妖绽放，命妖梦搜集幻想乡全部春度，导致地上久冬不逝。灵梦杀入冥界终结异变。",
+  "combat_objective": "灵梦夺回被劫掠的春度打破严寒；幽幽子旨在凑齐最后一丝春度解开西行妖的千年封印探寻自身生前秘密。",
+  "under_spellcard_rules": true,
+  "abilities_and_cards_used": [
+    "幽幽子：亡乡「亡我乡」、死符「惊梦」、亡舞「生者必灭之理」、终符「反魂蝶」",
+    "灵梦：博丽神符、封魔阵、梦想封印"
+  ],
+  "actual_performance": "幽幽子展现了绚丽绝美的幽蝶弹幕与诱导死亡的死生回廊，终符「反魂蝶」以八分咲至九分咲的漫天蝶羽压迫全场；灵梦在万千死之幽蝶中以极速微操规避致命擦碰，凭借强力梦想封印打断了春度汇聚，幽幽子认输释怀，春度回归大地。",
+  "result": "攻方获胜",
+  "victor_id": "th_reimu_hakurei",
+  "concessions_and_handicaps": "幽幽子完全遵守符卡规则，未动用「无条件诱导死亡」的即死权能下死手，纯粹以亡蝶弹幕竞技；且西行妖解封后其自身遗体将苏醒导致亡灵消亡，幽幽子潜意识其实并不愿彻底解封，心存留手。",
+  "validity_for_power_ranking": "完全有效（代表双方真实上限水平）",
+  "sources": [
+    "东方妖妖梦 Stage 6 剧情与结局",
+    "东方求闻史纪 幽幽子条目"
+  ],
+  "evidence_level": "原作明确",
+  "source_ids": [
+    "TH07",
+    "BOOK_PMISS"
+  ]
+}

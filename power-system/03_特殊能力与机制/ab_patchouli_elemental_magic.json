@@ -1,0 +1,33 @@
+{
+  "ability_id": "ab_patchouli_elemental_magic",
+  "ability_name": "使用魔法（操纵火+水+木+金+土+日+月）程度的能力",
+  "character_id": "th_patchouli_knowledge",
+  "category": "魔法与咒术",
+  "official_description": "操纵火＋水＋木＋金＋土＋日＋月程度的能力。精通七曜精灵魔法，擅长将东方五行与西方占星日月两两复合，创造出互补生克的强大多重属性魔法（红魔乡、求闻史纪）。",
+  "actual_demonstrated_effects": "在红魔乡与格斗作中展示：木火复合（森林大火）、水木复合（水之环与向日葵）、水火复合（蒸汽爆炸）、日月复合（卫星与皇家烈焰）；五行聚合（贤者之石）。能瞬间针对敌方属性打出相克暴击。",
+  "theoretical_extrapolations": "【合理推断】理论上掌握任何物质与自然现象的元素底层解析，只要魔导书在手，能构筑任何单体或广域自然法术。【二创澄清】她并非近战法师，所有力量纯粹依赖法术模型，肉体力量没有任何魔法增幅。",
+  "activation_conditions": "需要稳定的空气吸入念诵真言、魔导书翻阅以及灵力共振。",
+  "known_limits": "严重受限于施法者心肺耐力；复合魔法极耗心神，一旦其中一种元素配比被外部干扰（如突来狂风吹散火势），极易发生魔法反噬。",
+  "known_weaknesses": "施法读条期脆弱；极端惧怕被封闭口鼻或空气剥离法术。",
+  "countermeasures": "高速近身突脸破坏施法节奏；打断其呼吸或激起灰尘引发哮喘；使用纯粹物理巨力打破元素结界。",
+  "impact_on_spellcard_rules": "在符卡规则下是名副其实的移动属性教科书，各难度呈现严密的五行几何生克。",
+  "impact_on_unrestricted_combat": "具备毁灭大片地貌的区域核爆威能，但本体生存容错率为全幻想乡最低档。",
+  "sources": [
+    {
+      "work": "东方红魔乡",
+      "section": "角色设定文档",
+      "evidence_type": "原作明确"
+    },
+    {
+      "work": "东方求闻史纪",
+      "section": "帕秋莉·诺蕾姬条目",
+      "evidence_type": "原作明确"
+    },
+    {
+      "work": "东方萃梦想",
+      "section": "技能说明",
+      "evidence_type": "原作明确"
+    }
+  ],
+  "credibility": "高"
+}

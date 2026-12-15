@@ -1,0 +1,39 @@
+{
+  "battle_id": "bat_th06_stage5_reimu_vs_sakuya",
+  "battle_title": "红魔馆大厅长廊对决：博丽灵梦 对 十六夜咲夜",
+  "participants": [
+    {
+      "character_id": "th_reimu_hakurei",
+      "role": "主动进攻方/自机",
+      "condition": "连战疲惫但斗志高昂（已突破门卫与大图书馆）"
+    },
+    {
+      "character_id": "th_sakuya_izayoi",
+      "role": "守关方/BOSS",
+      "condition": "全盛以逸待劳"
+    }
+  ],
+  "work": "东方红魔乡 Stage 5",
+  "location": "红魔馆主走廊",
+  "background_and_context": "红雾异变爆发，博丽巫女杀入红魔馆核心区域。女仆长十六夜咲夜为了阻截入侵者保护大小姐寝室，在长廊摆下最终防线。",
+  "combat_objective": "灵梦旨在突破走廊揪出异变主谋；咲夜旨在全歼入侵者或至少拖延时间让大小姐做好准备。",
+  "under_spellcard_rules": true,
+  "abilities_and_cards_used": [
+    "咲夜：奇术「误导」、幻在「钟表之门」、时符「咲夜特制秒表」",
+    "灵梦：博丽护符、封魔阵、梦想封印"
+  ],
+  "actual_performance": "咲夜施展密集飞刀与时间静止，数度封死走廊空间；灵梦凭借绝顶的天生回避直觉与阴阳玉弹幕，强行在飞刀阵中穿插擦弹，最终以梦想封印击穿咲夜的时空防线。",
+  "result": "攻方获胜",
+  "victor_id": "th_reimu_hakurei",
+  "concessions_and_handicaps": "严格在符卡规则下展开，咲夜停表期间未直接刺杀灵梦肉身，而是留存了弹道预警时间；灵梦连战体能处于下风但凭借规则胜出。",
+  "validity_for_power_ranking": "仅代表符卡竞技水平（无法直接换算生死死斗）",
+  "sources": [
+    "东方红魔乡 Stage 5 对话与符卡回放",
+    "东方求闻史纪"
+  ],
+  "evidence_level": "原作明确",
+  "source_ids": [
+    "TH06",
+    "BOOK_PMISS"
+  ]
+}

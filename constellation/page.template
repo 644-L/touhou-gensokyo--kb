@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>幻想乡 · 众生星官图</title>
+<style>/*CSS*/</style>
+</head>
+<body data-theme="astrolabe" data-layout="astrolabe">
+<canvas id="stage" aria-label="幻想乡立体人物关系与异变星海画布"></canvas>
+
+<div class="top-hud">
+<header class="hud-left">
+  <div class="brand-box">
+    <div class="seal-mark" id="sealChar" aria-hidden="true">星</div>
+    <div class="brand-text">
+      <h1 class="brand-title" id="brandTitle">幻想乡 · 浑天星官图</h1>
+      <div class="brand-sub" id="brandSub">正在载入星官数据…</div>
+    </div>
+  </div>
+  <div class="search-wrap">
+    <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="searchInput" class="search-input" type="search" placeholder="搜角色、别名、势力或能力（按 / ）" aria-label="搜索角色、别名、势力或能力" autocomplete="off">
+    <div id="searchHits" class="search-hits" role="listbox" hidden></div>
+  </div>
+</header>
+
+<nav class="mode-bar" aria-label="画风与星图形态切换">
+  <div class="mode-group" role="tablist" aria-label="视觉画风">
+    <button class="mode-btn active" data-theme-btn="astrolabe" role="tab" aria-selected="true">浑天夜樱</button>
+    <button class="mode-btn" data-theme-btn="nebula" role="tab" aria-selected="false">流光星云</button>
+    <button class="mode-btn" data-theme-btn="parchment" role="tab" aria-selected="false">求闻宣纸</button>
+  </div>
+  <span class="mode-sep" aria-hidden="true"></span>
+  <button id="layoutToggle" class="mode-btn layout-btn" title="切换排布形态：三界星盘 ⇄ 3D 引力星云">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="3.8"/><path d="M12 3v18"/></svg>
+    <span id="layoutLabel">切星云</span>
+  </button>
+</nav>
+
+<div class="hud-right" aria-label="筛选与功能工具栏">
+  <select id="sectorSelect" class="pill" aria-label="按势力星域筛选">
+    <option value="ALL">全部星域</option>
+  </select>
+  <button id="canonBtn" class="pill" aria-pressed="false" title="仅保留 A原作 实锤关系星轨">仅A原作</button>
+  <button id="matchupBtn" class="pill active" aria-pressed="true" title="显示 14 组对抗机制考据星轨">对抗轨</button>
+  <button id="pathBtn" class="pill" aria-pressed="false" title="测算任意两位角色之间的最短原著关系路径">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 16.5C11 13 13 11 17 7.5"/></svg>
+    <span>寻路</span>
+  </button>
+  <button id="timelineBtn" class="pill" aria-pressed="false" title="按 33 场官方异变点亮参演星群">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8z"/></svg>
+    <span>异变</span>
+  </button>
+  <a class="pill nav-link" href="../locations/network/index.html" title="前往幻想乡离线行旅手册与地理网络">
+    <span>行旅</span>
+    <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+  </a>
+</div>
+</div>
+
+<section id="pathBar" class="path-bar" aria-label="羁绊最短路径寻路" hidden>
+  <label class="path-field"><span>起星</span><input id="pathA" list="charDatalist" placeholder="如：琪露诺 / 大小姐"></label>
+  <span class="path-arrow" aria-hidden="true">→</span>
+  <label class="path-field"><span>终星</span><input id="pathB" list="charDatalist" placeholder="如：神绮 / 博丽灵梦"></label>
+  <button id="pathGo" class="pill active">连星</button>
+  <button id="pathClear" class="pill">清除</button>
+  <span id="pathResult" class="path-result" aria-live="polite"></span>
+  <datalist id="charDatalist"></datalist>
+</section>
+
+<div id="sectorBanner" class="sector-banner" hidden>
+  <div class="sb-head">
+    <strong id="sbTitle"></strong>
+    <button id="sbClear" class="pill sb-close">显示全部</button>
+  </div>
+  <div id="sbDesc" class="sb-desc"></div>
+</div>
+
+<div class="hud-bottom-left">
+  <div class="camera-dock" aria-label="三维镜头操控">
+    <div class="cam-group" role="group" aria-label="视角预设">
+      <button class="pill cam-preset active" data-preset="orbit" title="立体斜仰浑天仪视角">斜仰</button>
+      <button class="pill cam-preset" data-preset="top" title="正俯瞰四重天球">俯瞰</button>
+      <button class="pill cam-preset" data-preset="side" title="侧平视三界高度分层（天界 / 幻想乡 / 幽冥地底）">平视三界</button>
+    </div>
+    <button id="autoSpinBtn" class="pill" aria-pressed="false" title="开启/暂停星海极缓巡航自转（按空格切换）">
+      <svg class="ico" id="spinIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      <span id="spinLabel">巡航</span>
+    </button>
+    <div class="cam-group" role="group" aria-label="推进与复原">
+      <button id="zoomIn" class="pill icon-pill" aria-label="推进镜头" title="推进镜头（+）"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="zoomOut" class="pill icon-pill" aria-label="拉远镜头" title="拉远镜头（-）"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button id="resetView" class="pill" title="复原镜头（0）">复原</button>
+    </div>
+    <div class="cam-group nav-pair">
+      <a class="pill nav-link mobile-only" href="../locations/network/index.html">行旅 ↗</a>
+      <a class="pill nav-link" href="../locations/atlas/gallery.html" title="前往幻想乡绘卷画册">
+        <span>画册</span>
+        <svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="legend-card">
+    <span class="leg-item"><i class="leg-line canon"></i>A原作实锤</span>
+    <span class="leg-item"><i class="leg-line wiki"></i>B Wiki汇编</span>
+    <span class="leg-item"><i class="leg-line matchup"></i>对抗考据</span>
+    <span class="leg-hint" id="hintMsg">左键转镜头 · 右键平移 · 拖星拨动 · 滚轮推拉</span>
+  </div>
+</div>
+
+<section id="timelineDock" class="timeline-dock" aria-label="官方异变编年星象" hidden>
+  <div class="tl-head">
+    <strong id="tlTitle">官方异变编年星象（33 场）</strong>
+    <div class="tl-actions">
+      <button id="tlClear" class="pill tl-btn">退出异变视图</button>
+    </div>
+  </div>
+  <div id="tlDesc" class="tl-desc">点选任意一场官方异变，压暗无关星辰，点亮参演与核心人物星群。</div>
+  <div id="tlChars" class="tl-chars" hidden></div>
+  <div id="tlStrip" class="tl-strip"></div>
+</section>
+
+<aside id="drawer" aria-label="星册详情">
+  <div class="dr-top" id="drTop"></div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<div id="tip" role="tooltip" hidden></div>
+
+<script>window.STAR_DATA=/*DATA*/;</script>
+<script>/*GRAPH_JS*/</script>
+<script>/*APP_JS*/</script>
+</body>
+</html>

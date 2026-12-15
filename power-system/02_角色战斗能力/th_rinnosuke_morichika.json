@@ -1,0 +1,124 @@
+{
+  "character_id": "th_rinnosuke_morichika",
+  "name_zh": "森近霖之助",
+  "is_combatant": false,
+  "combat_style": "非战斗人员。日常古道具鉴赏家与学者，几乎不参与弹幕对决，偶以自制半妖防具体术自卫",
+  "six_dimensions": {
+    "danmaku_output": {
+      "rating": 1,
+      "rating_label": "非常有限",
+      "sub_attributes": {
+        "attack_power": "仅能发射微弱的光弹或投掷小型道具，破坏力与凡人扔石块相当",
+        "attack_range": "视线所及数米内",
+        "danmaku_density": "极低（不成阵型）",
+        "attack_speed": "慢",
+        "fire_sustainability": "极差"
+      },
+      "description": "未修习过正规弹幕技术，缺乏战斗型灵力爆发手段",
+      "known_performance": "从未在任何官方游戏中作为战斗BOSS或自机登场，无任何战斗输出记录",
+      "evidence": "《东方香霖堂》《东方求闻史纪》",
+      "credibility": "高",
+      "unconfirmed_aspects": "若使用其收藏的高危外界武器（如草薙剑、高科技设备）理论上能产生瞬间物理杀伤，但缺乏实操证据"
+    },
+    "danmaku_control": {
+      "rating": 1,
+      "rating_label": "非常有限",
+      "sub_attributes": {
+        "precision": "基础投掷水平",
+        "construction": "无构筑概念",
+        "multi_type_control": "无",
+        "trajectory_variation": "无",
+        "complexity": "无"
+      },
+      "description": "不具备弹幕几何美学与多重弹道控制能力",
+      "known_performance": "无",
+      "evidence": "《东方香霖堂》全书",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "mobility": {
+      "rating": 2,
+      "rating_label": "基础",
+      "sub_attributes": {
+        "flight_ability": "半妖体魄使其具备最低限度的浮空自保能力，但日常出行全靠步行或骑自行车",
+        "move_speed": "普通健康成年男性水准",
+        "acceleration": "普通",
+        "turning_ability": "普通",
+        "aerial_agility": "差"
+      },
+      "description": "极少飞行，日常活动范围局限于香霖堂周边与人里道路",
+      "known_performance": "香霖堂小说中展现了普通的体能，被妖精捉弄时追赶吃力",
+      "evidence": "《东方香霖堂》各篇章",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "defense": {
+      "rating": 2,
+      "rating_label": "基础",
+      "sub_attributes": {
+        "evasion": "普通反应神经",
+        "defense_means": "身穿自制特殊面料的长袍（略带抗妖气防护），佩戴护符",
+        "shields_barriers": "无自主结界展开能力",
+        "damage_tolerance": "半人半妖体质使其寿命长于普通人类，抗击打与自愈力略强于凡人，但难挡强力妖力冲击",
+        "special_defense": "对一般妖气侵蚀有微弱抗性"
+      },
+      "description": "依靠半妖体质与道具提供被动自保，在正规战斗中极易受创",
+      "known_performance": "面对稍微强大一点的妖怪（如八云紫、萃香）进店均感到明显战栗与威压",
+      "evidence": "《东方香霖堂》中与八云紫、萃香交互时的内心描写",
+      "credibility": "高",
+      "unconfirmed_aspects": "其店内存放的秘宝是否能形成自主被动防御法阵未明"
+    },
+    "endurance": {
+      "rating": 2,
+      "rating_label": "基础",
+      "sub_attributes": {
+        "spirit_reserves": "微弱妖力与灵力混合，仅够维持日常物品鉴定",
+        "energy_recovery": "正常进食与睡眠即可恢复",
+        "continuous_casting": "使用鉴定能力时不会感到明显疲惫，但无高强度战斗续航",
+        "protracted_combat": "不适用",
+        "consumption_rate": "日常极低"
+      },
+      "description": "非战斗体质，日常研究精力充沛，但无法应对战斗消耗",
+      "known_performance": "熬夜研究古籍道具可坚持数日，但体力劳动容易疲劳",
+      "evidence": "《东方香霖堂》第1话、求闻史纪",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    },
+    "tactics": {
+      "rating": 3,
+      "rating_label": "熟练",
+      "sub_attributes": {
+        "combat_experience": "几乎为零的实战经验，深谙避战保身之道",
+        "situational_judgment": "极其敏锐的利害得失洞察力，遇险第一时间示好或寻求外援（找灵梦/魔理沙）",
+        "opponent_analysis": "善于从对手衣着、随身道具推测其底细与心理",
+        "adaptability": "良好（以商人与学者的圆滑化解争端）",
+        "tactical_design": "在道具改造与后勤辅助上拥有顶尖智慧（如为魔理沙调校八卦炉）"
+      },
+      "description": "战术智商体现在后勤整备、情报洞察与危机避让，而非战场指挥",
+      "known_performance": "多次准确判断外界道具在幻想乡的潜在危险并提前拆解封存",
+      "evidence": "《东方香霖堂》《东方儚月抄》",
+      "credibility": "高",
+      "unconfirmed_aspects": "无"
+    }
+  },
+  "spellcard_combat_evaluation": {
+    "tier_level": "非战斗人员",
+    "summary": "无符卡。未在任何符卡规则赛事中登记符卡，在符卡规则下属于完全的受保护平民角色。强行与其开战属于严重的违背规则与恃强凌弱行为",
+    "signature_spellcards": [],
+    "rules_adaptation": "不参与规则对决。但作为后勤专家，深谙符卡制作的道具材料学"
+  },
+  "unrestricted_combat_evaluation": {
+    "threat_tier": "无威胁（日常民用）",
+    "summary": "在无规则死斗中不具备主动威胁。如果被强敌逼入绝境，其唯二的自保手段是激活香霖堂店内积攒的未知危险外界遗物（如炸药、激光发生器、生化罐），具有微弱的环境自爆不可测性",
+    "physical_threat": "普通人类水准",
+    "concept_threat": "无（鉴定能力无任何攻击杀伤判定）",
+    "lethal_potential": "微弱（仅限于使用现成道具偷袭）",
+    "unrestricted_weaknesses": "肉体凡胎，任何正规战斗角色均可在瞬间将其制服"
+  },
+  "combat_conditions_and_quirks": [
+    "绝对坚守「和平中立商人」立场，极度避免被卷入妖怪异变与正面阵营冲突",
+    "经常因沉迷于对未知外界道具的推演考据而忽视身边的安全风险",
+    "深得博丽灵梦与雾雨魔理沙的自发庇护，动他是触怒两大自机的最快途径"
+  ],
+  "overall_credibility": "高"
+}

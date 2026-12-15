@@ -485,7 +485,7 @@ function scene(){
   butterfly=act==='butterfly';
   applyPalette(mirror?mirrorPalette:butterfly?butterflyPalette:previousPalette);
   if(mirror && !maze)maze=makeMirrors();
-  $('#mirrors').hidden=$('#undo').hidden=$('#pin').hidden=$('#save').hidden=!mirror;
+  $('#studio').hidden=$('#mirrors').hidden=$('#undo').hidden=$('#pin').hidden=$('#save').hidden=!mirror;
   document.body.classList.toggle('mirror',mirror);
   $('#reset').lastChild.textContent=mirror?'清空':'复位';
   if(butterfly && !butterflies)butterflies=makeButterfly();
@@ -499,7 +499,7 @@ function scene(){
   if(collapse && !horizon)horizon=makeHorizon();
   $('#acts').value=mirror?'mirror':butterfly?'butterfly':glass?'glass':collapse?'collapse':rift?'rift':'flower';
   document.body.classList.toggle('collapse',collapse);
-  $('p').textContent=mirror?'按住画光　·　点「渐隐 / 常驻」切换留光方式　·　滚轮或双指缩放':butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
+  $('p').textContent=mirror?'按住画光　·　松手续画，换镜变阵　·　滚轮或双指缩放':butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
   lensX=0; lensY=.05;
   ripples.length=sparks.length=meteors.length=trail.length=0;
   if(typeof BloomAudio!=='undefined') BloomAudio.setAct($('#acts').value);
@@ -609,6 +609,7 @@ function gap(){
   return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
 }
 canvas.onpointerdown=e=>{
+  if(mirror && e.button!==0)return;
   if(typeof BloomAudio!=='undefined') BloomAudio.unlock();
   canvas.setPointerCapture(e.pointerId);
   fingers.set(e.pointerId,e);
@@ -656,6 +657,7 @@ canvas.onpointermove=e=>{
 };
 canvas.onpointerleave=()=>{pointer.active=false;holdState.down=false;holdState.active=false;dirty=true};
 canvas.onpointerup=e=>{
+  if(mirror && !fingers.has(e.pointerId))return;
   fingers.delete(e.pointerId);
   const wasHolding=holdState.active, charge=holdState.charge;
   holdState.down=false; holdState.active=false; holdState.charge=0;
@@ -663,7 +665,7 @@ canvas.onpointerup=e=>{
   const nx=u*2-1, ny=1-v*2;
   if(mirror){
     const restore=travel<=5 && document.body.classList.contains('clean');
-    maze.finish(restore);
+    maze.finish(restore,!restore);
     if(restore)hide();
     return;
   }
@@ -731,12 +733,12 @@ canvas.onpointerup=e=>{
   if(typeof BloomAudio!=='undefined') BloomAudio.pulse('flower',u,v);
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{
-  if(mirror)maze.finish();
+  if(mirror)maze.finish(true);
   fingers.delete(e.pointerId);
   holdState.down=false; holdState.active=false; holdState.charge=0;
   dirty=true;
 };
-addEventListener('blur',()=>{holdState.down=false;holdState.active=false;holdState.charge=0;fingers.clear()});
+addEventListener('blur',()=>{if(mirror)maze.finish();holdState.down=false;holdState.active=false;holdState.charge=0;fingers.clear()});
 document.onkeydown=e=>{
   if(mirror && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){
     e.preventDefault();maze.undo();return;

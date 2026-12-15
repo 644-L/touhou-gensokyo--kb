@@ -32,7 +32,7 @@
 - [x] **[第三幕 · 引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse)**　拖动黑洞观察背景星河的双像，点「引爆」释放冲击波。光环与坍缩过程为艺术化演绎。
 - [x] **[第四幕 · 时间破碎](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass)**　点击星钟从落点裂开，碎片分别停时、顺行、逆行或快进。拖动时间轴可倒看复原过程。
 - [x] **[第五幕 · 幽蝶千重](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=butterfly)**　巨蝶振翅，群蝶逐指，松手后汇成西行妖的同人光影意象。
-- [x] **[第六幕 · 万镜迷宫](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=mirror)**　拖动绘光，在四种对称折数之间重排笔迹，观察棱镜色边与嵌套倒影。
+- [x] **[第六幕 · 万镜迷宫](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=mirror)**　拖动绘光，在四种对称折数之间重排笔迹，观察棱镜色边与嵌套倒影。可混用五种笔刷，开启自动续画，随机换镜或导出纯画面。
 - [ ] **随乐演武**　从「彼岸花开」试起，选一首本地音乐，让鼓点荡开冲击波，乐句渐强时花瓣层层舒展，高潮处整片花海一齐绽放。再试「隙间星渡」随旋律上行加速、「幽蝶千重」在乐句收尾时聚蝶成树。详见下方「音乐与声音」。
 - [ ] **漫游与观赏**　切换自由镜头与自动巡游。为原创图案设计不同主题，尝试灵梦的红白结界、魔理沙的螺旋星轨、咲夜的银光停时、幽幽子的蝶与扇、妹红的火羽、紫的隙间、恋恋的隐现心形和蕾米莉亚的猩红月轮。
 - [ ] **挑战模式**　操纵小光点穿过花瓣之间的空隙，失败后可以立即重试同一段。

@@ -6,8 +6,8 @@ function makeGlass(){
   const layer=()=>document.createElement('canvas').getContext('2d');
   const face=layer(), spiral=layer(), clocks=Array.from({length:4},layer);
   let w,h,r,cx,cy, shards=[], hitX=.5, hitY=.475;
-  let flash=0, shake=0, preFreeze=0, preFreezeTotal=1.05, frozenTime=0, clockCached=false, lastFrameMs=performance.now();
-  const SHATTER_T=5.0;
+  let flash=0, shake=0, preFreeze=0, preFreezeTotal=1.5, frozenTime=0, clockCached=false, lastFrameMs=performance.now();
+  const SHATTER_T=8.0;
   const motes=[], rings=[];
   const bgStars=stars.slice(0,220);
   const themes=[
@@ -304,14 +304,14 @@ function makeGlass(){
       return;
     }
 
-    // 0..5.0s intact clock (plenty of time to click!) -> 5.0s instant 0.36s burst -> 17.5..22.5s rewind -> intact
+    // 0..8.0s intact clock (matches "碎裂" mark!) -> 8.0s burst -> 18..23s rewind -> 24s intact
     const burstU=clamp((t-SHATTER_T)/.38,0,1);
     const burstIn=1-(1-burstU)*(1-burstU)*(1-burstU);
-    const rewindOut=1-ease((t-17.5)/5.0);
+    const rewindOut=1-ease((t-18.0)/5.0);
     const spread=burstIn*rewindOut;
     const nowTime=holding?t:t-(t-SHATTER_T)*spread;
 
-    if(t<SHATTER_T-.05||t>=22.5){
+    if(t<SHATTER_T-.05||t>=23.0){
       if(!holding || !clockCached){dial(clocks[0],nowTime);clockCached=true}
       ctx.save();
       if(shake>.01){
@@ -362,10 +362,10 @@ function makeGlass(){
 
     for(const s of shards){
       const age=t-SHATTER_T-s.delay;
-      s.crack=ease(age*14)*(1-ease((t-21.2)/1.3));
+      s.crack=ease(age*14)*(1-ease((t-21.8)/1.2));
       const fu=clamp(age/.36,0,1);
       const snapOut=1-(1-fu)*(1-fu)*(1-fu);
-      s.fly=snapOut*(1-ease((t-17.5)/4.8));
+      s.fly=snapOut*(1-ease((t-18.0)/4.8));
       s.z=s.fly*s.depth;
       if(!holding){
         s.kickX*=Math.exp(-realDt*2.6);

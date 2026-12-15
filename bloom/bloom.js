@@ -502,7 +502,7 @@ function scene(){
   track.ariaLabel=glass?'破碎进度':collapse?'坍缩进度':rift?'穿越进度':'花期进度';
   const steps=glass?['星钟','碎裂','错时','复原']:collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
   document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
-  t=glass?.7:collapse?3:rift?5:8;
+  t=glass?0:collapse?3:rift?5:8;
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
   play(!reduced);
   tour(!reduced);
@@ -619,8 +619,8 @@ canvas.onpointerup=e=>{
   const nx=u*2-1, ny=1-v*2;
   if(wasHolding){
     if(glass){
-      if(t<1.4 || t>=19.5){clockwork.fracture(u,v,true);t=1.45;play(true)}
-      clockwork.shockwave(u,v,1.25+charge*1.1);
+      clockwork.eruptNow(u,v,1.25+charge*1.1);
+      play(true);
       if(typeof BloomAudio!=='undefined') BloomAudio.pulse('release',u,v);
     }else if(collapse){
       t=13.5; play(true); triggerShake(1);
@@ -641,7 +641,8 @@ canvas.onpointerup=e=>{
   if(travel>5)return;
   if(document.body.classList.contains('clean')){hide();return}
   if(glass){
-    if(t>=1.4 && t<16){
+    if(clockwork.isFrozen && clockwork.isFrozen())return;
+    if(t>=clockwork.SHATTER_T && t<18){
       clockwork.shockwave(u,v,1.0);
       if(typeof BloomAudio!=='undefined') BloomAudio.pulse('shatter',u,v);
       dirty=true;
@@ -671,7 +672,12 @@ canvas.onpointerup=e=>{
   spawnBurst(nx,ny,'flower');
   if(typeof BloomAudio!=='undefined') BloomAudio.pulse('flower',u,v);
 };
-canvas.onlostpointercapture=e=>fingers.delete(e.pointerId);
+canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  fingers.delete(e.pointerId);
+  holdState.down=false; holdState.active=false; holdState.charge=0;
+  dirty=true;
+};
+addEventListener('blur',()=>{holdState.down=false;holdState.active=false;holdState.charge=0;fingers.clear()});
 document.onkeydown=e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape')document.body.classList.remove('clean');

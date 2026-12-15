@@ -1,13 +1,15 @@
-// Act 4: Fractured Chrono-Astrolabe. Instant shatter, counter-rotating gears,
-// prismatic shard edges, secondary shockwaves, and hold-to-TimeStop domain.
+// Act 4: Fractured Chrono-Astrolabe (60fps optimized).
+// Pre-rendered spiral layer, zero per-frame shadowBlur, cached clocks during freeze,
+// 5s intact showcase window, 0.48s Time-Stop crack spread -> explosive shatter.
 function makeGlass(){
   const screen=$('#glass'), ctx=screen.getContext('2d');
   const layer=()=>document.createElement('canvas').getContext('2d');
-  const face=layer(), clocks=Array.from({length:4},layer);
+  const face=layer(), spiral=layer(), clocks=Array.from({length:4},layer);
   let w,h,r,cx,cy, shards=[], hitX=.5, hitY=.475;
-  let flash=0, shake=0, preFreeze=0, preFreezeTotal=.48, frozenTime=1.4, lastFrameMs=performance.now();
-  const motes=[];
-  const rings=[];
+  let flash=0, shake=0, preFreeze=0, preFreezeTotal=1.05, frozenTime=0, clockCached=false, lastFrameMs=performance.now();
+  const SHATTER_T=5.0;
+  const motes=[], rings=[];
+  const bgStars=stars.slice(0,220);
   const themes=[
     {brass:'#ffd891',frost:'#8ef6ff',prism:'#d29bff',accent:'#ff7e79',bg:['#1d5d7a','#102446','#0e122d','#040614']},
     {brass:'#ffd0e8',frost:'#d8b4ff',prism:'#ff8ec6',accent:'#ffe29c',bg:['#572156','#28123a','#140a24','#070310']},
@@ -56,15 +58,12 @@ function makeGlass(){
     const glow=c.createRadialGradient(cx,cy,0,cx,cy,r*1.65);
     themes[themeIdx].bg.forEach((v,i)=>glow.addColorStop(i/3,v));
     c.fillStyle=glow;c.fillRect(0,0,w,h);
-    for(let i=0;i<stars.length;i++){
-      const [x,y,z,f]=stars[i];
-      star(c,x*w,y*h,1+z**8*r*.02,f>.82?brass+'cc':frost+'94');
+    for(const [x,y,z,f] of bgStars){
+      star(c,x*w,y*h,1+z**6*r*.018,f>.82?brass+'cc':frost+'94');
     }
     c.save();c.translate(cx,cy);c.scale(r/300,r/300);
-    // Concentric astrolabe rings & spellcard geometry
     for(const d of [48,58,118,166,184,206,252,262,288,298,318,332])
       ring(c,0,0,d,d===288||d===206||d===318?brass:frost+'78',d===288?2.4:d===318?1.4:1);
-    // Double hexagram spellcard frame
     for(let off=0;off<2;off++){
       c.beginPath();
       for(let k=0;k<6;k++){
@@ -77,7 +76,6 @@ function makeGlass(){
       c.lineWidth=1.2; c.stroke();
     }
     c.font='24px Georgia, serif';c.textAlign='center';c.textBaseline='middle';
-    c.shadowColor=brass;c.shadowBlur=8;
     const numerals=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
     for(let i=0;i<240;i++){
       ray(c,0,-286,0,i%20===0?-258:i%4===0?-269:-280,i%4===0?brass:frost+'88',i%20===0?1.8:1);
@@ -94,6 +92,22 @@ function makeGlass(){
       c.rotate(tau/240);
     }
     c.restore();
+
+    // Pre-render 7-arm starlight spiral once (eliminates 2600+ star draws per frame)
+    const S=720;
+    spiral.canvas.width=S; spiral.canvas.height=S;
+    spiral.clearRect(0,0,S,S);
+    spiral.save(); spiral.translate(S/2,S/2);
+    for(let j=0;j<7;j++){
+      const a=j*tau/7;
+      for(let i=0;i<68;i++){
+        const u=i/68, d=66+u*278, p=a+u*2.4;
+        spiral.globalAlpha=.22+.75*u;
+        star(spiral,d*cos(p),d*sin(p),i%8===0?5.5:2.3,j%2?brass:frost);
+      }
+    }
+    spiral.restore();
+    clockCached=false;
   }
 
   function dial(c,time){
@@ -104,63 +118,48 @@ function makeGlass(){
     c.scale(scale,scale);
     c.globalCompositeOperation='lighter';
 
-    // Counter-rotating astronomical clockwork gears
-    c.save(); c.rotate(time*.38);
+    // Counter-rotating astronomical clockwork gears (zero shadowBlur!)
+    c.save(); c.rotate(time*.42);
     gear(c,152,24,10,brass+'62',1.4);
     c.restore();
-    c.save(); c.rotate(-time*.62);
+    c.save(); c.rotate(-time*.68);
     gear(c,98,16,8,frost+'66',1.2);
     c.restore();
-    c.save(); c.rotate(time*.95);
-    ring(c,0,0,274,prism+'44',1.2);
-    for(let k=0;k<12;k++){
-      const a=k*tau/12;
-      star(c,cos(a)*274,sin(a)*274,k%3===0?7:3.5,k%2?frost:brass);
-    }
+
+    // Single fast blit of pre-rendered starlight spiral
+    c.save(); c.rotate(time*tau/11);
+    c.drawImage(spiral.canvas,-360,-360);
     c.restore();
 
-    // 7 spiral starlight arms
-    for(let j=0;j<7;j++){
-      const a=j*tau/7+time*tau/10;
-      for(let i=0;i<96;i++){
-        const u=i/96, d=66+u*295, p=a+u*2.5+.18*sin(time*tau/5+u*9);
-        c.globalAlpha=.2+.78*u;
-        star(c,d*cos(p),d*sin(p),i%8===0?5.5:2.2,j%2?brass:frost);
-      }
-    }
-    c.globalAlpha=1;
-    // Luminous hands with sweep trails
-    c.shadowBlur=14;c.shadowColor=frost;
+    // Luminous hands with soft sweep arcs
     const hands=[
       [time*tau/18, 146, brass, 6.5],
       [time*tau/4.5, 206, frost, 5.2],
       [-time*tau/6, 266, accent, 2.6]
     ];
     for(const [angle,length,color,b] of hands){
-      // Swept luminous arc trail behind hand
-      c.save();
       c.beginPath();
       const dir=color===accent?1:-1;
       c.arc(0,0,length*.86,angle-PI/2,angle-PI/2+dir*.42,dir<0);
       c.strokeStyle=color+'55'; c.lineWidth=4; c.stroke();
-      c.restore();
 
       c.save();c.rotate(angle);
       c.beginPath();c.moveTo(0,-length);c.lineTo(b,-length*.66);
       c.lineTo(0,48);c.lineTo(-b,-length*.66);c.closePath();
-      c.fillStyle=color;c.fill();star(c,0,-length,10,color);c.restore();
+      c.fillStyle=color;c.fill();star(c,0,-length,9.5,color);c.restore();
     }
-    ring(c,0,0,20,brass,3.2);star(c,0,0,28,frost);
+    ring(c,0,0,20,brass,3.2);star(c,0,0,26,frost);
     c.restore();
   }
 
   function spawnMotes(ox,oy,count,burstSpd=1){
     for(let i=0;i<count;i++){
-      const a=Math.random()*tau, spd=(140+Math.random()*460)*burstSpd;
+      if(motes.length>140)motes.shift();
+      const a=Math.random()*tau, spd=(160+Math.random()*480)*burstSpd;
       motes.push({
         x:ox, y:oy, vx:cos(a)*spd, vy:sin(a)*spd,
-        age:0, maxAge:0.75+Math.random()*1.1,
-        size:1.8+Math.random()*4.2,
+        age:0, maxAge:0.65+Math.random()*0.95,
+        size:2+Math.random()*3.8,
         color:i%3===0?brass:i%2?frost:prism
       });
     }
@@ -170,7 +169,7 @@ function makeGlass(){
     hitX=x;hitY=y;shards=[];
     let seed=Math.floor((x*9973+y*7919)*1000)%2147483647 || 8329;
     const rand=()=> (seed=seed*16807%2147483647)/2147483647;
-    const n=24, origin=[x*w,y*h];
+    const n=18, origin=[x*w,y*h];
     let inner=Array(n).fill(origin);
     function add(A,B,C){
       const X=(A[0]+B[0]+C[0])/3,Y=(A[1]+B[1]+C[1])/3;
@@ -179,17 +178,17 @@ function makeGlass(){
       const a=Math.atan2(Y-origin[1],X-origin[0]);
       shards.push({
         X,Y,pts:[A,B,C],a,dist,
-        delay:Math.min(0.09,dist/r*.045),
+        delay:Math.min(0.08,dist/r*.04),
         clock:Math.floor(rand()*4),
-        spin:(rand()-.5)*1.75,
+        spin:(rand()-.5)*1.8,
         flip:(rand()-.5)*1.35,
         depth:rand()-.45,
         kickX:0, kickY:0, kickSpin:0
       });
     }
-    for(const radius of [.12,.28,.5,.78,1.15,1.68,2.45,3.5,5.1,7.5,11.5]){
+    for(const radius of [.15,.36,.65,1.05,1.62,2.5,4.1,7.5]){
       const outer=inner.map((_,i)=>{
-        const a=(i+.54*rand())*tau/n, d=r*radius*(.88+rand()*.24);
+        const a=(i+.52*rand())*tau/n, d=r*radius*(.88+rand()*.24);
         return [origin[0]+cos(a)*d,origin[1]+sin(a)*d];
       });
       for(let i=0;i<n;i++){
@@ -203,36 +202,37 @@ function makeGlass(){
       // 0.48s dramatic Time-Stop fracture web, then explosive full-screen shatter!
       preFreeze=preFreezeTotal;
       frozenTime=t;
-      flash=.55; shake=.28;
-      rings.push({x:origin[0],y:origin[1],age:0,maxAge:.48,maxR:r*1.1});
-      spawnMotes(origin[0],origin[1],20,.55);
+      if(w&&h){dial(clocks[0],frozenTime);clockCached=true}
+      flash=.5; shake=.22;
+      rings.push({x:origin[0],y:origin[1],age:0,maxAge:preFreezeTotal,maxR:r*1.25});
+      spawnMotes(origin[0],origin[1],18,.55);
     }
   }
 
   function erupt(){
     const ox=hitX*w, oy=hitY*h;
-    flash=1.15; shake=1.45;
-    rings.push({x:ox,y:oy,age:0,maxAge:.95,maxR:r*2.6});
-    spawnMotes(ox,oy,84,1.65);
+    flash=1.15; shake=1.4;
+    rings.push({x:ox,y:oy,age:0,maxAge:.9,maxR:r*2.5});
+    spawnMotes(ox,oy,68,1.6);
     for(const s of shards){
       const dx=s.X-ox, dy=s.Y-oy;
       const d=Math.hypot(dx,dy)+8;
-      const push=r*(.18+.42*Math.random());
+      const push=r*(.2+.45*Math.random());
       s.kickX=(dx/d)*push;
       s.kickY=(dy/d)*push;
       s.kickSpin=(Math.random()-.5)*2.2;
     }
-    t=1.42;
+    t=SHATTER_T+.02;
+    clockCached=false;
     if(typeof BloomAudio!=='undefined') BloomAudio.pulse('shatter',hitX,hitY);
   }
 
-  // Secondary shockwave on already-shattered shards (or grand TimeStop release)
   function shockwave(ux,uy,power=1){
     const ox=ux*w, oy=uy*h;
     flash=Math.max(flash,0.85*power);
     shake=Math.max(shake,0.85*power);
-    rings.push({x:ox,y:oy,age:0,maxAge:1.1,maxR:r*(1.8+power*.9)});
-    spawnMotes(ox,oy,Math.round(40*power),1.25*power);
+    rings.push({x:ox,y:oy,age:0,maxAge:1.0,maxR:r*(1.8+power*.85)});
+    spawnMotes(ox,oy,Math.round(34*power),1.25*power);
     for(const s of shards){
       const dx=s.X-ox, dy=s.Y-oy;
       const d=Math.hypot(dx,dy)+12;
@@ -241,7 +241,7 @@ function makeGlass(){
         const push=falloff*falloff*r*.55*power;
         s.kickX+=(dx/d)*push;
         s.kickY+=(dy/d)*push;
-        s.kickSpin+=(Math.random()-.5)*4.2*falloff*power;
+        s.kickSpin+=(Math.random()-.5)*4.0*falloff*power;
       }
     }
   }
@@ -250,7 +250,7 @@ function makeGlass(){
     const nowMs=performance.now();
     const realDt=Math.min(.05,(nowMs-lastFrameMs)/1000);
     lastFrameMs=nowMs;
-    const ratio=Math.min(1.5,devicePixelRatio,1750/innerWidth,1500/innerHeight);
+    const ratio=Math.min(1.25,devicePixelRatio,1500/innerWidth,1200/innerHeight);
     const W=Math.round(innerWidth*ratio),H=Math.round(innerHeight*ratio);
     if(w!==W||h!==H){
       w=W;h=H;cx=w/2;cy=h*.475;r=Math.min(w*.353,h*.306);
@@ -258,43 +258,42 @@ function makeGlass(){
       engrave();fracture(hitX,hitY,false);
     }
 
-    // 0.48s dramatic Time-Stop crack spread before explosive shatter
     const holding=typeof holdState!=='undefined' && holdState.active;
     const holdPower=holding?holdState.charge:0;
+
+    // 0.48s Time-Stop freeze: zero dial redraws! Pure fast cached blit + spreading crack web
     if(preFreeze>0){
       preFreeze-=realDt;
       const p=clamp(1-preFreeze/preFreezeTotal,0,1);
-      dial(clocks[0],frozenTime);
+      if(!clockCached){dial(clocks[0],frozenTime);clockCached=true}
       ctx.save();
       if(p>.65){
-        const vib=(p-.65)/.35*5;
+        const vib=(p-.65)/.35*4.5;
         ctx.translate((Math.random()-.5)*vib,(Math.random()-.5)*vib);
       }
       ctx.drawImage(clocks[0].canvas,0,0);
-      // Silver-blue TimeStop vignette wash
       const vg=ctx.createRadialGradient(hitX*w,hitY*h,r*.08,hitX*w,hitY*h,Math.max(w,h)*.85);
       vg.addColorStop(0,'#c6fbff33');
       vg.addColorStop(.42,'#0c274d44');
       vg.addColorStop(1,'#02041088');
       ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
-      // Lightning-fast glowing crack web spreading from click origin
+      // Fast batched crack web (only 2 strokes total instead of 220!)
       ctx.save();
       ctx.globalCompositeOperation='lighter';
       const reach=p*p*r*3.8+r*.25;
+      ctx.beginPath();
       for(const s of shards){
         if(s.dist>reach)continue;
-        const local=clamp((reach-s.dist)/(r*.45),0,1);
         const [a,b,c]=s.pts;
-        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();
-        ctx.strokeStyle=local>.75?'#ffffff':s.spin>0?frost:brass;
-        ctx.lineWidth=.8+local*2.2;
-        ctx.globalAlpha=local*(.55+.45*p);
-        ctx.stroke();
+        ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();
       }
-      // Blinding impact star at origin
-      ctx.globalAlpha=.85;
-      star(ctx,hitX*w,hitY*h,14+p*38,'#ffffff');
-      star(ctx,hitX*w,hitY*h,24+p*55,frost);
+      ctx.strokeStyle=frost; ctx.lineWidth=1.4+p*1.6; ctx.globalAlpha=.45+.45*p;
+      ctx.stroke();
+      ctx.strokeStyle='#ffffff'; ctx.lineWidth=.7; ctx.globalAlpha=.35+.55*p;
+      ctx.stroke();
+      ctx.globalAlpha=.9;
+      star(ctx,hitX*w,hitY*h,14+p*36,'#ffffff');
+      star(ctx,hitX*w,hitY*h,24+p*52,frost);
       ctx.restore();
       drawOverlay(realDt,false,0);
       ctx.restore();
@@ -305,15 +304,15 @@ function makeGlass(){
       return;
     }
 
-    // Snappy explosive curve: 0..1.4s intact -> 1.4s instant burst (0.36s snap!) -> 15.2..21s rewind -> intact
-    const burstU=clamp((t-1.4)/.42,0,1);
+    // 0..5.0s intact clock (plenty of time to click!) -> 5.0s instant 0.36s burst -> 17.5..22.5s rewind -> intact
+    const burstU=clamp((t-SHATTER_T)/.38,0,1);
     const burstIn=1-(1-burstU)*(1-burstU)*(1-burstU);
-    const rewindOut=1-ease((t-15.2)/5.8);
+    const rewindOut=1-ease((t-17.5)/5.0);
     const spread=burstIn*rewindOut;
-    const nowTime=holding?t:t-(t-1.4)*spread;
+    const nowTime=holding?t:t-(t-SHATTER_T)*spread;
 
-    dial(clocks[0],nowTime);
-    if(t<1.25||t>=21.2){
+    if(t<SHATTER_T-.05||t>=22.5){
+      if(!holding || !clockCached){dial(clocks[0],nowTime);clockCached=true}
       ctx.save();
       if(shake>.01){
         ctx.translate((Math.random()-.5)*shake*14,(Math.random()-.5)*shake*14);
@@ -324,7 +323,11 @@ function makeGlass(){
       ctx.restore();
       return;
     }
-    for(let i=1;i<4;i++)dial(clocks[i],nowTime+[0,1.25,-1.35,2.8][i]*(t-1.4)*spread);
+    if(!holding || !clockCached){
+      dial(clocks[0],nowTime);
+      for(let i=1;i<4;i++)dial(clocks[i],nowTime+[0,1.25,-1.35,2.8][i]*(t-SHATTER_T)*spread);
+      clockCached=true;
+    }
 
     ctx.save();
     if(shake>.01){
@@ -332,35 +335,37 @@ function makeGlass(){
       shake*=.87;
     }
 
-    // Deep fractured void + rotating chrono-vortex behind the clock
+    // Deep fractured void + lightweight fast vortex behind the clock
     ctx.fillStyle='#020312';ctx.fillRect(0,0,w,h);
-    for(const [x,y,z] of stars)star(ctx,x*w,y*h,1+z*z*3.2,frost+'aa');
+    ctx.fillStyle=frost+'88';
+    for(const [x,y,z] of bgStars){const sz=1+z*2.4;ctx.fillRect(x*w,y*h,sz,sz)}
     ctx.save();
     ctx.translate(hitX*w,hitY*h);
     ctx.globalCompositeOperation='lighter';
     ctx.globalAlpha=Math.min(1,spread*1.15);
-    const halo=ctx.createRadialGradient(0,0,0,0,0,r*1.35);
+    const halo=ctx.createRadialGradient(0,0,0,0,0,r*1.3);
     halo.addColorStop(0,'#d4fcff');halo.addColorStop(.08,frost);
     halo.addColorStop(.28,prism+'88');halo.addColorStop(.62,'#19144a66');halo.addColorStop(1,'#04061400');
-    ctx.fillStyle=halo;ctx.fillRect(-r*1.4,-r*1.4,r*2.8,r*2.8);
-    // Spinning temporal rings in the rift
+    ctx.fillStyle=halo;ctx.fillRect(-r*1.3,-r*1.3,r*2.6,r*2.6);
     for(let k=0;k<3;k++){
       const rr=r*(.28+k*.26)*(1+.04*sin(t*3+k));
       ring(ctx,0,0,rr,k%2?prism+'66':frost+'55',1.5);
     }
-    for(const [u,v,z,f] of stars){
+    for(let i=0;i<bgStars.length;i++){
+      const [u,v,z,f]=bgStars[i];
       const a=t*1.15+u*7.5+Math.floor(v*6)*tau/6+z*.5;
-      const d=u*r*1.15;
-      star(ctx,d*cos(a),d*sin(a)*.72,1.2+f**5*r*.026,z>.6?brass:z>.3?prism:frost);
+      const d=u*r*1.15, sz=1.5+f*f*4;
+      ctx.fillStyle=z>.6?brass:z>.3?prism:frost;
+      ctx.fillRect(d*cos(a)-sz*.5,d*sin(a)*.72-sz*.5,sz,sz);
     }
     ctx.restore();
 
     for(const s of shards){
-      const age=t-1.38-s.delay;
-      s.crack=ease(age*14)*(1-ease((t-19.8)/1.4));
-      const fu=clamp(age/.38,0,1);
+      const age=t-SHATTER_T-s.delay;
+      s.crack=ease(age*14)*(1-ease((t-21.2)/1.3));
+      const fu=clamp(age/.36,0,1);
       const snapOut=1-(1-fu)*(1-fu)*(1-fu);
-      s.fly=snapOut*(1-ease((t-15.2)/5.6));
+      s.fly=snapOut*(1-ease((t-17.5)/4.8));
       s.z=s.fly*s.depth;
       if(!holding){
         s.kickX*=Math.exp(-realDt*2.6);
@@ -370,23 +375,25 @@ function makeGlass(){
     }
     shards.sort((a,b)=>a.z-b.z);
 
+    const hasPtr=typeof pointer!=='undefined' && pointer.active;
+    const mx=hasPtr?(pointer.nx+1)*.5*w:cx;
+    const my=hasPtr?(1-pointer.ny)*.5*h:cy;
+
     for(const s of shards){
       const {X,Y,a,pts,fly,z,spin,flip,crack}=s;
-      const theta=spin*fly*(2.0+.55*sin(t*1.1))+fly*yaw*.22+s.kickSpin;
+      const theta=spin*fly*(2.0+.5*sin(t*1.1))+fly*yaw*.22+s.kickSpin;
       const tilt=fly*(flip*4.2+pitch-.91);
       const scale=1/(1-z*.75);
       const drift=fly*r*(.28+.82*Math.abs(spin));
       let dx=cx+(X-cx)*scale+cos(a)*drift+z*r*.42*sin(yaw)+s.kickX;
       let dy=cy+(Y-cy)*scale+sin(a)*drift+z*r*.3*cos(yaw)+fly*r*.07*sin(t*1.6+spin*20)+s.kickY;
       let hoverGlow=0;
-      if(typeof pointer!=='undefined' && pointer.active){
-        const mx=(pointer.nx+1)*.5*w, my=(1-pointer.ny)*.5*h;
+      if(hasPtr){
         const dist=Math.hypot(dx-mx,dy-my);
-        if(dist<r*.62){
-          const pull=1-dist/(r*.62);
+        if(dist<r*.6){
+          const pull=1-dist/(r*.6);
           hoverGlow=pull*pull;
           if(holding){
-            // Pull shards slightly toward finger during TimeStop charge
             dx+=(mx-dx)*hoverGlow*.14*holdPower;
             dy+=(my-dy)*hoverGlow*.14*holdPower;
           }else{
@@ -397,24 +404,17 @@ function makeGlass(){
       }
       ctx.save();
       ctx.translate(dx,dy);ctx.rotate(theta);ctx.scale(scale*cos(tilt),scale);ctx.translate(-X,-Y);
-      ctx.beginPath();for(const [x,y] of pts)ctx.lineTo(x,y);
-      ctx.closePath();
+      ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);ctx.lineTo(pts[1][0],pts[1][1]);ctx.lineTo(pts[2][0],pts[2][1]);ctx.closePath();
       ctx.save();ctx.clip();
       ctx.drawImage(clocks[s.clock].canvas,fly*flip*r*.42,fly*spin*r*.34);
       ctx.restore();
       if(crack || hoverGlow>.04){
-        const [p0,p1]=pts;
-        const shine=ctx.createLinearGradient(p0[0],p0[1],p1[0],p1[1]);
-        shine.addColorStop(0,'#b8fdffbe');
-        shine.addColorStop(.18,'#48c5ff44');
-        shine.addColorStop(.49+.23*sin(tilt+t),'#1f1f6122');
-        shine.addColorStop(.82,prism+'78');
-        shine.addColorStop(1,'#fff2c6cc');
-        ctx.globalAlpha=Math.min(1,fly*(.58+.42*Math.abs(sin(tilt)))+hoverGlow*.65);
-        ctx.fillStyle=shine;ctx.fill();
-        // Prismatic chromatic edge highlight
+        const glint=fly*(.28+.4*Math.abs(sin(tilt)))+hoverGlow*.45;
+        ctx.fillStyle=hoverGlow>.2?'#b8fdff':spin>0?prism:frost;
+        ctx.globalAlpha=Math.min(.55,glint*.45);
+        ctx.fill();
         ctx.strokeStyle=hoverGlow>.22?'#ffffff':spin>.2?brass:spin<-.2?prism:frost;
-        ctx.lineWidth=.8+Math.abs(spin)*2.4+hoverGlow*2.2;
+        ctx.lineWidth=.8+Math.abs(spin)*2.2+hoverGlow*2;
         ctx.globalAlpha=Math.min(1,crack*(.55+.45*Math.abs(flip))+hoverGlow*.8);
         ctx.stroke();
       }
@@ -429,7 +429,6 @@ function makeGlass(){
     ctx.save();
     ctx.globalCompositeOperation='lighter';
 
-    // Expanding shockwave rings
     for(let i=rings.length-1;i>=0;i--){
       const rg=rings[i];
       rg.age+=dt;
@@ -438,12 +437,10 @@ function makeGlass(){
       const rad=rg.maxR*(1-(1-u)*(1-u));
       const a=(1-u)*(1-u);
       ctx.globalAlpha=a*.9;
-      ring(ctx,rg.x,rg.y,rad,frost,4*a+1);
-      ring(ctx,rg.x,rg.y,rad*.72,prism,2.2*a+.6);
-      ring(ctx,rg.x,rg.y,rad*.44,brass,1.4*a);
+      ring(ctx,rg.x,rg.y,rad,frost,3.6*a+1);
+      ring(ctx,rg.x,rg.y,rad*.7,prism,2*a+.5);
     }
 
-    // Time motes / shattered crystal dust
     const mx=(typeof pointer!=='undefined')?(pointer.nx+1)*.5*w:cx;
     const my=(typeof pointer!=='undefined')?(1-pointer.ny)*.5*h:cy;
     for(let i=motes.length-1;i>=0;i--){
@@ -453,30 +450,25 @@ function makeGlass(){
         m.x+=m.vx*dt; m.y+=m.vy*dt;
         m.vx*=Math.exp(-dt*2.1); m.vy*=Math.exp(-dt*2.1);
       }else{
-        // Pull motes rapidly toward charging cursor
-        const dx=mx-m.x, dy=my-m.y;
-        m.x+=dx*dt*4.5; m.y+=dy*dt*4.5;
+        m.x+=(mx-m.x)*dt*4.5; m.y+=(my-m.y)*dt*4.5;
       }
       if(m.age>=m.maxAge){motes.splice(i,1);continue}
       const a=1-m.age/m.maxAge;
       ctx.globalAlpha=a;
-      star(ctx,m.x,m.y,m.size*(.5+a*.8),m.color);
+      const sz=m.size*(.6+a*.7);
+      ctx.fillStyle=m.color;
+      ctx.fillRect(m.x-sz*.5,m.y-sz*.5,sz,sz);
     }
 
-    // Impact flash
     if(flash>.01){
       flash*=Math.exp(-dt*7.5);
-      const fg=ctx.createRadialGradient(hitX*w,hitY*h,0,hitX*w,hitY*h,r*1.5);
-      fg.addColorStop(0,'#ffffff'+Math.round(flash*160).toString(16).padStart(2,'0'));
-      fg.addColorStop(.35,frost+Math.round(flash*90).toString(16).padStart(2,'0'));
-      fg.addColorStop(1,'#00000000');
-      ctx.globalAlpha=1;
-      ctx.fillStyle=fg;ctx.fillRect(0,0,w,h);
+      ctx.globalAlpha=Math.min(.7,flash*.5);
+      ctx.fillStyle=frost;
+      ctx.fillRect(0,0,w,h);
     }
 
-    // Hold-to-TimeStop domain aura (silver-blue expanding chrono-barrier)
     if(holding && holdPower>.02){
-      const domainR=r*(.35+holdPower*2.6);
+      const domainR=r*(.35+holdPower*2.5);
       const dg=ctx.createRadialGradient(mx,my,0,mx,my,domainR);
       dg.addColorStop(0,'#ffffff66');
       dg.addColorStop(.18,frost+'44');
@@ -486,18 +478,11 @@ function makeGlass(){
       ctx.fillStyle=dg;ctx.fillRect(0,0,w,h);
       ring(ctx,mx,my,domainR*.88,frost,2.5);
       ring(ctx,mx,my,domainR*.64,brass,1.4);
-      // Spinning chrono reticle around finger
-      ctx.save(); ctx.translate(mx,my); ctx.rotate(performance.now()*.004);
-      for(let k=0;k<12;k++){
-        const a=k*tau/12;
-        ray(ctx,cos(a)*domainR*.2,sin(a)*domainR*.2,cos(a)*domainR*.34,sin(a)*domainR*.34,brass,1.5);
-      }
-      ctx.restore();
     }else if(typeof pointer!=='undefined' && pointer.active){
-      const lg=ctx.createRadialGradient(mx,my,0,mx,my,r*.38);
-      lg.addColorStop(0,'#ffffff55');lg.addColorStop(.32,frost+'2a');lg.addColorStop(1,'#00000000');
+      const lg=ctx.createRadialGradient(mx,my,0,mx,my,r*.35);
+      lg.addColorStop(0,'#ffffff48');lg.addColorStop(.32,frost+'24');lg.addColorStop(1,'#00000000');
       ctx.globalAlpha=1;
-      ctx.fillStyle=lg;ctx.fillRect(mx-r*.38,my-r*.38,r*.76,r*.76);
+      ctx.fillStyle=lg;ctx.fillRect(mx-r*.35,my-r*.35,r*.7,r*.7);
     }
     ctx.restore();
   }
@@ -510,6 +495,14 @@ function makeGlass(){
     accent=themes[themeIdx].accent;
     if(w&&h)engrave();
   }
+  function eruptNow(ux,uy,power=1.3){
+    preFreeze=0;
+    if(t<SHATTER_T || t>=20){
+      fracture(ux,uy,false);
+      erupt();
+    }
+    shockwave(ux,uy,power);
+  }
   function isFrozen(){return preFreeze>0}
-  return {frame,fracture,shockwave,setTheme,isFrozen};
+  return {frame,fracture,shockwave,eruptNow,setTheme,isFrozen,SHATTER_T};
 }

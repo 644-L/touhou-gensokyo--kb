@@ -1,18 +1,43 @@
-# 东方幻想乡知识库 · Gensokyo
+<div align="center">
 
-**从雾之湖的琪露诺出发，沿着人物关系走几步，才能遇见八云紫？**
+# 东方幻想乡知识库 · 幻想乡万象录
 
-这里有一张能转动的星图、一册能试走的地图，还有 200 份人物与组合档案。可以先猜个数，带着答案进幻想乡。
+**Gensokyo Archives**
 
-**[在线进入《幻想乡万象录》](https://644-l.github.io/touhou-gensokyo--kb/)**　·　[弹幕万华镜 · 彼岸花开](https://644-l.github.io/touhou-gensokyo--kb/bloom/) / [隙间星渡](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift) / [引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse) / [时间破碎](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass)　·　[建设规划](docs/ROADMAP.md)　·　**[下载完整离线包](https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip)**　·　[只看星图](constellation/index.html)　·　[翻总目录](CATALOG.md)　·　[查来源与许可](NOTICE.md)　·　[提交纠错](CONTRIBUTING.md)
+*山川有迹，众生有名。从雾之湖的琪露诺出发，沿着人物关系走几步，才能遇见八云紫？*
+
+**[🌐 在线进入《幻想乡万象录》](https://644-l.github.io/touhou-gensokyo--kb/)** · **[✨ 弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)** · **[🌌 3D 众生星官图](https://644-l.github.io/touhou-gensokyo--kb/constellation/)** · **[🎴 人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)** · **[🗺️ 行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)** · **[🌸 夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)**
+
+[下载完整离线包](https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip) · [建设规划](docs/ROADMAP.md) · [资料总目](CATALOG.md) · [来源与许可](NOTICE.md) · [提交纠错](CONTRIBUTING.md)
+
+</div>
 
 > **非官方同人作品 · 含剧透 · 使用 AI 辅助整理及绘图**
 >
-> 战力数值、声望和地图路线均含同人推演。引用、转载或参加讨论前，请先读下方声明。
+> 战力数值、声望和地图路线均含同人推演。引用、转载或参加讨论前，请先读下方免责与边界声明。
 
-![众生星官图实机截图，浑天夜樱画风下的三界星盘](docs/screenshots/sky.jpg)
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/">
+        <img src="bloom/preview.png" alt="弹幕万华镜第一幕「彼岸花开」实机示意图，数千光点在夜空中绽开立体彼岸花" />
+      </a>
+      <br />
+      <strong>✨ 弹幕万华镜 · 符卡演武场</strong><br />
+      <sub>原生 WebGL 四幕光影互动：<a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/">彼岸花开</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift">隙间星渡</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse">引力坍缩</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass">时间破碎</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://644-l.github.io/touhou-gensokyo--kb/constellation/">
+        <img src="docs/screenshots/sky.jpg" alt="众生星官图实机截图，浑天夜樱画风下的三界立体星盘" />
+      </a>
+      <br />
+      <strong>🌌 众生星官图 · 3D 人物关系星图</strong><br />
+      <sub>179 颗人物星 · 三种画风与星盘/星云双布局 · 支持寻路、异变回溯与 <a href="constellation/index.html">单文件离线打开</a></sub>
+    </td>
+  </tr>
+</table>
 
-*浑天夜樱 · 179 颗人物星。按空格让星盘巡航，按 / 搜索，点亮一颗星查看她的故事。*
+---
 
 ## ⚠️ 重要免责与边界声明（使用/讨论前必读）
 
@@ -36,39 +61,55 @@
 
 5. **剧透与版本差异**　搜索结果、关系线和异变条目都可能提前揭示人物身份、结局或作品间的联系。旧作与新作、不同路线及不同译本可能存在差异。引用时请写明作品、路线、章节和原句语境。
 6. **证据与推论**　A、B、C 是本库的整理标记。星图连线可能来自单向提及、事件交集或机制对抗。最短路径只描述当前数据中的连接，不能据此认定双方见过面、互有好感或属于某个阵营。查不到记录也不能证明某事从未发生。
-7. **AI 与图像**　资料提取、归类、文字整理和编程使用了 AI 辅助，可能出现误读、同名混淆或引用错位。绘卷使用 GPT Image 生成，建筑、方位和距离含艺术想象。首页星图截图取自实际运行的离线程序。
+7. **AI 与图像**　资料提取、归类、文字整理和编程使用了 AI 辅助，可能出现误读、同名混淆或引用错位。绘卷与立绘使用 AI 辅助生成，建筑、方位、外观与距离含艺术想象。首页星图与弹幕万华镜示意图取自实际运行的离线程序。
 8. **转载与衍生使用**　[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 仅覆盖本项目有权许可的原创部分。THBWiki 文本、原作引文、译文及其他第三方内容各有适用条件。请按[来源与使用范围](NOTICE.md)逐项核对，保留出处、许可与修改说明。请勿暗示官方、原作者或本项目为衍生作品背书。
 9. **模型与自动检索**　用于知识库问答、训练、批量转载或产品集成前，请自行核对相应材料的使用权限。建议让检索结果保留来源和分级，发布前逐项复核。模型生成的回答不代表维护者意见。
 10. **纠错与权利反馈**　发现误引、署名遗漏或希望移除相关材料，可用[反馈入口](https://github.com/644-L/touhou-gensokyo--kb/issues/new/choose)，选择考据纠错，注明文件、段落、公开出处和希望如何处理。维护者会据此核对，按情况更正、补署名或移除。Issue 对所有人可见，请勿贴出证件、联系方式、私人聊天或未公开原稿。
 
 </details>
 
-## 🌌 先逛一圈
+---
 
-在线打开 [星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/) · [行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/) · [绘卷画册](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/gallery.html)。
+## 🏮 展馆导览 · 在线即玩，也可离线收藏
 
-想离线收藏，在仓库首页点 **Code → Download ZIP**，解压后双击下表中的文件。用浏览器就能打开，无需安装程序。GitHub 的文件预览只显示源码。
+所有互动展馆均已发布至 [GitHub Pages 在线门户](https://644-l.github.io/touhou-gensokyo--kb/)；若想离线收藏，在仓库首页点 **Code → Download ZIP**，解压后用浏览器直接打开对应 HTML 即可，无需安装任何程序（GitHub 网页预览只会显示源码）。
 
-| 想做什么 | 打开哪个文件 | 试试看 |
-|---|---|---|
-| [看人物关系](constellation/README.md) | `constellation/index.html` | 从博丽灵梦开始，找一条通向雾雨魔理沙的关系路径，查看沿途的依据。 |
-| [规划一段旅程](locations/network/README.md) | `locations/network/index.html` | 从人间之里出发，切换移动方式，看看哪些地方还能到达。 |
-| [看地域绘卷](locations/atlas/README.md) | `locations/atlas/gallery.html` | 搜索红魔馆，在画中找入口。另有[魔界分册](locations/atlas/makai.html)。 |
+| 展馆 | 在线直达 | 离线入口 | 亮点与玩法 |
+|---|---|---|---|
+| **✨ 弹幕万华镜** | [进入演武场](https://644-l.github.io/touhou-gensokyo--kb/bloom/) | `bloom/index.html` | 原生 WebGL 四幕光影：花开、星流隧道、黑洞引力透镜、碎裂星钟，全支持拖拽与时间轴倒放。 |
+| **🌌 众生星官图** | [打开星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/) | `constellation/index.html` | 179 颗人物星、三界立体星盘/星云、三套画风、关系最短路径寻路、33 场异变点亮。 |
+| **🎴 人物图鉴** | [翻阅图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/) | `people/index.html` | 200 份人物与组合档案 + 165 张立绘，按能力/符卡/作品/种族叠加检索，直通星图与行旅。 |
+| **🗺️ 行旅手册** | [规划旅程](https://644-l.github.io/touhou-gensokyo--kb/locations/network/) | `locations/network/index.html` | 141 个标记地点可达性推演，自由开关飞行、天气敏感与跨界通行，比较去程与返程。 |
+| **🖼️ 地域绘卷** | [逛绘卷画册](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/gallery.html) | `locations/atlas/gallery.html` | 34 卷幻想乡山水与地域画卷，另含独立的 [魔界七卷](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/makai.html) 专题分册。 |
+| **🌸 夜樱漫游** | [翻开手记](https://644-l.github.io/touhou-gensokyo--kb/fusheng/) | `fusheng/index.html` | 独立虚构的四季同人手记体验馆，含家宅布局试摆与旅图；可下载单文件 [night.html](https://644-l.github.io/touhou-gensokyo--kb/fusheng/night.html)。 |
 
-只看星图可以打开 [index.html](constellation/index.html)，点右上角 **Download raw file**，保存后用浏览器打开。跨页跳转和地图需要完整目录。
+> 💡 **单文件速尝**：只想单独打开星图，可进入 [constellation/index.html](constellation/index.html) 点右上角 **Download raw file**，保存后双击即可离线运行（跨页跳转人物图鉴与行旅手册需下载完整 ZIP）。更多规划中的新展馆见 **[《幻想乡万象录》八项互动建设规划](docs/ROADMAP.md)**。
 
-### 第一站 · 雾之湖的五分钟谜题
+---
 
-打开星图，点 **寻路**，起星填「琪露诺」，终星填「八云紫」，再点 **连星**。猜猜最后是哪位巫女把这条路接到了八云紫？
+## 🧭 推门先逛四站
+
+### 第一站 · 弹幕万华镜（四幕光影演武）
+
+无需安装插件，打开浏览器即可自由拖动镜头、拨动底部时间轴暂停或倒放：
+
+- **第一幕 · [彼岸花开](https://644-l.github.io/touhou-gensokyo--kb/bloom/)** — 数千光点在三维空间绽开双层彼岸花与十二道螺旋光臂，可绕到侧面看花瓣分层、推近花心。
+- **第二幕 · [隙间星渡](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift)** — 红彼岸花拆解卷成星流隧道，穿过三重光环后在尽头重聚为蓝花，拖时间轴可逆向回渡。
+- **第三幕 · [引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse)** — 拖动黑洞观察背景星河被引力透镜掰成内外双像，点击「引爆」释放冰蓝冲击波。
+- **第四幕 · [时间破碎](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass)** — 点击星钟从落点裂成玻璃碎片，每片独立进入停时、顺行、逆行或快进，倒拖时间轴可看碎镜重圆。
+
+### 第二站 · 雾之湖的五分钟谜题（众生星官图）
+
+打开 [众生星官图](https://644-l.github.io/touhou-gensokyo--kb/constellation/)，按 `/` 可搜角色、别名或能力，按空格可切换慢速巡航。试试点顶部的 **寻路**：起星填「琪露诺」，终星填「八云紫」，再点 **连星**——猜猜最后是哪位巫女把这条路接到了八云紫？
 
 <details>
 <summary>❄️ 揭晓答案 · 点开看这条路经过谁</summary>
 
-**5 跳**。当前版本默认筛选下，星图给出的路线是
+**5 跳**。当前版本默认筛选下，星图给出的路线是：
 
 [琪露诺](characters/人物/琪露诺.json) → 爱塔妮缇拉尔瓦 → 摩多罗隐岐奈 → **雾雨魔理沙** → **博丽灵梦** → [八云紫](characters/人物/八云紫.json)
 
-再试一次，打开「仅A原作」并关掉「对抗轨」。这条路依然走得通。换成魂魄妖梦和十六夜咲夜，你能在点「连星」之前猜中两位中间人吗？
+再试一次，打开「仅A原作」并关掉「对抗轨」，这条路依然走得通。换成「魂魄妖梦」和「十六夜咲夜」，你能在点「连星」之前猜中两位中间人吗？
 
 <details>
 <summary>再偷看一眼答案</summary>
@@ -79,56 +120,42 @@
 
 </details>
 
-### 第二站 · 红魔馆的两个夜晚
+> 🌙 **再逛两个红魔馆夜晚**：切到「流光星云」与「切星云」搜「蕾米莉亚」，看她身边亮起的羁绊星群；再切到「求闻宣纸」，点底部「异变」选「#02 红雾异变」，一览整场异变的参演人物。详见 [星图说明](constellation/README.md)。
 
-| 流光星云 · 看一个人 | 求闻宣纸 · 看一场异变 |
-|---|---|
-| [![流光星云实机截图，选中蕾米莉亚并打开人物档案](docs/screenshots/mist.jpg)](docs/screenshots/mist.jpg) | [![求闻宣纸实机截图，红雾异变参演星群](docs/screenshots/scarlet.jpg)](docs/screenshots/scarlet.jpg) |
-| 切到「流光星云」，点「切星云」，搜「蕾米莉亚」。看看她身边亮起了谁。 | 切到「求闻宣纸」，点「异变」，选「#02 红雾异变」。这次又多了谁？ |
-
-点图可放大。三张星图均截自本仓库的[离线星图](constellation/README.md)。
-
-### 第三站 · 今天想去哪儿？
+### 第三站 · 今天想去哪儿？（行旅手册 & 山水绘卷）
 
 ![幻想乡山水卷，同人构图，AI 生成](locations/atlas/landscape-v1.png)
 
-在[行旅手册](locations/network/README.md)从人间之里起步，挑一张委托。以下委托是游览建议，行旅手册里可以实际试走。
+在 [行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/) 从人间之里起步，挑一张委托实际试走：
 
-- **📚 还书日**　「上回借的书要到期了，可我只记得店员叫小铃。」搜「小铃」，再搜「借还书」，看看两条线索会不会指向同一间店。
-- **☁️ 禁飞日**　「今天不许飞，还能上天界吗？」搜「有顶天」，关掉飞行，再试试避开天气敏感路段。
-- **🌙 单程票**　「去魔界之前，先把回家的路看好。」恢复默认选项，搜「万魔殿」，点返程，比较去程与回程。想看沿途风景，可以翻开[魔界七卷](locations/atlas/makai.html)。
+- **📚 还书日** — 「上回借的书要到期了，可我只记得店员叫小铃。」搜「小铃」，再搜「借还书」，看看两条线索会不会指向同一间店。
+- **☁️ 禁飞日** — 「今天不许飞，还能上天界吗？」搜「有顶天」，关掉飞行，再试试避开天气敏感路段。
+- **🌙 单程票** — 「去魔界之前，先把回家的路看好。」恢复默认选项，搜「万魔殿」，点返程，比较去程与回程。沿途风光可翻 [魔界七卷](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/makai.html)。
 
-### 第四站 · 幻想乡浮生，夜樱漫游
+### 第四站 · 人物图鉴与夜樱漫游
 
-[在线翻开手记](https://644-l.github.io/touhou-gensokyo--kb/fusheng/) · [单文件 HTML](https://644-l.github.io/touhou-gensokyo--kb/fusheng/night.html) · [体验指南](fusheng/README.md)
+- **🎴 [人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)**（[打开咲夜的档案](https://644-l.github.io/touhou-gensokyo--kb/people/#十六夜咲夜) · [图鉴说明](people/README.md)）：搜「梦想封印」查使用者，或搜「灵梦」对照旧作与新作。点立绘可放大，展开人物关系可沿出处查证，底部直达星图与行旅手册。
+- **🌸 [浮生 · 夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)**（[单文件 HTML](https://644-l.github.io/touhou-gensokyo--kb/fusheng/night.html) · [体验指南](fusheng/README.md)）：扮演行脚绘师千景，从铃奈庵借来一本空白游记，翻过四季寻找四张失落散页。可点选旅图地名、试摆五期家宅布局，全部采用独立虚构示例。
 
-扮演行脚绘师千景，从铃奈庵借来一本没有正文的游记。翻过四季，找四张失落的散页。可以在旅图上点选地名，给书舍添一串风铃，或在冬夜回望春天的约定。
+---
 
-这是独立的同人面板展示，全部使用虚构示例。下载请在体验馆点「下载单文件」，保存后双击即可离线打开。
+## 📜 从一条记录开始
 
-## 人物图鉴
-
-[在线翻阅](https://644-l.github.io/touhou-gensokyo--kb/people/) · [打开咲夜的档案](https://644-l.github.io/touhou-gensokyo--kb/people/#十六夜咲夜) · [图鉴说明](people/README.md)
-
-搜「梦想封印」查使用者，或搜「灵梦」对照旧作与新作。点击立绘可以放大，展开人物关系可沿着出处查证，再去星图看相邻人物。离线打开 `people/index.html` 即可。
-
-## 从一条记录开始
-
-打开[博丽灵梦的档案](characters/人物/博丽灵梦.json)，查找 `人际关系`，先看 `来源级别`，再沿 `依据` 和[来源表](characters/SOURCES.md)回查。碰到同名人物，先核对[别名映射](characters/别名映射.json)和初登场作品。
+打开 [博丽灵梦的档案](characters/人物/博丽灵梦.json)，查找 `人际关系`，先看 `来源级别`，再沿 `依据` 和 [来源表](characters/SOURCES.md) 回查。碰到同名人物，先核对 [别名映射](characters/别名映射.json) 和初登场作品。
 
 - **原作线索**有作品或出版物可查。分级反映整理者的判断，引用时请核对原文。
 - **Wiki 汇编与待核实内容**适合找线索。人物关系共 375 条，标为 A 原作的有 271 条，B Wiki 汇编 101 条，C 同人或待核实 3 条。星图只选取其中一部分，还包含单独标注的对抗关系。
 - **同人设计**包括路线、绘卷坐标、节庆安排、声望与战力数值。文中《幻想乡浮生》是使用这些规则的同人创作项目。路线可达性和数值高低只在相应规则下成立。
 
-## 资料入口
+## 📚 资料总目
 
 | 主题 | 内容 |
 |---|---|
-| [人物](characters/README.md) · [星图](constellation/README.md) | 179 份独立档案和 21 份组合或合集，共 200 份。星图展示 179 颗人物星。 |
-| [地点](locations/README.md) · [魔界专题](makai/README.md) | 主库按 55 个地点归档。行旅手册把入口、子区域等细分为 141 个标记地点，分布在 34 卷画中。 |
+| [人物](characters/README.md) · [星图](constellation/README.md) · [图鉴](people/README.md) | 179 份独立档案和 21 份组合或合集，共 200 份；星图展示 179 颗人物星。 |
+| [地点](locations/README.md) · [魔界专题](makai/README.md) | 主库按 55 个地点归档；行旅手册细分为 141 个标记地点，分布在 34 卷画中。 |
 | [异变编年](incidents/incidents.md) · [术语](glossary/glossary.md) | 33 项事件与 18 个基础词条。 |
 | [势力](factions/README.md) · [岁时录](calendar/README.md) · [能力与战力](power-system/README.md) | 查势力成员和能力出处，或选用同人创作与跑团规则。 |
 
-绘卷由 AI 辅助生成，资料整理与代码也使用了 AI 工具。欢迎附上作品名、章节或对话位置来纠错。请勿上传私人聊天记录或整本出版物。
+绘卷与立绘由 AI 辅助生成，资料整理与代码也使用了 AI 工具。欢迎附上作品名、章节或对话位置来纠错。请勿上传私人聊天记录或整本出版物。
 
-*Unofficial Chinese Touhou Project fan reference. Download and extract the ZIP, then open `constellation/index.html` in a browser. See [credits and licensing](NOTICE.md) before reuse.*
+*Unofficial Chinese Touhou Project fan reference. Visit the [online portal](https://644-l.github.io/touhou-gensokyo--kb/) or download and extract the ZIP to browse offline. See [credits and licensing](NOTICE.md) before reuse.*

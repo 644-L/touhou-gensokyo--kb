@@ -29,12 +29,13 @@
 
 - [x] **[第一幕 · 彼岸花开](https://644-l.github.io/touhou-gensokyo--kb/bloom/)**　让数千颗光点在空间里开成一朵彼岸花。拖动镜头绕到侧面看花瓣分层，推近到花心，再暂停、慢放或全屏隐藏界面。
 - [x] **[第二幕 · 隙间星渡](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift)**　红花卷成星流隧道，穿过三重光环后重聚为蓝花。拖动时间轴可倒放，点「重渡」从头出发。
-- [x] **[第三幕 · 引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse)**　拖动黑洞观察背景星河的双像，点「引爆」释放冲击波。光环与坍缩过程为艺术化演绎。
+- [x] **[第三幕 · 引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse)**　拖动黑洞观察背景星河的双像，点「引爆」释放冲击波。星流卷向吸积盘，双极喷流与坍缩过程为艺术化演绎。
 - [x] **[第四幕 · 时间破碎](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass)**　点击星钟从落点裂开，碎片分别停时、顺行、逆行或快进。拖动时间轴可倒看复原过程。
 - [x] **[第五幕 · 幽蝶千重](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=butterfly)**　巨蝶振翅，群蝶逐指，松手后汇成西行妖的同人光影意象。
 - [x] **[第六幕 · 万镜迷宫](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=mirror)**　拖动绘光，在四种对称折数之间重排笔迹，观察棱镜色边与嵌套倒影。可混用五种笔刷，开启自动续画，随机换镜或导出纯画面。
 - [x] **随乐演武 · 彼岸花开**　试听《花渡》或选一首本地音乐，让鼓点荡开涟漪，乐句渐强时花瓣层层舒展，花标处整片花海一齐绽放。
-- [x] **[随乐演武 · 六幕连演](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=flower&music=1&v=18)**　《花渡》跨幕播放，鼓点加速星流、声音起音点亮星钟裂纹，星标触发坍缩、化樱与分镜。
+- [x] **[随乐演武 · 六幕连演](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=flower&music=1&v=19)**　《花渡》跨幕播放，鼓点加速星流、声音起音点亮星钟裂纹，星标触发坍缩、化樱与分镜。
+- [x] **《花渡》转场**　花丝卷成星流、蓝花坠入黑洞、冲击波收成星钟、碎镜化蝶、樱瓣结晶。支持倒拖和录像。
 - [ ] **随乐演武 · 后续场次**　试试「隙间星渡」随旋律上行加速、「幽蝶千重」在乐句收尾时聚蝶成树。详见下方「音乐与声音」。
 - [ ] **漫游与观赏**　切换自由镜头与自动巡游。为原创图案设计不同主题，尝试灵梦的红白结界、魔理沙的螺旋星轨、咲夜的银光停时、幽幽子的蝶与扇、妹红的火羽、紫的隙间、恋恋的隐现心形和蕾米莉亚的猩红月轮。
 - [ ] **挑战模式**　操纵小光点穿过花瓣之间的空隙，失败后可以立即重试同一段。

@@ -64,14 +64,15 @@ function makeMusic() {
       position = Math.min(song.duration, Math.max(0, ctx.currentTime - start));
       if (position >= song.duration) play(false);
     }
-    const {at,act} = arrangement.current(position);
+    const segment = arrangement.segment(position);
+    const {at,act} = segment.cut;
     if (currentAct !== act) {
       trigger = -Infinity;
       setStage(act);
     }
     const offset = Number($('#offset').value) / 1000;
     const signal = score.sample(position, offset);
-    const local = position - at;
+    const local = segment.local;
     // A cue belongs to its own act, even when seeking back from the next one.
     if (signal.bloom > local + 1e-6) signal.bloom = Infinity;
     if (trigger >= at && trigger <= position) signal.bloom = Math.min(signal.bloom, position - trigger);
@@ -79,13 +80,48 @@ function makeMusic() {
     signal.time = position;
     if (reduced) signal.pulse = 0;
     const age = signal.bloom;
+    const upcoming = score.accents.find(x => x > position);
+    const until = upcoming < segment.end ? upcoming - position : Infinity;
+    signal.bridge = !reduced ? segment.bridge : null;
+    signal.recital = segment.multi && !reduced;
+    signal.local = local;
+    signal.gather = 0;
     switch(act) {
-      case 'rift': t = 8 + 2.65 * Math.sin(signal.travel * .39); break;
-      case 'collapse': t = age < 4 ? 13.8 + 2.55 * age : (local * 2 + 3) % 24; break;
+      case 'rift': {
+        const flight = 8 + 2.65 * Math.sin(signal.travel * .39);
+        const exit = signal.recital ? ease((2.1 - segment.left) / 1.28) : 0;
+        t = flight + (17.4 - flight) * exit;
+        break;
+      }
+      case 'collapse': {
+        // Reserve up to two seconds of this segment to wind into the impact.
+        const lead = Math.min(2, local + until);
+        if (until <= lead && age > .6) {
+          const start = local + until <= 2 ? 6 : ((local + until - lead) * 2 + 3) % 24;
+          t = 6 + 8 * (1 - until / lead) + (Math.min(start,10) - 6)*ease(until / lead);
+        }
+        else t = age < 4 ? 14 + age * 2.5 : (local * 2 + 3) % 24;
+        break;
+      }
       case 'glass': t = glassTime(signal, at, offset); break;
-      case 'butterfly': t = age < 4 ? 12 + 3 * age : (local * 2.6 + 1) % 24; break;
+      case 'butterfly':
+        if (until < 1.45 && age > 2.8) {
+          const start = (Math.max(0,local + until - 1.45)*2.6 + 1) % 24;
+          t = start + (12-start) * ease(1 - until / 1.45);
+          signal.gather = reduced ? 0 : ease(1 - until / .88);
+        } else if (age < 4) {
+          t = 12 + 4 * Math.min(1,age / 1.25) + 8 * ease((age - 1.25)/2.75);
+          if (signal.recital && segment.left < 2) t = Math.min(t,19.6 + ease(1-segment.left/1.7));
+          signal.gather = reduced ? 0 : 1 - ease(age / .95);
+        } else t = (local * 2.6 + 1) % 24;
+        break;
       case 'mirror': t = signal.travel % 24; break;
-      default: t = 10 + 4 * Math.sin(position * .31);
+      default:
+        t = 10 + 4 * Math.sin(position * .31);
+        if (signal.recital) {
+          t = 2 + (t-2) * ease(local/.92);
+          if (segment.bridge?.from === 'flower') t += (20-t)*ease(1-segment.left/.72);
+        }
     }
     track.value = position;
     track.style.setProperty('--t', position / song.duration * 100 + '%');

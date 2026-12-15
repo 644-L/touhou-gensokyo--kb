@@ -87,7 +87,7 @@ function makeButterfly(){
     const palette=paletteIdx===1?[pink,moon,ice,pearl,violet,rose]:[rose,gold,coral,moon,scarlet,rose];
     const scale=unit*zoom;
     const follow=pointer.active||holdState.active;
-    const pull=holdState.active?holdState.charge:0;
+    const pull=holdState.active?holdState.charge:(rhythm?.gather || 0)*.84;
     const aimX=follow?pointer.nx*w/(2*scale):0;
     const aimY=follow?(pointer.ny-.05)*h/(2*scale):0;
     // The timeline waits before blossom while a held swarm keeps flying.

@@ -429,6 +429,40 @@ function makeMirrors(){
     label();rebuild=dirty=true;
     if(typeof BloomAudio!=='undefined')BloomAudio.chime(440+order*44,1.2,.08,'sine');
   }
+  // A temporary light pen for an empty concert stage. Never add anything
+  // to the user's stroke history, and let a real brush take over at once.
+  function lightPen(c,colors){
+    const phase=rhythm.local, split=rhythm.flare;
+    const draw=ease(phase/1.15);
+    if(!draw)return;
+    c.save();
+    c.rotate(.37*phase);
+    const path=new Path2D();
+    let x,y;
+    for(let i=0;i<=132;i++){
+      const q=draw*i/132;
+      const r=48+q*(312+48*split)+54*sin(tau*q*2-phase*2)*q;
+      const a=(PI/order)*(.97*sin(3*PI*q+phase)+.24*sin(9*PI*q+phase*.77));
+      x=r*cos(a);y=r*sin(a);
+      path.lineTo(x,y);
+    }
+    for(let k=0;k<order;k++){
+      c.rotate(tau/order);
+      for(let side=0;side<2;side++){
+        c.scale(1,-1);
+        c.strokeStyle=colors[side];
+        c.lineWidth=10;c.globalAlpha=.14;c.stroke(path);
+        c.lineWidth=2.1;c.globalAlpha=.8;c.stroke(path);
+        c.strokeStyle=colors[2];c.lineWidth=.78;c.globalAlpha=.84;c.stroke(path);
+        flare(c,x,y,9+11*rhythm.pulse,colors[2]);
+        if(split>.01){
+          c.save();c.rotate(.24*split);c.scale(.67,.67);
+          c.lineWidth=3;c.globalAlpha=split*.7;c.stroke(path);c.restore();
+        }
+      }
+    }
+    c.restore();
+  }
   function frame(){
     const ratio=Math.min(1.8,devicePixelRatio,2000/innerWidth,1700/innerHeight);
     const W=Math.round(innerWidth*ratio),H=Math.round(innerHeight*ratio);
@@ -500,6 +534,7 @@ function makeMirrors(){
         c.restore();
       }
     }
+    if(rhythm?.recital && !plain && !strokes.length)lightPen(c,colors);
     if(strokes.length){
       const half=ink.canvas.width/(2*inkScale);
       for(let i=0;i<4;i++){

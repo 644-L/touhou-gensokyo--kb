@@ -28,6 +28,21 @@ function makeArrangement({seek, refresh, position}) {
   function current(at) {
     return cuts.findLast(cut => cut.at <= at);
   }
+  // Keep both sides of a cut on the same audio clock. Very short segments
+  // get proportionally shorter transitions so adjacent ones never overlap.
+  function segment(at) {
+    const cut = current(at), index = cuts.indexOf(cut);
+    const prev = cuts[index-1], next = cuts[index+1];
+    const end = next?.at ?? duration;
+    const local = at - cut.at, left = end - at;
+    const ramp = Math.min(.72, (end - cut.at) * .32);
+    let bridge;
+    if (prev && prev.act !== cut.act && local < ramp)
+      bridge = {from:prev.act, to:cut.act, u:.5 + .5 * local / ramp};
+    if (next && next.act !== cut.act && left < ramp)
+      bridge = {from:cut.act, to:next.act, u:.5 - .5 * left / ramp};
+    return {cut, end, local, left, bridge, multi:cuts.length > 1};
+  }
   function snapshot() {
     return {version:1, duration, cuts:cuts.map(({at, act}) => ({at, act})),
       accents:accents.slice(), offset:Number($('#offset').value)};
@@ -206,5 +221,5 @@ function makeArrangement({seek, refresh, position}) {
     $('#cutBar').replaceChildren();
     $('#timeline').replaceChildren();
   }
-  return { current, insert, reset, close, remember };
+  return { current, segment, insert, reset, close, remember };
 }

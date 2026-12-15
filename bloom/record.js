@@ -69,6 +69,8 @@ function makeShowRecorder() {
       c.fillRect(0,0,w,h);
     }
     c.drawImage(source,(w-width)/2,(h-height)/2,width,height);
+    const bridge = $('#passage');
+    if (!bridge.hidden) c.drawImage(bridge,(w-width)/2,(h-height)/2,width,height);
   }
   finish.onclick = () => play(false);
   return {start,end,capture,get active(){return !!recording;}};

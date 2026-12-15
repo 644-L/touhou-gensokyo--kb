@@ -324,8 +324,9 @@ function moveLens(dx,dy){
   dirty=true;
 }
 const fingers = new Map();
-let currentAct = 'flower';
+let currentAct = 'flower', entrance = null;
 const music = makeMusic();
+const passage = makePassage();
 let rhythm = null;
 function frame(){
   rhythm = music.active ? music.tick() : null;
@@ -333,6 +334,12 @@ function frame(){
   if(mirror)maze.frame();
   else if(glass)clockwork.frame();
   else particles();
+  if(rhythm)entrance=null;
+  if(entrance){
+    entrance.u=.5+(performance.now()-entrance.start)/1290;
+    if(entrance.u>=1)entrance=null;
+  }
+  passage(rhythm?.bridge || entrance);
   if(rhythm){music.capture();return}
   track.value=t;
   track.style.setProperty('--t',t/24*100+'%');
@@ -428,6 +435,19 @@ function flowerChorus(unit,w,h,dot,bloom){
     }
   }
   if(!bloom)return;
+  // A repeatable petal shower, independent of the pointer's live sparks.
+  if(!reduced && rhythm.bloom<1.65){
+    const q=rhythm.bloom/1.65;
+    for(let j=0;j<260;j++){
+      const [u,v,d,f]=stars[j];
+      const a=tau*u+q*(d-.5)*2;
+      const radius=(.55+1.75*v)*(1-(1-q)**3);
+      const x=cos(a)*radius, y=sin(a)*radius-.55*q*q;
+      point(rx*x,.05+ry*y,dot*(3+5*d),f>.67?gold:rose,(1-q)*.94);
+      for(let k=1;k<=4;k++)point(rx*(x-.011*k*cos(a)),.05+ry*(y-.011*k*sin(a)),
+        dot*3,coral,(1-q)*(5-k)*.115);
+    }
+  }
   for(let ring=0;ring<2;ring++){
     const count=ring?12:6;
     const elapsed=reduced?1:rhythm.bloom;
@@ -505,7 +525,7 @@ function loop(now){
     if(Math.abs(target-zoom)<.001) zoom=target;
     dirty=true;
   }
-  if(dirty){frame();dirty=false}
+  if(dirty || entrance){frame();dirty=false}
   requestAnimationFrame(loop);
 }
 
@@ -531,12 +551,15 @@ function hide(){
   document.body.classList.toggle('clean');
   canvas.focus();
 }
-function scene(){
+function scene(event){
+  const from=currentAct;
   music.leave();
   // Old shared links used only the fragment. A scene query also survives
   // clients that strip fragments and gives each act its own cache key.
   const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
   setStage(act);
+  if(event && !reduced && from!==currentAct)
+    entrance={from,to:currentAct,start:performance.now()};
   if(new URLSearchParams(location.search).get('music')==='1')music.open();
 }
 function setStage(act){
@@ -619,7 +642,7 @@ $('#acts').onchange=e=>{
   const url='?scene='+e.target.value;
   if(location.protocol==='file:'){ location.href=url; return }
   history.pushState(null,'',url);
-  scene();
+  scene(e);
   canvas.focus();
 };
 $('#prev').onclick=$('#next').onclick=e=>{
@@ -633,7 +656,7 @@ $('#prev').onclick=$('#next').onclick=e=>{
   if(location.protocol==='file:')return;
   e.preventDefault();
   history.pushState(null,'',e.currentTarget.href);
-  scene();
+  scene(e);
 };
 addEventListener('popstate',scene);
 scene();
@@ -703,6 +726,7 @@ function gap(){
 }
 canvas.onpointerdown=e=>{
   if(music.recording)return;
+  if(entrance){entrance=null;dirty=true}
   if(mirror && e.button!==0)return;
   if(typeof BloomAudio!=='undefined') BloomAudio.unlock();
   canvas.setPointerCapture(e.pointerId);

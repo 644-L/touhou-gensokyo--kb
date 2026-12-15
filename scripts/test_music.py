@@ -92,6 +92,54 @@ def check(page, url):
                      (21, "butterfly"), (1, "flower")]:
         assert seek(sec)[0] == 0
         assert page.evaluate("currentAct") == act
+    # All five transitions work in either seek direction, independent of
+    # any previously visited frame. The recording uses this same canvas.
+    def bridge(at, remember=False):
+        seek(at)
+        return page.evaluate("""remember => {
+            const layer = document.querySelector('#passage');
+            if (layer.hidden) return null;
+            // Reading the live canvas repeatedly can switch its rendering
+            // backend mid-test. Sample a copy to keep the renderer stable.
+            const copy = document.createElement('canvas');
+            copy.width = layer.width;
+            copy.height = layer.height;
+            const ctx = copy.getContext('2d', {willReadFrequently:true});
+            ctx.drawImage(layer, 0, 0);
+            const pixels = ctx.getImageData(0, 0, copy.width, copy.height).data;
+            if (remember) window.reference = pixels;
+            let error = 0, lit = 0;
+            for(let i=0;i<pixels.length;i+=4){
+                if(pixels[i+1]>95) lit++;
+                for(let j=i;j<i+4;j++) error += Math.abs(pixels[j]-window.reference[j]);
+            }
+            return [rhythm.bridge.from, rhythm.bridge.to, rhythm.bridge.u,
+                    error/pixels.length, lit];
+        }""", remember)
+
+    order = ["flower", "rift", "collapse", "glass", "butterfly", "mirror"]
+    cuts = [4, 9, 14, 19, 25]
+    for i, cut in enumerate(cuts):
+        incoming = bridge(cut - .25, True)
+        outgoing = bridge(cut + .25)
+        assert incoming[:2] == outgoing[:2] == order[i:i+2]
+        assert incoming[2] < .5 < outgoing[2]
+        assert incoming[4] > 100 and outgoing[4] > 100 and outgoing[3] > .1
+        # Small canvas antialiasing differences are possible on readback.
+        back = bridge(cut - .25)
+        assert back[:3] == incoming[:3] and back[3] < .01
+    assert bridge(12) is None
+    seek(8.2)
+    assert page.evaluate("rift && t > 16")
+    seek(10.5)
+    assert page.evaluate("collapse && t > 10 && t < 14")
+    seek(11)
+    assert page.evaluate("collapse && t === 14 && cursor < buffer.length && lineCursor < lines.length")
+    seek(20.95)
+    assert page.evaluate("butterfly && rhythm.gather > .95")
+    seek(27)
+    assert page.evaluate("mirror && rhythm.recital && document.querySelector('#undo').disabled")
+
     # Freeze the hands before the cue, but advance the crack web on song time.
     def glass_frame(at):
         seek(at)

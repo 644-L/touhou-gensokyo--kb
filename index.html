@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>幻想乡万象录 · Gensokyo Archives</title>
+<meta name="description" content="在山水绘卷上拜访博丽神社，循着星图寻找人物关系。东方 Project 非官方同人资料库。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e2c;--gold:#f2d49b;--ivory:#fff8e4;color-scheme:dark}
+body{margin:0;background:var(--ink);color:var(--ivory);font:16px/1.7 "Songti SC","Noto Serif CJK SC",SimSun,serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold)}
+a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+header,footer,nav,.brand,.links{display:flex;align-items:center}
+header,footer{padding:0 5vw;justify-content:space-between;gap:1rem}
+header{min-height:76px;border-bottom:1px solid #efcc903f}
+nav,.links{gap:clamp(1rem,3vw,3.5rem);font:14px/1.6 system-ui}
+.brand{font-size:19px;letter-spacing:.16em;gap:14px}
+svg{width:42px;height:42px;stroke:var(--gold);fill:none;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(505px,calc(100svh - 320px),930px);overflow:hidden;background:#204039}
+.art{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:65% 48%}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#082523f7,#092824d9 23%,#0b2a2480 44%,transparent 69%),linear-gradient(0deg,#0e272769,transparent 23%)}
+.copy{margin:55px 0 65px 7vw;text-shadow:0 2px 12px #09241f}
+h1{margin:0;font-size:clamp(56px,6.2vw,110px);line-height:1.35;font-weight:500;letter-spacing:.07em}
+.sub{font-size:clamp(16px,1.5vw,23px);letter-spacing:.17em;margin:0 0 30px;color:var(--gold)}
+.poem{font-size:clamp(17px,1.4vw,23px);line-height:2;letter-spacing:.12em}
+.start{display:inline-flex;align-items:center;gap:30px;background:var(--gold);color:#143530;padding:12px 23px;margin-top:10px;text-shadow:none;font-weight:bold;letter-spacing:.14em;border:1px solid #fff3c5;box-shadow:0 0 0 3px #1d342c,0 0 0 4px #dfbe75}
+.start:hover{background:#fff0c7;color:#092d28}
+.start svg{width:24px;height:24px;stroke:currentColor}
+.note{position:absolute;bottom:18px;right:4vw;background:#102e2cd9;font-size:14px;letter-spacing:.1em;padding:6px 14px;border-left:2px solid var(--gold)}
+.shelves{display:grid;grid-template-columns:repeat(4,1fr);padding:38px 3vw;border-block:1px solid #eac58577;background:linear-gradient(90deg,#11312f,#183d38,#11312f)}
+.shelves a{display:flex;align-items:center;justify-content:center;gap:1.3vw;min-height:82px}
+.shelves a+a{border-left:1px solid #ead39c47}
+.shelves svg{width:clamp(38px,4vw,66px);height:auto;transition:transform .25s}
+.shelves a:hover svg{transform:translateY(-5px)}
+strong{font-size:clamp(20px,1.7vw,30px);letter-spacing:.1em;font-weight:500}
+small{display:block;color:#c8dbce;font:14px/1.8 system-ui}
+footer{padding-block:23px;color:#c5d7ce;font:13px/1.7 system-ui}
+footer p{margin:0}
+.links{flex-shrink:0;color:var(--gold)}
+@media(max-width:960px){
+.shelves{grid-template-columns:1fr 1fr;gap:18px 0;padding:24px 2vw}
+.shelves a{justify-content:start;padding-left:6vw;gap:3vw}
+.shelves a:nth-child(3){border:0}
+footer{align-items:start;flex-direction:column}
+}
+@media(max-width:640px){
+header{min-height:64px}.brand{font-size:16px;gap:7px}.brand svg{width:32px}
+nav,.links{font-size:13px}nav a:last-child{display:none}
+.hero{align-items:end;min-height:495px}
+.art{object-position:68% 50%}
+.hero:before{background:linear-gradient(0deg,#0d2d2c 0%,#092924df 34%,transparent 73%)}
+.copy{margin:0 0 32px 6vw}
+h1{font-size:12.2vw}
+.sub{font-size:15px;margin-bottom:12px}
+.poem{font-size:16px;line-height:1.65}
+.start{font-size:15px;padding:8px 14px;gap:14px}
+.note{top:12px;bottom:auto;font-size:12px}
+.shelves{padding:20px 2vw;gap:24px 0}
+.shelves a{flex-direction:column;gap:4px;align-items:center;padding:0;text-align:center}
+.shelves strong{font-size:18px}
+small{font-size:12px}
+footer{padding-block:18px}
+}
+</style>
+</head>
+<body>
+<header><a class="brand" href="./"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M7 14Q24 19 41 14L39 18Q24 22 9 18ZM10 25H38M17 20L15 37H18L20 20M31 20L33 37H30L28 20M24 19V25"/></svg>东方幻想乡</a>
+<nav><a href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/CATALOG.md">资料总目</a><a href="https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip">离线下载</a><a href="https://github.com/644-L/touhou-gensokyo--kb">GitHub ↗</a></nav></header>
+<main>
+<section class="hero">
+<img class="art" src="cover.webp" alt="云瀑环绕妖怪之山，人间之里坐落在山麓，东侧樱花盛开">
+<div class="copy"><h1>幻想乡万象录</h1>
+<p class="sub" lang="en">Gensokyo Archives</p>
+<p class="poem">山川有迹，众生有名。<br>记幻想乡之风物，录人妖神鬼之逸闻。</p>
+<a class="start" href="locations/network/index.html?from=V01&amp;to=S02">从人间之里出发<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12H22L14 5M22 12L14 19"/></svg></a></div>
+<a class="note" href="locations/atlas/landscape-v2.html">展卷赏图　山水卷 〇二</a>
+</section>
+<section class="shelves" aria-label="游览入口">
+<a href="constellation/index.html"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="21"/><ellipse cx="28" cy="28" rx="27" ry="10" transform="rotate(-32 28 28)"/><path d="M13 21L24 27L32 14L43 34L28 41L24 27"/><g fill="#f2d49b"><circle cx="13" cy="21" r="2"/><circle cx="24" cy="27" r="2"/><circle cx="32" cy="14" r="2"/><circle cx="43" cy="34" r="2"/></g></svg><span><strong>众生星官图</strong><small>连缀星辰，寻人物羁绊</small></span></a>
+<a href="locations/network/index.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M3 41L16 19L23 30L34 10L53 41M26 25L32 21L36 25L40 21M8 42Q48 36 30 43T35 50M6 31H2M10 15H23"/><circle cx="16" cy="11" r="6"/></svg><span><strong>行旅手册</strong><small>择路而行，访山间故人</small></span></a>
+<a href="locations/atlas/gallery.html"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="6" width="6" height="44" rx="3"/><rect x="44" y="6" width="6" height="44" rx="3"/><path d="M12 11H44M12 45H44M12 34L20 27L25 31L34 21L44 34M17 38H38M27 41H31"/><circle cx="22" cy="20" r="4"/></svg><span><strong>幻想乡绘卷</strong><small>翻阅山水，细看风物</small></span></a>
+<a href="locations/atlas/makai.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3L48 18L42 39L28 53L14 39L8 18ZM28 3L22 18L28 53L34 18ZM8 18H48L28 53ZM14 39H42M2 29H10M46 29H54"/></svg><span><strong>魔界七卷</strong><small>越过界门，探异界奇景</small></span></a>
+</section>
+</main>
+<footer><p>东方 Project 非官方同人资料库，含剧透。绘卷由 AI 生成，路线与数值含同人推演。</p><div class="links"><a href="https://github.com/644-L/touhou-gensokyo--kb#readme">免责声明</a><a href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/NOTICE.md">来源与许可</a><a href="https://github.com/644-L/touhou-gensokyo--kb/issues/new/choose">纠错</a><a href="https://github.com/644-L/touhou-gensokyo--kb">GitHub</a></div></footer>
+</body></html>

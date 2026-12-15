@@ -4,7 +4,7 @@
 
 这里有一张能转动的星图、一册能试走的地图，还有 200 份人物与组合档案。可以先猜个数，带着答案进幻想乡。
 
-**[下载完整离线包](https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip)**　·　[只看星图](constellation/index.html)　·　[翻总目录](CATALOG.md)　·　[查来源与许可](NOTICE.md)　·　[提交纠错](CONTRIBUTING.md)
+**[在线进入《幻想乡万象录》](https://644-l.github.io/touhou-gensokyo--kb/)**　·　[建设规划](docs/ROADMAP.md)　·　**[下载完整离线包](https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip)**　·　[只看星图](constellation/index.html)　·　[翻总目录](CATALOG.md)　·　[查来源与许可](NOTICE.md)　·　[提交纠错](CONTRIBUTING.md)
 
 > **非官方同人作品 · 含剧透 · 使用 AI 辅助整理及绘图**
 >
@@ -45,7 +45,9 @@
 
 ## 🌌 先逛一圈
 
-在仓库首页点 **Code → Download ZIP**，解压后双击下表中的文件。用浏览器就能打开，无需安装程序。GitHub 的文件预览只显示源码。
+在线打开 [星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/) · [行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/) · [绘卷画册](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/gallery.html)。
+
+想离线收藏，在仓库首页点 **Code → Download ZIP**，解压后双击下表中的文件。用浏览器就能打开，无需安装程序。GitHub 的文件预览只显示源码。
 
 | 想做什么 | 打开哪个文件 | 试试看 |
 |---|---|---|

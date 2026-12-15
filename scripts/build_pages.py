@@ -1,0 +1,49 @@
+"""Stage only the public viewers and artwork, leaving offline files intact."""
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+
+root = Path(__file__).resolve().parents[1]
+target = Path(tempfile.mkdtemp(prefix="gensokyo-"))
+ffmpeg = shutil.which("ffmpeg")
+if not ffmpeg:
+    from imageio_ffmpeg import get_ffmpeg_exe
+    ffmpeg = get_ffmpeg_exe()
+
+
+def preview(src, dest, width, quality):
+    subprocess.run([ffmpeg, "-loglevel", "error", "-i", str(src),
+                    "-vf", f"scale={width}:-2", "-frames:v", "1",
+                    "-c:v", "libwebp", "-quality", str(quality), str(dest)], check=True)
+
+
+shutil.copyfile(root / "index.html", target / "index.html")
+atlas = root / "locations/atlas"
+preview(atlas / "landscape-v2.png", target / "cover.webp", 1774, 87)
+network = target / "locations/network"
+network.mkdir(parents=True)
+for asset in ("travel.css", "route.js", "travel.js"):
+    shutil.copyfile(root / "locations/network" / asset, network / asset)
+
+for path in [root / "constellation/index.html", root / "locations/network/index.html",
+             *atlas.glob("*.html"), *atlas.glob("*.png")]:
+    dest = target / path.relative_to(root)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if path.suffix == ".png":
+        shutil.copyfile(path, dest)
+        preview(path, dest.with_suffix(".webp"), 540, 76)
+        continue
+    page = path.read_text(encoding="utf-8")
+    if dest.parent == network:
+        page = page.replace('href="README.md"', 'href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/locations/network/README.md"')
+    if path.name in ("gallery.html", "makai.html"):
+        page = re.sub(r'(<img\b[^>]*\bsrc="[^"]+)\.png"', r'\1.webp"', page)
+    dest.write_text(page, encoding="utf-8")
+
+for page in target.rglob("*.html"):
+    for ref in re.findall(r'(?:href|src)="([^"?#]+)', page.read_text(encoding="utf-8")):
+        if ":" not in ref and not any(x in ref for x in "{}$") and not (page.parent / ref).exists():
+            raise ValueError(f"Broken link in {page.name}: {ref}")
+print(target)

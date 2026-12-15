@@ -1,13 +1,13 @@
 // Act 4: Fractured Chrono-Astrolabe (60fps optimized).
 // Pre-rendered spiral layer, zero per-frame shadowBlur, cached clocks during freeze,
-// 5s intact showcase window, 0.48s Time-Stop crack spread -> explosive shatter.
+// 5s intact showcase window, 1.5s Time-Stop crack spread -> explosive shatter.
 function makeGlass(){
   const screen=$('#glass'), ctx=screen.getContext('2d');
   const layer=()=>document.createElement('canvas').getContext('2d');
   const face=layer(), spiral=layer(), clocks=Array.from({length:4},layer);
   let w,h,r,cx,cy, shards=[], hitX=.5, hitY=.475;
-  let flash=0, shake=0, preFreeze=0, preFreezeTotal=1.5, frozenTime=0, clockCached=false, lastFrameMs=performance.now();
-  const SHATTER_T=8.0;
+  let flash=0, shake=0, preFreeze=0, frozenTime=0, clockCached=false, lastFrameMs=performance.now();
+  const SHATTER_T=8.0, preFreezeTotal=1.5;
   const motes=[], rings=[];
   const bgStars=stars.slice(0,220);
   const themes=[
@@ -199,7 +199,7 @@ function makeGlass(){
       inner=outer;
     }
     if(instant){
-      // 0.48s dramatic Time-Stop fracture web, then explosive full-screen shatter!
+      // 1.5s dramatic Time-Stop fracture web, then explosive full-screen shatter!
       preFreeze=preFreezeTotal;
       frozenTime=t;
       if(w&&h){dial(clocks[0],frozenTime);clockCached=true}
@@ -261,15 +261,22 @@ function makeGlass(){
     const holding=typeof holdState!=='undefined' && holdState.active;
     const holdPower=holding?holdState.charge:0;
 
-    // 0.48s Time-Stop freeze: zero dial redraws! Pure fast cached blit + spreading crack web
-    if(preFreeze>0){
-      preFreeze-=realDt;
-      const p=clamp(1-preFreeze/preFreezeTotal,0,1);
-      if(!clockCached){dial(clocks[0],frozenTime);clockCached=true}
+    // Both modes share the same crack web. The recital is sampled from the
+    // song playhead, including while paused, seeking or recording.
+    const freeze=rhythm?.freeze;
+    if(freeze!==undefined || preFreeze>0){
+      if(freeze===undefined)preFreeze-=realDt;
+      const p=freeze ?? clamp(1-preFreeze/preFreezeTotal,0,1);
+      if(freeze!==undefined || !clockCached){
+        dial(clocks[0],freeze!==undefined?rhythm.motion:frozenTime);
+        clockCached=true;
+      }
       ctx.save();
-      if(p>.65){
-        const vib=(p-.65)/.35*4.5;
-        ctx.translate((Math.random()-.5)*vib,(Math.random()-.5)*vib);
+      if(p>.65 && !reduced){
+        // A subpixel shake exposes the canvas border when seeking backwards.
+        ctx.fillStyle='#040614';ctx.fillRect(0,0,w,h);
+        const vib=(p-.65)/.35*2.25;
+        ctx.translate(sin(127*p)*vib,cos(173*p)*vib);
       }
       ctx.drawImage(clocks[0].canvas,0,0);
       const vg=ctx.createRadialGradient(hitX*w,hitY*h,r*.08,hitX*w,hitY*h,Math.max(w,h)*.85);
@@ -295,9 +302,10 @@ function makeGlass(){
       star(ctx,hitX*w,hitY*h,14+p*36,'#ffffff');
       star(ctx,hitX*w,hitY*h,24+p*52,frost);
       ctx.restore();
-      drawOverlay(realDt,false,0);
+      if(freeze===undefined)drawOverlay(realDt,false,0);
+      else ring(ctx,hitX*w,hitY*h,r*1.25*p*(2-p),frost+'88',2);
       ctx.restore();
-      if(preFreeze<=0){
+      if(freeze===undefined && preFreeze<=0){
         preFreeze=0;
         erupt();
       }
@@ -309,7 +317,9 @@ function makeGlass(){
     const burstIn=1-(1-burstU)*(1-burstU)*(1-burstU);
     const rewindOut=1-ease((t-18.0)/5.0);
     const spread=burstIn*rewindOut;
-    const nowTime=rhythm && t<SHATTER_T ? rhythm.motion : holding?t:t-(t-SHATTER_T)*spread;
+    const nowTime=rhythm
+      ? rhythm.stoppedAt===undefined ? rhythm.motion : rhythm.stoppedAt*rewindOut+rhythm.motion*(1-rewindOut)
+      : holding?t:t-(t-SHATTER_T)*spread;
 
     if(t<SHATTER_T-.05||t>=23.0){
       if(!holding || !clockCached){dial(clocks[0],nowTime);clockCached=true}
@@ -362,7 +372,7 @@ function makeGlass(){
 
     for(const s of shards){
       const age=t-SHATTER_T-s.delay;
-      s.crack=ease(age*14)*(1-ease((t-21.8)/1.2));
+      s.crack=(rhythm?1:ease(age*14))*(1-ease((t-21.8)/1.2));
       const fu=clamp(age/.36,0,1);
       const snapOut=1-(1-fu)*(1-fu)*(1-fu);
       s.fly=snapOut*(1-ease((t-18.0)/4.8));
@@ -429,6 +439,13 @@ function makeGlass(){
     ctx.save();
     ctx.globalCompositeOperation='lighter';
 
+    if(rhythm && rhythm.bloom<.55 && !reduced){
+      const u=rhythm.bloom/.55;
+      ctx.globalAlpha=(1-u)**2;
+      ring(ctx,hitX*w,hitY*h,r*(.15+2.5*u*(2-u)),frost,4);
+      star(ctx,hitX*w,hitY*h,r*(1-u)*.48,'#ffffff');
+      ctx.globalAlpha=1;
+    }
     // A short luminous fracture follows each distinct attack, independently
     // of the full shatter on a cue. The dial's musical clock rests in silence.
     if(rhythm && rhythm.strike>.025 && !reduced){
@@ -530,5 +547,5 @@ function makeGlass(){
     if(w && h)fracture(.5,.475,false);
   }
   function isFrozen(){return preFreeze>0}
-  return {frame,resetMotion,fracture,shockwave,eruptNow,setTheme,isFrozen,SHATTER_T};
+  return {frame,resetMotion,fracture,shockwave,eruptNow,setTheme,isFrozen,SHATTER_T,freezeSeconds:preFreezeTotal};
 }

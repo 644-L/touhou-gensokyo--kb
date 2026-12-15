@@ -38,6 +38,27 @@ function makeMusic() {
     play(resume);
     dirty = true;
   }
+  // An arranged cue is the impact beat. Use the preceding part of this
+  // segment for the time stop, without pausing audio or starting a timer.
+  function glassTime(signal, at, offset) {
+    const lead = clockwork.freezeSeconds;
+    const next = score.accents.find(x => x > position);
+    const cue = next !== undefined && arrangement.current(next).at === at ? next : Infinity;
+    const impact = Math.min(cue, trigger > position ? trigger : Infinity);
+    const lastImpact = position - signal.bloom;
+    const begin = Math.max(at, impact - lead, lastImpact + .25);
+    if (position >= begin && position < impact) {
+      signal.freeze = (position - begin) / (impact - begin);
+      signal.motion = score.sample(begin, offset).motion;
+      return signal.motion % 7.9;
+    }
+    if (signal.bloom < 3.6) {
+      // Shards inherit the stopped hands instead of jumping to the solo clock.
+      signal.stoppedAt = score.sample(Math.max(at,lastImpact - lead), offset).motion;
+      return clockwork.SHATTER_T + 4.2 * signal.bloom;
+    }
+    return signal.motion % 7.9;
+  }
   function tick() {
     if (source) {
       position = Math.min(song.duration, Math.max(0, ctx.currentTime - start));
@@ -48,11 +69,12 @@ function makeMusic() {
       trigger = -Infinity;
       setStage(act);
     }
-    const signal = score.sample(position, Number($('#offset').value) / 1000);
+    const offset = Number($('#offset').value) / 1000;
+    const signal = score.sample(position, offset);
     const local = position - at;
     // A cue belongs to its own act, even when seeking back from the next one.
     if (signal.bloom > local + 1e-6) signal.bloom = Infinity;
-    signal.bloom = Math.min(signal.bloom, position - trigger);
+    if (trigger >= at && trigger <= position) signal.bloom = Math.min(signal.bloom, position - trigger);
     signal.flare = 1 - ease((signal.bloom - .35) / 1.65);
     signal.time = position;
     if (reduced) signal.pulse = 0;
@@ -60,7 +82,7 @@ function makeMusic() {
     switch(act) {
       case 'rift': t = 8 + 2.65 * Math.sin(signal.travel * .39); break;
       case 'collapse': t = age < 4 ? 13.8 + 2.55 * age : (local * 2 + 3) % 24; break;
-      case 'glass': t = age < 3.6 ? 8 + 4.2 * age : signal.motion % 7.9; break;
+      case 'glass': t = glassTime(signal, at, offset); break;
       case 'butterfly': t = age < 4 ? 12 + 3 * age : (local * 2.6 + 1) % 24; break;
       case 'mirror': t = signal.travel % 24; break;
       default: t = 10 + 4 * Math.sin(position * .31);
@@ -178,6 +200,7 @@ function makeMusic() {
       $('#songName').textContent = '♫　' + (local ? local.name : '花渡 · 原创试听');
       wave.firstElementChild.setAttribute('d', score.wave.map((x, i) =>
         'M' + (i * 4 + 2) + ' ' + (19 - x * 17) + 'v' + (2 + x * 34)).join(''));
+      if (glass) clockwork.resetMotion();
       mode(true);
       arrangement.reset(song.duration, score, !local, all);
       cancel();
@@ -246,7 +269,10 @@ function makeMusic() {
     if (source) position = Math.min(song.duration, Math.max(0, ctx.currentTime - start));
     arrangement.insert(act);
   }
-  function accent() { trigger = position; dirty = true; }
+  function accent() {
+    trigger = position + (glass ? clockwork.freezeSeconds : 0);
+    dirty = true;
+  }
   return { get active() { return !!song; }, open, leave, run, seek, tick, insert, accent,
     capture:recorder.capture, get recording() { return recorder.active; } };
 

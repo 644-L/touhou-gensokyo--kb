@@ -92,6 +92,22 @@ def check(page, url):
                      (21, "butterfly"), (1, "flower")]:
         assert seek(sec)[0] == 0
         assert page.evaluate("currentAct") == act
+    # Freeze the hands before the cue, but advance the crack web on song time.
+    def glass_frame(at):
+        seek(at)
+        return page.evaluate("""() => [rhythm.freeze, rhythm.motion, t,
+            document.querySelector('#glass').toDataURL()]""")
+
+    assert glass_frame(14.49)[0] is None
+    early = glass_frame(14.5)
+    late = glass_frame(15.75)
+    assert early[0] == 0 and .83 < late[0] < .84
+    assert early[1:3] == late[1:3] and early[3] != late[3]
+    assert page.evaluate("rhythm.freeze !== undefined && !playing")
+    assert glass_frame(16)[2] == 8
+    assert page.evaluate("rhythm.stoppedAt") == early[1]
+    assert glass_frame(16.25)[2] > 8
+    assert glass_frame(15.75) == late
     seek(8.5)
     page.select_option("#acts", "mirror")
     page.wait_for_function("mirror && !dirty")

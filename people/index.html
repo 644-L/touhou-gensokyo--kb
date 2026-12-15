@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>人物图鉴 · 幻想乡万象录</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="data.js"></script><script defer src="gallery.js"></script>
+</head>
+<body>
+<header><a href="../index.html">‹　幻想乡万象录</a><nav><a href="../constellation/index.html">众生星官图</a><a href="../locations/network/index.html">行旅手册</a></nav></header>
+<main>
+<div class="intro"><div><h1>人物图鉴<span>幻想<br>乡志</span></h1><p id="summary"></p></div>
+<label><span>⌕</span><input type="search" id="q" aria-label="检索人物" placeholder="搜名字、别名、能力、作品或符卡" autocomplete="off"></label></div>
+<div class="tabs" id="tabs" aria-label="图鉴分类">
+<button aria-pressed="true">全部</button><button>有立绘</button><button>人物</button><button>组合与合集</button><button>考据补录</button>
+</div>
+<div class="filters">
+<select id="work" aria-label="登场作品"><option value="">所有作品</option></select>
+<select id="race" aria-label="种族"><option value="">所有种族</option></select>
+<select id="sector" aria-label="星图分组"><option value="">所有星域</option></select>
+<select id="era" aria-label="新旧作"><option value="">新旧作</option><option>新作人物</option><option>旧作人物</option></select>
+<button id="reset">清空筛选</button><output id="count" aria-live="polite"></output>
+</div>
+<div id="grid"></div>
+<noscript>请启用浏览器脚本以查看图鉴。</noscript>
+<footer>东方 Project 非官方同人整理，含剧透。浮生立绘由 AI 辅助生成，星域沿用星图分组，外观和分组不作原作依据。<a href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/NOTICE.md">来源与许可</a></footer>
+</main>
+<dialog id="record" aria-label="人物档案">
+<div class="toolbar"><button id="prev">‹ 上一页</button><button id="next">下一页 ›</button><button id="close">返回图鉴　×</button></div>
+<div id="sheet"></div>
+</dialog>
+<dialog id="zoom" aria-label="立绘原图"><button id="hide">收起立绘　×</button><img id="big" alt="放大立绘"></dialog>
+</body></html>

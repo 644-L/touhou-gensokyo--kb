@@ -6,6 +6,7 @@ import subprocess
 import tempfile
 
 from build_demo import build_demo
+from build_people import build as people_data
 
 root = Path(__file__).resolve().parents[1]
 target = Path(tempfile.mkdtemp(prefix="gensokyo-"))
@@ -45,6 +46,15 @@ for path in [root / "constellation/index.html", root / "locations/network/index.
     dest.write_text(page, encoding="utf-8")
 
 build_demo(root / "fusheng", target / "fusheng")
+people = target / "people"
+people.mkdir()
+for asset in ("index.html", "gallery.css", "gallery.js"):
+    shutil.copyfile(root / "people" / asset, people / asset)
+for folder in ("art", "thumb"):
+    (people / folder).mkdir()
+    for image in (root / "people" / folder).glob("p[0-9][0-9][0-9].webp"):
+        shutil.copyfile(image, people / folder / image.name)
+(people / "data.js").write_text(people_data(), encoding="utf-8")
 for page in target.rglob("*.html"):
     if page.name == "night.html":
         continue

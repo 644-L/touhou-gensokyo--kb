@@ -106,6 +106,12 @@
 
 这是独立的同人面板展示，全部使用虚构示例。下载请在体验馆点「下载单文件」，保存后双击即可离线打开。
 
+## 人物图鉴
+
+[在线翻阅](https://644-l.github.io/touhou-gensokyo--kb/people/) · [打开咲夜的档案](https://644-l.github.io/touhou-gensokyo--kb/people/#十六夜咲夜) · [图鉴说明](people/README.md)
+
+搜「梦想封印」查使用者，或搜「灵梦」对照旧作与新作。点击立绘可以放大，展开人物关系可沿着出处查证，再去星图看相邻人物。离线打开 `people/index.html` 即可。
+
 ## 从一条记录开始
 
 打开[博丽灵梦的档案](characters/人物/博丽灵梦.json)，查找 `人际关系`，先看 `来源级别`，再沿 `依据` 和[来源表](characters/SOURCES.md)回查。碰到同名人物，先核对[别名映射](characters/别名映射.json)和初登场作品。

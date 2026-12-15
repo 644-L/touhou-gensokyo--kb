@@ -1947,6 +1947,7 @@
       </div>`;
     }
 
+    html += `<div class="dr-meta"><a class="tag click loc-link" href="../people/index.html#${encodeURIComponent(n.id)}"><span>翻阅人物图鉴</span>${SVG.arrowUpRight}</a></div>`;
     if (n.locs.length) {
       html += `<div><div class="sec-title">常驻地点 <small>直达行旅手册</small></div><div class="dr-meta">${n.locs
         .map(

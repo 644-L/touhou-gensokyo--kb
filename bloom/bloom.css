@@ -129,12 +129,12 @@ body.butterfly[data-palette="1"] #sky{background:radial-gradient(ellipse at 50% 
 /* Flower recital */
 #music{color:#ffda9c}
 #music svg{border-color:#ffca81b5}
-#recital{width:min(420px,94vw);max-height:90dvh;padding:16px 24px 22px;background:radial-gradient(ellipse at 8% 0,#46162c,transparent 65%),#120c1bee;color:#ffedcf;border:1px solid #edba8670;border-radius:14px;box-shadow:0 12px 80px #05020ac9;backdrop-filter:blur(20px)}
-#recital::backdrop{background:#06041177}
-#recital h2{font:normal 26px KaiTi,STKaiti,serif;letter-spacing:.14em;margin:0}
+:is(#recital,#arranger){width:min(420px,94vw);max-height:90dvh;padding:16px 24px 22px;background:radial-gradient(ellipse at 8% 0,#46162c,transparent 65%),#120c1bee;color:#ffedcf;border:1px solid #edba8670;border-radius:14px;box-shadow:0 12px 80px #05020ac9;backdrop-filter:blur(20px)}
+dialog::backdrop{background:#06041177}
+dialog h2{font:normal 26px KaiTi,STKaiti,serif;letter-spacing:.14em;margin:0}
 .musicRow:not([hidden]),#recital label,#nowPlaying:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
 #recital button{letter-spacing:.04em}
-#recital button:disabled{opacity:.48;cursor:default}
+dialog button:disabled{opacity:.48;cursor:default}
 #dismiss{font-size:24px}
 .songs{margin-top:12px}
 .songs button{flex:1;background:#200f20;border:1px solid #ffa27577;border-radius:7px;flex-direction:column;gap:6px;padding:14px 3px}
@@ -155,16 +155,16 @@ body.butterfly[data-palette="1"] #sky{background:radial-gradient(ellipse at 50% 
 #waveform{position:absolute;inset:0;width:100%;height:40px;pointer-events:none;stroke:#ffa48999;stroke-width:2.6}
 #cues button{position:absolute;min-width:24px;min-height:24px;top:-20px;transform:translateX(-50%);font:18px Georgia,serif;color:#ffe69d;text-shadow:0 0 6px #ff6720}
 @media(max-width:760px) and (min-height:551px){
-  body:has(#music:not([hidden])) nav{gap:clamp(6px,calc(15vw - 38px),20px);bottom:max(14%,86px)}
+  body:not(.mirror) nav{gap:clamp(6px,calc(15vw - 38px),20px);bottom:max(14%,86px)}
   .reciting footer{bottom:max(10px,env(safe-area-inset-bottom))}
   #nowPlaying{font-size:12px}
   #songClock{font-size:11px}
 }
 @media(max-height:710px) and (min-width:761px){
-  body:has(#music:not([hidden])) nav{gap:11px}
+  body:not(.mirror) nav{gap:11px}
 }
 @media(max-height:550px){
-  body:has(#music:not([hidden])) nav{top:51%;transform:translateY(-50%);bottom:auto;gap:0}
+  body:not(.mirror) nav{top:51%;transform:translateY(-50%);bottom:auto;gap:0}
   #recital{padding:8px 18px}
   #musicStatus{margin:6px 0;min-height:24px}
   #recital label{height:30px}
@@ -174,4 +174,62 @@ body.butterfly[data-palette="1"] #sky{background:radial-gradient(ellipse at 50% 
 @media(max-width:380px){
   #recital{padding:10px 15px}
   #recital .songs button{font-size:14px}
+}
+
+/* Concert timeline and local recording */
+#concert{width:100%;border:1px solid #ffa879;background:linear-gradient(105deg,#a72a43,#582744 65%,#2f3061);border-radius:7px;padding:13px;flex-direction:column;gap:6px;margin-top:10px;font-size:18px}
+#concert span{font-size:13px;letter-spacing:.05em;color:#ffdcad}
+#recital #demo{background:#361628;border-color:#ffa27577}
+#recital #demo:hover,#concert:hover{border-color:#ffdda9}
+#program{border:1px solid #ffce9188;border-radius:16px;min-height:30px;min-width:62px;background:#1b101ed6;margin-left:auto}
+#nowPlaying{width:100%;margin-bottom:16px}
+#nowPlaying #songName{min-width:0;flex:1}
+#cutBar{position:absolute;display:flex;inset:auto 0 -4px;height:3px;pointer-events:none}
+#cutBar span{border-right:2px solid #090812}
+#cues button{top:-24px;z-index:1;min-width:16px;letter-spacing:0}
+#cues button:hover,#cues button:focus-visible{color:white;z-index:2;transform:translateX(-50%) scale(1.15)}
+#arranger{width:min(485px,95vw);font-size:15px;padding:14px 20px}
+#arranger button{font-size:14px;letter-spacing:.02em}
+#arranger #closeProgram{font-size:24px}
+#arranger :is(#record,#previewProgram){color:#ffcf99}
+#timeline{display:flex;overflow:hidden;margin:14px auto 4px;border-radius:4px}
+#arranger #timeline button{min-width:0;flex:none;overflow:hidden;white-space:nowrap;min-height:33px;font-weight:bold;color:#251029;border-right:1px solid #180f24}
+#timeline button:hover{filter:brightness(1.25)}
+#segments{max-height:min(35dvh,300px);overflow-y:auto;scrollbar-width:thin;margin:10px 0}
+.cut{display:grid;grid-template-columns:38px 30% 1fr 38px;border-left:3px solid;gap:6px;align-items:center;margin-bottom:3px;background:#0e0918a8}
+.cut.here{background:#93425a5c}
+.cut :is(select,input){min-width:0;height:34px;color:#ffe4bb;background:#1a1225;border:1px solid #f8bb994a;border-radius:4px;padding:0 6px;font:inherit;cursor:pointer}
+.cut input{appearance:auto;font:14px monospace;cursor:text}
+#arranger .cut button{min-width:0;font-size:17px}
+#instructions,#planStatus{font-size:13px;color:#e3bdab;line-height:1.6}
+.files{border-top:1px solid #fac48f40}
+#finishVideo,#notice{position:fixed;left:50%;transform:translateX(-50%);border-radius:24px;background:#160b1cf2;border:1px solid #ffc3948a;font-size:14px;text-align:center;padding:10px 18px;z-index:4}
+#finishVideo{bottom:6%}
+#notice{max-width:90vw;width:max-content;top:22%;pointer-events:none}
+.recording :is(header,main,nav,footer,#studio,#switch){visibility:hidden;pointer-events:none}
+.recording #sky{cursor:default}
+@media(min-width:761px) and (min-height:551px){
+  .mirror.reciting #studio{bottom:calc(max(4vh,env(safe-area-inset-bottom)) + 104px)}
+  .mirror nav{gap:clamp(5px,calc(9vh - 57px),16px)}
+}
+@media(max-width:760px) and (min-height:551px){
+  .mirror nav{gap:clamp(1px,calc(12vw - 36px),18px)}
+  .reciting:not(.mirror) nav{bottom:max(15%,115px)}
+  #nowPlaying{margin-bottom:17px}
+  .mirror.reciting nav{bottom:max(15%,115px)}
+}
+@media(max-height:550px){
+  #nowPlaying{margin-bottom:17px}
+  .mirror nav button{min-height:32px}
+}
+@media(max-width:450px){
+  #arranger{padding:10px}
+  #nowPlaying{gap:6px}
+  #program{min-width:48px}
+  .cut{grid-template-columns:30px 27% 1fr 32px}
+  .cut input{padding:0 3px}
+}
+@media(max-width:360px){
+  .mirror nav button{min-width:39px}
+  #recital .songs button{font-size:13px}
 }

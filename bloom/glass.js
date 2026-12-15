@@ -309,7 +309,7 @@ function makeGlass(){
     const burstIn=1-(1-burstU)*(1-burstU)*(1-burstU);
     const rewindOut=1-ease((t-18.0)/5.0);
     const spread=burstIn*rewindOut;
-    const nowTime=holding?t:t-(t-SHATTER_T)*spread;
+    const nowTime=rhythm && t<SHATTER_T ? rhythm.motion : holding?t:t-(t-SHATTER_T)*spread;
 
     if(t<SHATTER_T-.05||t>=23.0){
       if(!holding || !clockCached){dial(clocks[0],nowTime);clockCached=true}
@@ -429,6 +429,26 @@ function makeGlass(){
     ctx.save();
     ctx.globalCompositeOperation='lighter';
 
+    // A short luminous fracture follows each distinct attack, independently
+    // of the full shatter on a cue. The dial's musical clock rests in silence.
+    if(rhythm && rhythm.strike>.025 && !reduced){
+      const angle=rhythm.onset*2.39996;
+      ctx.globalAlpha=rhythm.strike;
+      ctx.beginPath();
+      for(let i=0;i<14;i++){
+        const d=r*zoom*(.13+.074*i);
+        const a=angle+.064*sin(i*17+rhythm.onset);
+        const x=cx+d*cos(a),y=cy+d*sin(a);
+        ctx.lineTo(x,y);
+        if(i%4===2){
+          ctx.lineTo(x+r*.15*cos(a+.7),y+r*.15*sin(a+.7));
+          ctx.moveTo(x,y);
+        }
+      }
+      ctx.strokeStyle=frost;ctx.lineWidth=2;ctx.stroke();
+      star(ctx,cx+r*zoom*cos(angle),cy+r*zoom*sin(angle),r*.065,brass);
+      ctx.globalAlpha=1;
+    }
     for(let i=rings.length-1;i>=0;i--){
       const rg=rings[i];
       rg.age+=dt;
@@ -503,6 +523,12 @@ function makeGlass(){
     }
     shockwave(ux,uy,power);
   }
+  function resetMotion(){
+    preFreeze=flash=shake=0;
+    motes.length=rings.length=0;
+    clockCached=false;
+    if(w && h)fracture(.5,.475,false);
+  }
   function isFrozen(){return preFreeze>0}
-  return {frame,fracture,shockwave,eruptNow,setTheme,isFrozen,SHATTER_T};
+  return {frame,resetMotion,fracture,shockwave,eruptNow,setTheme,isFrozen,SHATTER_T};
 }

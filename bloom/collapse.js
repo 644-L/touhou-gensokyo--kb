@@ -21,7 +21,7 @@ function makeHorizon(){
     const fall=ease((t-10)/4), burst=ease((t-14)/6), settle=ease((t-19)/5);
     const energy=fall-settle;
     const cx=lensX*w*.5, cy=lensY*h*.5;
-    const base=unit*.39*zoom;
+    const base=unit*.39*zoom*(rhythm?1+.14*rhythm.pulse+.1*rhythm.energy:1);
     const radius=base*(1+.16*sin(time)-.71*fall+.71*settle);
     const lens=radius*(1.84+.28*sin(time*2));
     const tilt=.24+.18*sin(yaw), ct=cos(tilt),st=sin(tilt);

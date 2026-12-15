@@ -25,6 +25,8 @@ function flowerScore(buffer) {
   const reference = arr => Math.max(.002, arr.slice().sort()[Math.floor(count * .97)]);
   const peak = reference(level), floor = reference(bass);
   const sustain = new Float32Array(count), beats = [], accents = [];
+  const travel = new Float64Array(count), motion = new Float64Array(count), attacks = [];
+  let prevLevel = 0, distance = 0, moving = 0;
   let avg = 0, body = 0, strongest = 0, best = 0;
   for (let k = 0; k < count; k++) {
     const power = Math.min(1, level[k] / peak);
@@ -38,6 +40,15 @@ function flowerScore(buffer) {
       if (!last || k - last.index > 23) beats.push({ index:k, strength:hit });
       else if (k - last.index < 5) last.strength = Math.max(last.strength, hit);
     }
+    // Integrate speed once, so scrubbing never reverses an individual pulse.
+    const attack = power - prevLevel;
+    if (attack > .16 && (!attacks.length || k - attacks.at(-1) > 9)) attacks.push(k);
+    prevLevel += .24 * attack;
+    const kick = beats.at(-1);
+    distance += (.55 + body * 1.65 + (kick ? kick.strength * 4 * Math.exp(-(k-kick.index)/10) : 0)) / 100;
+    if (power > .035) moving += .01;
+    travel[k] = distance;
+    motion[k] = moving;
     avg += (low - avg) * .07;
     if (body > strongest) { strongest = body; best = k; }
   }
@@ -73,12 +84,25 @@ function flowerScore(buffer) {
     const beat = latest(beats, frame, b => b.index);
     const age = beat ? (frame - beat.index) / 100 : Infinity;
     const mark = latest(accents, time, x => x);
+    const onset = latest(attacks, frame, x => x);
+    const index = Math.max(0, Math.min(count - 1, Math.floor(frame)));
     return {
       age, pulse: beat ? beat.strength * Math.exp(-age * 6) : 0,
       strength: beat ? beat.strength : 0,
-      energy: sustain[Math.max(0, Math.min(count - 1, Math.floor(frame)))],
+      energy:sustain[index], travel:travel[index], motion:motion[index],
+      onset, strike:onset === undefined ? 0 : Math.exp(-(frame-onset)/20),
       bloom: mark === undefined ? Infinity : time - mark
     };
   }
-  return { wave, accents, sample };
+  function snap(time, radius) {
+    let best = 0, result = time;
+    for (const beat of beats) {
+      const distance = Math.abs(beat.index / 100 - time);
+      if (distance > radius) continue;
+      const weight = beat.strength * (1 - distance / radius);
+      if (weight > best) { result = beat.index / 100; best = weight; }
+    }
+    return result;
+  }
+  return { wave, accents, sample, snap };
 }

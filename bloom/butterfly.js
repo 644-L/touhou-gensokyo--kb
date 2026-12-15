@@ -80,7 +80,7 @@ function makeButterfly(){
     const split=ease((t-4)/2.5)*(1-ease((t-12)/3.8));
     const blossom=ease((t-12)/3.8)*(1-ease((t-20)/4));
     const big=1-split-blossom;
-    const flap=.36+.45*sin(phase*14);
+    const flap=.36+.45*sin(phase*14)+(rhythm?.pulse || 0)*.35;
     const ca=cos(flap),sa=sin(flap);
     const turn=touring?.31*sin(yaw):yaw, tilt=pitch-.91;
     const cy=cos(turn),sy=sin(turn),ct=cos(tilt),st=sin(tilt);
@@ -97,7 +97,7 @@ function makeButterfly(){
       f.aimX=(f.aimX||0)*(1-response)+aimX*response;
       f.aimY=(f.aimY||0)*(1-response)+aimY*response;
       const a=f.phase+flight*(.42+.31*f.z);
-      const rad=f.r*(1-.86*pull);
+      const rad=f.r*(1-.86*pull)*(rhythm?1+.22*rhythm.pulse:1);
       f.x=cos(a)*rad+f.aimX*(.65+.35*pull);
       f.y=sin(a)*rad*.56+.16*sin(flight*2+f.phase)+f.aimY*(.65+.35*pull);
       f.depth=f.z+.32*cos(a*2);

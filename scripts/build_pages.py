@@ -47,7 +47,7 @@ for path in [root / "constellation/index.html", root / "locations/network/index.
 
 build_demo(root / "fusheng", target / "fusheng")
 (target / "bloom").mkdir()
-for asset in ("index.html", "bloom.css", "audio.js", "nocturne.js", "score.js", "music.js", "bloom.js", "rift.js", "collapse.js", "glass.js", "butterfly.js", "mirror.js", "preview.png"):
+for asset in ("index.html", "bloom.css", "audio.js", "nocturne.js", "score.js", "arrange.js", "record.js", "music.js", "bloom.js", "rift.js", "collapse.js", "glass.js", "butterfly.js", "mirror.js", "preview.png"):
     shutil.copyfile(root / "bloom" / asset, target / "bloom" / asset)
 people = target / "people"
 people.mkdir()

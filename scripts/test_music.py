@@ -1,6 +1,7 @@
-"""Headless Playwright check for the flower recital. Uses generated audio only."""
+"""Headless Playwright check for the six-act recital. Uses generated audio only."""
 import argparse
 import io
+import json
 import math
 from pathlib import Path
 import struct
@@ -77,9 +78,50 @@ def check(page, url):
     page.click("#music")
     page.click("#demo")
     page.wait_for_function("music.active && playing")
+    page.wait_for_function("+track.value > .3")
     page.click("#next")
-    page.wait_for_function("rift && !music.active && track.max === '24'")
-    assert page.is_hidden("#music")
+    page.wait_for_function("rift && music.active && playing && track.max === '32'")
+    seek(0)
+    assert page.evaluate("currentAct === 'flower'")
+    seek(3)
+    assert page.evaluate("currentAct === 'rift'")
+    page.click("#music")
+    page.click("#concert")
+    page.wait_for_function("currentAct === 'flower' && playing && +track.value < 2")
+    for sec, act in [(27, "mirror"), (6, "rift"), (11, "collapse"), (16, "glass"),
+                     (21, "butterfly"), (1, "flower")]:
+        assert seek(sec)[0] == 0
+        assert page.evaluate("currentAct") == act
+    seek(8.5)
+    page.select_option("#acts", "mirror")
+    page.wait_for_function("mirror && !dirty")
+    page.click("#program")
+    assert page.locator(".cut").count() == 7
+    page.click("#undoEdit")
+    assert page.locator(".cut").count() == 6
+    row = page.locator(".cut").nth(1)
+    row.locator("input").fill("3.25")
+    row.locator("input").press("Tab")
+    row.locator("select").select_option("glass")
+    with page.expect_download() as saved:
+        page.click("#exportPlan")
+    raw = saved.value.path().read_bytes()
+    plan = json.loads(raw)
+    assert set(plan) == {"version", "duration", "cuts", "accents", "offset"}
+    assert plan["cuts"][1] == {"act":"glass", "at":3.25}
+    page.click("#autoArrange")
+    for payload in [b"{}", raw.replace(b'glass', b'invalid')]:
+        page.set_input_files("#planFile", dict(name="bad.json", mimeType="application/json", buffer=payload))
+        page.wait_for_function("document.querySelector('#planStatus').textContent.includes('无法')")
+        assert row.locator("select").input_value() == "rift"
+    page.set_input_files("#planFile", dict(name="ok.json", mimeType="application/json", buffer=raw))
+    page.wait_for_function("document.querySelector('#planStatus').textContent.includes('已载入')")
+    row.locator("button").first.click()
+    page.wait_for_function("glass && !playing && +track.value === 3.25")
+    page.click("#program")
+    page.click("#previewProgram")
+    page.wait_for_function("playing && +track.value < 1 && currentAct === 'flower'")
+    assert not [r for r in requests if r.startswith(('http:', 'https:'))], requests
     assert not errors, errors
 
 
@@ -93,6 +135,6 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(channel=args.channel, args=["--mute-audio"])
         try:
             check(browser.new_page(), args.url)
-            print("Flower recital regression OK")
+            print("Six-act recital regression OK")
         finally:
             browser.close()

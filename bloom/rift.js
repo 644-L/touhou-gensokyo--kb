@@ -5,7 +5,9 @@ function riftFrame(w,h,unit,dot){
   const warp=open*(1-emerge), ice=emerge*(1-close);
   const camera=4.5-12*cross;
   const tilt=(pitch-.91)*.13/zoom;
-  const roll=yaw+t*tau/24;
+  const rush=rhythm && !reduced ? rhythm.flare : 0;
+  const beat=rhythm ? rhythm.pulse : 0;
+  const roll=yaw+t*tau/24+(rhythm?rhythm.travel*.16:0);
   const sx=unit*9*zoom/w, sy=unit*9*zoom/h;
   const blue=[.06,.63,1], violet=[.42,.14,1], pearl=[.65,1,1];
   const mix=[0,0,0];
@@ -46,7 +48,7 @@ function riftFrame(w,h,unit,dot){
     const tone=i%17===0?pearl:i%3?blue:violet;
     const chill=ice+warp*(.16+.84*along);
     for(let k=0;k<3;k++)mix[k]=b.color[k]*(1-chill)+tone[k]*chill;
-    const glow=(.64+.32*sin(j*31+t*tau/3))*(1-.25*warp)+boost;
+    const glow=(.64+beat*.38+rush*.22+.32*sin(j*31+t*tau/3))*(1-.25*warp)+boost;
     point(dx,dy+.05,b.size*dot*clamp(4.5/distance,.62,3)*(1+.76*warp),mix,glow);
   }
 
@@ -68,11 +70,11 @@ function riftFrame(w,h,unit,dot){
   const energy=warp+.75*ice;
   if(energy<.002)return;
   const boost=(typeof holdState!=='undefined' && holdState.active)?(1+holdState.charge*1.4):1;
-  const flight=15*cross+t*.34*boost;
+  const flight=rhythm ? rhythm.travel*3.2 + (reduced?0:18*ease(rhythm.bloom/2)) : 15*cross+t*.34*boost;
   const segments=6;
   for(let i=0;i<850;i++){
     const [a,v,j,f]=stars[i];
-    const trail=(.09+.44*f*f)*(1+cross)*boost;
+    const trail=(.09+.44*f*f)*(1+cross)*boost*(1+beat*1.8+rush*2.8);
     const color=j<.11?gold:j<.36?pearl:j<.72?violet:blue;
     const head=(v*18+flight)%18-14;
     const alpha=energy*ease((head+14)/2)*(.28+.72*j);

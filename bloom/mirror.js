@@ -447,7 +447,10 @@ function makeMirrors(){
     if(lastPalette!==paletteIdx){lastPalette=paletteIdx;invalidate()}
     const p=t*tau/24, colors=schemes[paletteIdx];
     const [a,b,g]=colors;
-    angle=yaw*.58;size=unit*zoom/400;
+    const live=rhythm && !reduced;
+    const bass=live?rhythm.pulse:0, split=live?rhythm.flare:0;
+    angle=yaw*.58+(live?rhythm.travel*.065:0);
+    size=unit*zoom/400;
     if(rebuild)paint();
     if(!plain)facet(p,colors);
     const c=ctx;
@@ -463,7 +466,7 @@ function makeMirrors(){
     c.globalCompositeOperation='lighter';
     if(!plain){
       c.save();
-      const breath=1+.13*impulse;
+      const breath=1+.13*impulse+.13*bass+.08*split;
       c.scale(breath,breath);
       const dim=1-.54*strength;
       // Repeated rotated copies recede toward the center, with a seamless zoom loop.
@@ -488,10 +491,31 @@ function makeMirrors(){
       engraving(c,p,colors);
       c.restore();
     }
+    if(split>0 && !plain){
+      for(let i=0;i<order;i++){
+        c.save();
+        c.rotate(i*tau/order+p*.4);
+        c.translate(305+115*(1-split),0);
+        rosette(c,.18+.07*bass,-p*3,split*.84);
+        c.restore();
+      }
+    }
     if(strokes.length){
       const half=ink.canvas.width/(2*inkScale);
       for(let i=0;i<4;i++){
         c.save();c.scale(.42**i,.42**i);c.rotate(i*(.28+.3*sin(p)));
+        if(live && !active){
+          const breathe=1+.09*bass+.11*split;
+          c.scale(breathe,breathe);
+          if(i===0 && split>.01){
+            for(const side of [-1,1]){
+              c.save();c.rotate(side*split*.19);c.scale(.84,.84);
+              c.globalAlpha=strength*split*.48;
+              c.drawImage(ink.canvas,-half,-half,2*half,2*half);
+              c.restore();
+            }
+          }
+        }
         c.globalAlpha=strength*(i===0?1:.52);
         c.drawImage(ink.canvas,-half,-half,2*half,2*half);
         c.restore();

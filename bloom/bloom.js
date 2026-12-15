@@ -323,6 +323,8 @@ function moveLens(dx,dy){
   lensY=clamp(lensY+dy,-.8,.8);
   dirty=true;
 }
+const fingers = new Map();
+let currentAct = 'flower';
 const music = makeMusic();
 let rhythm = null;
 function frame(){
@@ -331,7 +333,7 @@ function frame(){
   if(mirror)maze.frame();
   else if(glass)clockwork.frame();
   else particles();
-  if(rhythm)return;
+  if(rhythm){music.capture();return}
   track.value=t;
   track.style.setProperty('--t',t/24*100+'%');
   $('output').value='00:'+String(Math.floor(t)).padStart(2,'0');
@@ -464,7 +466,7 @@ function loop(now){
   last=now;
   if(holdState.down && !holdState.active && now-holdState.startMs>260){
     holdState.active=true;
-    if(butterfly){t=8;play(true)}
+    if(butterfly && !music.active){t=8;play(true)}
     if(glass && typeof BloomAudio!=='undefined') BloomAudio.pulse('timestop');
     dirty=true;
   }
@@ -473,7 +475,7 @@ function loop(now){
     dirty=true;
   }
   const glassFrozen=glass && clockwork && clockwork.isFrozen && clockwork.isFrozen();
-  if(playing && !(glass && holdState.active) && !glassFrozen){
+  if(playing && (music.active || (!(glass && holdState.active) && !glassFrozen))){
     const prevT=t;
     const boost=(rift && holdState.active)?(1+holdState.charge*1.8):1;
     if(!music.active)t=(t+dt*speed*boost)%24;
@@ -483,7 +485,7 @@ function loop(now){
       triggerShake(.85);
       if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
     }
-    if(glass && prevT<clockwork.SHATTER_T && t>=clockwork.SHATTER_T){
+    if(!music.active && glass && prevT<clockwork.SHATTER_T && t>=clockwork.SHATTER_T){
       t=clockwork.SHATTER_T-.01;
       shatter(.5,.475);
     }
@@ -534,7 +536,15 @@ function scene(){
   // Old shared links used only the fragment. A scene query also survives
   // clients that strip fragments and gives each act its own cache key.
   const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
+  setStage(act);
+  if(new URLSearchParams(location.search).get('music')==='1')music.open();
+}
+function setStage(act){
   if(maze)maze.finish();
+  fingers.clear();
+  pointer.active=holdState.down=holdState.active=false;
+  holdState.charge=0;
+  if(clockwork)clockwork.resetMotion();
   // Keep the two newer acts' palette choices separate from the shared one.
   if(mirror)mirrorPalette=paletteIdx;
   else if(butterfly)butterflyPalette=paletteIdx;
@@ -556,7 +566,7 @@ function scene(){
   collapse=act==='collapse';
   if(collapse && !horizon)horizon=makeHorizon();
   $('#acts').value=mirror?'mirror':butterfly?'butterfly':glass?'glass':collapse?'collapse':rift?'rift':'flower';
-  $('#music').hidden=$('#acts').value!=='flower';
+  currentAct=$('#acts').value;
   document.body.classList.toggle('collapse',collapse);
   $('p').textContent=mirror?'按住画光　·　松手续画，换镜变阵　·　滚轮或双指缩放':butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
   lensX=0; lensY=.05;
@@ -587,14 +597,25 @@ function scene(){
   canvas.ariaLabel=title+(mirror?'，拖动画光，左右键旋转镜面':butterfly?'，点击惊蝶，长按聚蝶，松手成樱':glass?'，点击击碎，方向键偏转碎片':collapse?'，拖动或用方向键移动黑洞':'，方向键旋转')+'，加减键缩放，空格暂停或播放';
   track.ariaLabel=mirror?'镜阵进度':butterfly?'蝶舞进度':glass?'破碎进度':collapse?'坍缩进度':rift?'穿越进度':'花期进度';
   const steps=mirror?['开镜','折光','叠影','归环']:butterfly?['振翅','群舞','樱开','归蝶']:glass?['星钟','碎裂','错时','复原']:collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
-  document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
+  document.querySelectorAll('.track div span').forEach((s,i)=>s.textContent=steps[i]);
   t=mirror?0:butterfly?1:glass?0:collapse?3:rift?5:8;
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
-  play(!reduced);
-  tour(!reduced);
-  if(!$('#music').hidden && new URLSearchParams(location.search).get('music')==='1')music.open();
+  if(music.active){
+    track.ariaLabel='音乐进度';
+    $('#replay').textContent='重奏';
+  }else{
+    play(!reduced);
+    tour(!reduced);
+  }
 }
 $('#acts').onchange=e=>{
+  if(music.active){
+    const act=e.target.value;
+    e.target.value=currentAct;
+    music.insert(act);
+    canvas.focus();
+    return;
+  }
   const url='?scene='+e.target.value;
   if(location.protocol==='file:'){ location.href=url; return }
   history.pushState(null,'',url);
@@ -602,7 +623,14 @@ $('#acts').onchange=e=>{
   canvas.focus();
 };
 $('#prev').onclick=$('#next').onclick=e=>{
-  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||location.protocol==='file:')return;
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  if(music.active){
+    e.preventDefault();
+    music.insert(new URL(e.currentTarget.href).searchParams.get('scene'));
+    canvas.focus();
+    return;
+  }
+  if(location.protocol==='file:')return;
   e.preventDefault();
   history.pushState(null,'',e.currentTarget.href);
   scene();
@@ -615,19 +643,21 @@ $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
 $('#save').onclick=()=>maze.save();
 $('#pin').onclick=()=>maze.togglePin();
 $('#undo').onclick=()=>maze.undo();
-$('#reset').onclick=()=>{if(mirror)maze.clear();if(glass){clockwork.fracture(.5,.475);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
+$('#reset').onclick=()=>{if(mirror)maze.clear();if(glass){clockwork.fracture(.5,.475,!music.active);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
 function shatter(x,y){
+  if(music.active){clockwork.fracture(x,y,false);music.accent();return}
   clockwork.fracture(x,y,true);
   play(true);
   dirty=true;
   if(typeof BloomAudio!=='undefined') BloomAudio.pulse('crack',x,y);
 }
 function scatterButterflies(){
+  if(music.active){music.accent();return}
   t=4;
   play(true);
   if(typeof BloomAudio!=='undefined')BloomAudio.pulse('butterfly');
 }
-$('#dive').onclick=()=>{if(mirror){maze.fold();return}if(butterfly){scatterButterflies();return}if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);triggerShake(.9);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
+$('#dive').onclick=()=>{if(mirror){maze.fold();return}if(butterfly){scatterButterflies();return}if(glass){shatter(.5,.475);return}if(collapse){if(music.active){music.accent();return}t=13.5;play(true);triggerShake(.9);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
 $('#palette').onclick=()=>{
   applyPalette(paletteIdx+1);
   if(typeof BloomAudio!=='undefined') BloomAudio.chime(587.33 + paletteIdx * 110, 1.0, 0.1, 'sine');
@@ -665,13 +695,14 @@ document.onfullscreenchange=()=>{
   $('#screen').ariaLabel=label;
 };
 canvas.onwheel=e=>{e.preventDefault();magnify(Math.exp(-e.deltaY*.0015))};
-const fingers=new Map();
+
 let travel=0;
 function gap(){
   const [a,b]=fingers.values();
   return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y));
 }
 canvas.onpointerdown=e=>{
+  if(music.recording)return;
   if(mirror && e.button!==0)return;
   if(typeof BloomAudio!=='undefined') BloomAudio.unlock();
   canvas.setPointerCapture(e.pointerId);
@@ -695,12 +726,13 @@ canvas.onpointerdown=e=>{
   }
 };
 canvas.onpointermove=e=>{
+  if(music.recording)return;
   const nx=e.x/innerWidth*2-1, ny=1-e.y/innerHeight*2;
   const spd=Math.hypot(e.movementX||0,e.movementY||0);
   pointer.nx=nx; pointer.ny=ny; pointer.active=true; pointer.lastMove=performance.now();
   if(!fingers.has(e.pointerId)){
     if(mirror)return;
-    if(butterfly && playing && !reduced && t<4 && spd>0 && Math.hypot(nx*innerWidth, (ny-.05)*innerHeight)<Math.min(innerWidth,innerHeight)*.6)scatterButterflies();
+    if(!music.active && butterfly && playing && !reduced && t<4 && spd>0 && Math.hypot(nx*innerWidth, (ny-.05)*innerHeight)<Math.min(innerWidth,innerHeight)*.6)scatterButterflies();
     if(!collapse && !glass && trail.length<28 && spd>2) trail.push({x:nx,y:ny,age:0,maxAge:.55});
     if(typeof BloomAudio!=='undefined' && spd>12) BloomAudio.stroke(e.x/innerWidth,e.y/innerHeight,spd);
     dirty=true;
@@ -720,7 +752,7 @@ canvas.onpointermove=e=>{
 };
 canvas.onpointerleave=()=>{pointer.active=false;holdState.down=false;holdState.active=false;dirty=true};
 canvas.onpointerup=e=>{
-  if(mirror && !fingers.has(e.pointerId))return;
+  if(!fingers.has(e.pointerId))return;
   fingers.delete(e.pointerId);
   const wasHolding=holdState.active, charge=holdState.charge;
   holdState.down=false; holdState.active=false; holdState.charge=0;
@@ -730,6 +762,11 @@ canvas.onpointerup=e=>{
     const restore=travel<=5 && document.body.classList.contains('clean');
     maze.finish(restore,!restore);
     if(restore)hide();
+    return;
+  }
+  if(wasHolding && music.active && (glass || collapse || butterfly)){
+    if(glass)clockwork.fracture(u,v,false);
+    music.accent();
     return;
   }
   if(wasHolding){
@@ -777,6 +814,7 @@ canvas.onpointerup=e=>{
   if(collapse){
     const now=performance.now();
     if(now-lastTapTime<340){
+      if(music.active){music.accent();lastTapTime=0;return}
       t=13.5; play(true); triggerShake(.9);
       if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
       lastTapTime=0;
@@ -803,13 +841,13 @@ canvas.onpointercancel=canvas.onlostpointercapture=e=>{
 };
 addEventListener('blur',()=>{if(mirror)maze.finish();holdState.down=false;holdState.active=false;holdState.charge=0;fingers.clear()});
 document.onkeydown=e=>{
-  if($('#recital').open)return;
+  if($('#recital').open || $('#arranger').open)return;
   if(mirror && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){
     e.preventDefault();maze.undo();return;
   }
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape')document.body.classList.remove('clean');
-  if(e.key.toLowerCase()==='h')hide();
+  if(e.key.toLowerCase()==='h' && !music.recording)hide();
   if(e.key.toLowerCase()==='m')toggleSound();
   if(e.key.toLowerCase()==='c')$('#palette').click();
   if(e.target.matches('button,input,a,select'))return;

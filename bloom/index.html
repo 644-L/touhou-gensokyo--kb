@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>彼岸花开 · 弹幕万华镜 | 幻想乡万象录</title>
-<link rel="stylesheet" href="bloom.css?v=16">
+<link rel="stylesheet" href="bloom.css?v=17">
 </head>
 <body>
 <canvas id="sky" tabindex="0" aria-label="立体彼岸花，方向键旋转，加减键缩放，空格暂停或播放"></canvas>
@@ -28,7 +28,7 @@
 <a id="prev" hidden></a><a id="next" href="?scene=rift">第二幕　隙间星渡 ›</a>
 </div>
 <nav aria-label="镜头">
-<button id="music" hidden aria-haspopup="dialog" title="随乐演武 · 原创试听或选本地音乐"><svg viewBox="0 0 24 24"><path d="M8 17V6L20 3V15M8 10L20 7"/><ellipse cx="5" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>随乐</button>
+<button id="music" aria-haspopup="dialog" title="随乐演武 · 原创试听或选本地音乐"><svg viewBox="0 0 24 24"><path d="M8 17V6L20 3V15M8 10L20 7"/><ellipse cx="5" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>随乐</button>
 <button id="tour" aria-pressed="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="4"/></svg>巡游</button>
 <button id="dive"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1V8M12 16V23M1 12H8M16 12H23"/></svg>花心</button>
 <button id="palette" title="切换配色：曼珠沙华 (C)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="8" r="1.5"/><circle cx="15.5" cy="13.5" r="1.5"/><circle cx="8.5" cy="13.5" r="1.5"/></svg>曼珠</button>
@@ -50,12 +50,12 @@
 </div>
 <footer>
 <p>拖动旋转　·　滚轮或双指缩放　·　轻点空白隐藏界面</p>
-<div id="nowPlaying" hidden><button id="songName"></button><span id="songClock"></span></div>
+<div id="nowPlaying" hidden><button id="songName"></button><button id="program" aria-haspopup="dialog">编排</button><span id="songClock"></span></div>
 <section>
 <button id="play" aria-label="暂停">Ⅱ</button>
 <button id="mark" hidden title="在当前拍标记花海，靠近已有标记时点按取消">点花</button>
 <button id="speed" title="切换播放速度">1×</button>
-<div class="track"><svg id="waveform" hidden viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true"><path/></svg><i id="cues"></i><input type="range" min="0" max="24" step=".01" value="8" aria-label="花期进度">
+<div class="track"><svg id="waveform" hidden viewBox="0 0 640 40" preserveAspectRatio="none" aria-hidden="true"><path/></svg><i id="cutBar" aria-hidden="true"></i><i id="cues"></i><input type="range" min="0" max="24" step=".01" value="8" aria-label="花期进度">
 <div><span>初生</span><span>绽放</span><span>盛极</span><span>归尘</span></div></div>
 <output>00:08</output>
 <button id="save" hidden title="保存无界面 PNG" aria-label="保存无界面 PNG"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg></button>
@@ -63,27 +63,47 @@
 </section></footer>
 <dialog id="recital" aria-labelledby="musicTitle">
   <div class="musicRow"><h2 id="musicTitle">随乐演武</h2><button id="dismiss" aria-label="关闭">×</button></div>
+  <button id="concert">▶　花渡 · 六幕连演<span>32 秒　从彼岸花到万镜迷宫</span></button>
   <div class="musicRow songs">
-    <button id="demo">▶　试听《花渡》<span>原创小曲 · 32 秒</span></button>
+    <button id="demo">单幕试听<span>原创《花渡》 · 32 秒</span></button>
     <button id="choose">选本地音乐<span>仅本机 · ≤ 64 MB</span></button>
     <input type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" hidden id="songFile">
   </div>
-  <div id="musicStatus" role="status">鼓点激起涟漪，按「点花」让花海在这一拍盛开。</div>
+  <div id="musicStatus" role="status">随乐切幕会记下时间。按「编排」调整、保存或录制。</div>
   <label>音乐<input id="volume" type="range" min="0" max="100" value="65"><span>65%</span></label>
   <label>音效<input id="effects" type="range" min="0" max="100" value="0"><span>关</span></label>
   <label>鼓点偏移<input id="offset" type="range" min="-400" max="400" step="10" value="0"><span>0 ms</span></label>
   <div class="musicRow" id="songOptions" hidden>
-    <button id="exitSong">退出随乐</button><button id="clearCues">清空花标</button><button id="returnSong">回到演出</button>
+    <button id="exitSong">退出随乐</button><button id="clearCues">清空星标</button><button id="returnSong">回到演出</button>
   </div>
 </dialog>
-<script src="nocturne.js?v=16"></script>
-<script src="score.js?v=16"></script>
-<script src="music.js?v=16"></script>
-<script src="audio.js?v=16"></script>
-<script src="glass.js?v=11"></script>
-<script src="collapse.js?v=11"></script>
-<script src="rift.js?v=11"></script>
-<script src="butterfly.js?v=12"></script>
-<script src="mirror.js?v=15"></script>
-<script src="bloom.js?v=16"></script>
+<dialog id="arranger" aria-labelledby="programTitle">
+  <div class="musicRow"><h2 id="programTitle">演出编排</h2><button id="closeProgram" aria-label="关闭编排">×</button></div>
+  <div id="timeline" aria-label="分幕时间轴"></div>
+  <div class="musicRow">
+    <button id="autoArrange">自动排六幕</button><button id="undoEdit">撤销</button><button id="previewProgram">▶ 从头演出</button>
+  </div>
+  <div id="instructions">改起始秒数或幕名，点 ▶ 跳转。播放时切幕可插入新段。</div>
+  <div id="segments"></div>
+  <div class="musicRow files">
+    <button id="exportPlan">导出编排</button><button id="importPlan">导入编排</button>
+    <input id="planFile" type="file" accept=".json,application/json" hidden>
+    <button id="record">录制视频</button>
+  </div>
+  <div id="planStatus" role="status"></div>
+</dialog>
+<button id="finishVideo" hidden>■ 停止并保存</button>
+<div id="notice" role="status" hidden></div>
+<script src="arrange.js?v=17"></script>
+<script src="record.js?v=17"></script>
+<script src="nocturne.js?v=17"></script>
+<script src="score.js?v=17"></script>
+<script src="music.js?v=17"></script>
+<script src="audio.js?v=17"></script>
+<script src="glass.js?v=17"></script>
+<script src="collapse.js?v=17"></script>
+<script src="rift.js?v=17"></script>
+<script src="butterfly.js?v=17"></script>
+<script src="mirror.js?v=17"></script>
+<script src="bloom.js?v=17"></script>
 </body></html>

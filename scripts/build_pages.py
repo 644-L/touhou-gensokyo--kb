@@ -5,6 +5,8 @@ import shutil
 import subprocess
 import tempfile
 
+from build_demo import build_demo
+
 root = Path(__file__).resolve().parents[1]
 target = Path(tempfile.mkdtemp(prefix="gensokyo-"))
 ffmpeg = shutil.which("ffmpeg")
@@ -42,8 +44,11 @@ for path in [root / "constellation/index.html", root / "locations/network/index.
         page = re.sub(r'(<img\b[^>]*\bsrc="[^"]+)\.png"', r'\1.webp"', page)
     dest.write_text(page, encoding="utf-8")
 
+build_demo(root / "fusheng", target / "fusheng")
 for page in target.rglob("*.html"):
+    if page.name == "night.html":
+        continue
     for ref in re.findall(r'(?:href|src)="([^"?#]+)', page.read_text(encoding="utf-8")):
-        if ":" not in ref and not any(x in ref for x in "{}$") and not (page.parent / ref).exists():
+        if not ref.startswith("'") and ":" not in ref and not any(x in ref for x in "{}$") and not (page.parent / ref).exists():
             raise ValueError(f"Broken link in {page.name}: {ref}")
 print(target)

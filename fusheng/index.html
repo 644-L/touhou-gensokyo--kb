@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>幻想乡浮生 · 夜樱漫游体验馆</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#fff0d4;background:#190f19;font:17px/1.75 "Songti SC",SimSun,serif}
+button,select,a{font:inherit;color:inherit;cursor:pointer;background:transparent;border:0;text-decoration:none}
+button:hover,a:hover{color:#ffcf8f;text-decoration:underline}
+:focus-visible{outline:2px solid #ffde92}
+.strip,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:7px 4vw;color:#efd29b;background:#301c29;border-bottom:1px solid #91694d;font-size:15px}
+select{border-bottom:1px solid #d3af6f}option{background:#241722}
+.strip label{margin-right:auto}
+.strip a,.strip button{white-space:nowrap}
+#detail{width:min(900px,96vw);max-height:91dvh;padding:0;background:#201421;color:#fff0d4;border:1px solid #be9257;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+#detail::backdrop{background:#120914bb;backdrop-filter:blur(5px)}
+.bar{position:sticky;top:0;z-index:2;padding:10px 5%}
+#pages{padding:4% 6% 6%;position:relative}
+#pages h2{font:clamp(27px,4vw,42px) KaiTi,serif;margin:.4em 0}
+#pages h3{color:#efc386;font-weight:400;margin:1em 0 .4em}
+#pages p{margin:.6em 0}
+#pages img{width:100%;max-height:330px;object-fit:cover;border:1px solid #ae8146}
+#pages img.face{float:right;width:34%;object-fit:contain;border:0;margin:0 0 1em 1em}
+#pages section{display:flow-root;border-top:1px solid #ad815966;margin-top:1em}
+#pages button,.bar button{border:1px solid #c5996877;padding:5px 13px;margin:5px 5px 0 0}
+#pages button{color:#ffe0a1}
+#pages .note{color:#c9aeaa;font-size:15px}
+#detail .fs-sky{z-index:-1}
+#scenery{display:none}
+@media(max-width:620px){.strip{gap:5px 10px;font-size:13px}.strip label{order:3;width:100%;text-align:center}.strip button{padding:1px}#pages{font-size:16px}.bar{padding:7px 3%}}
+</style></head>
+<body><div class="strip"><a id="exit" href="../index.html">‹ 万象录</a><label>换一幕　<select id="scene" autocomplete="off" aria-label="切换示例场景"></select></label><button id="about">同人体验 · 说明</button><a id="download" hidden href="night.html" download="夜樱漫游.html">下载单文件</a></div>
+<div id="scenery"></div>
+<dialog id="detail" aria-label="浮生手记"><div class="bar"><span>夜樱漫游　／　手记</span><div><button id="prior" hidden>上一页</button><button id="leave">返回夜樱漫游</button></div></div><div id="pages"></div></dialog>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id),dialog=byId('detail'),log=[];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let motion=true;
+const escaped=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const hd={"places": {"人间之里": "art/00.webp", "博丽神社": "art/01.webp", "铃奈庵": "art/02.webp", "人间之里河埠": "art/03.webp", "人间之里集市": "art/04.webp", "寺子屋": "art/05.webp", "稗田邸": "art/06.webp", "红魔馆": "art/07.webp", "红魔馆大图书馆": "art/08.webp", "雾之湖": "art/09.webp", "雾雨魔法店": "art/10.webp", "魔法森林": "art/11.webp", "华扇的修行所": "art/12.webp", "白玉楼": "art/13.webp", "西行妖": "art/14.webp", "守矢神社": "art/15.webp", "永远亭": "art/16.webp", "迷途竹林": "art/17.webp", "河童工房": "art/18.webp", "命莲寺": "art/19.webp", "鲵吞亭": "art/20.webp", "妖怪之山": "art/21.webp", "风神之湖": "art/22.webp", "博丽神社茶间": "art/23.webp", "红魔馆温室": "art/24.webp"}, "portraits": {"本居小铃": "art/25.webp", "博丽灵梦": "art/26.webp", "魔理沙": "art/27.webp", "十六夜咲夜": "art/28.webp", "稗田阿求": "art/29.webp", "琪露诺": "art/30.webp", "上白泽慧音": "art/31.webp", "东风谷早苗": "art/32.webp", "河城荷取": "art/33.webp", "帕秋莉·诺蕾姬": "art/34.webp", "茨木华扇": "art/35.webp", "奥野田美宵": "art/36.webp"}, "maps": {"landscape-v2": "art/37.webp", "village-v1": "art/38.webp", "mountain-v1": "art/39.webp", "forest-v1": "art/40.webp", "scarlet-v1": "art/41.webp", "hakugyokurou-v1": "art/42.webp", "old-hell-v1": "art/43.webp", "bamboo-v1": "art/44.webp", "hakurei-v1": "art/45.webp", "lunar-v2": "art/46.webp", "makai-v1": "art/47.webp", "makai-gate-v1": "art/48.webp", "makai-city-v1": "art/49.webp", "makai-ice-v1": "art/50.webp", "makai-palace-v1": "art/51.webp", "makai-wonder-v1": "art/52.webp", "makai-hokkai-v1": "art/53.webp", "heaven-v1": "art/54.webp", "higan-v1": "art/55.webp", "muenzuka-v1": "art/56.webp", "wildflowers-v1": "art/57.webp", "animal-v1": "art/58.webp", "hidden-v1": "art/59.webp", "dreamway-v1": "art/60.webp", "castle-v1": "art/61.webp", "sanctum-v1": "art/62.webp", "tao-v1": "art/63.webp", "myouren-v1": "art/64.webp", "geyser-v1": "art/65.webp", "mysticwood-v1": "art/66.webp", "summit-v1": "art/67.webp", "library-v1": "art/68.webp", "interiors-v1": "art/69.webp", "walks-v1": "art/70.webp"}, "house": {"10": "art/81.webp", "11": "art/82.webp", "12": "art/83.webp", "13": "art/84.webp", "14": "art/85.webp"}};
+const maps=[["山水卷 02", "landscape-v2", 1774, 887, {"人间之里": [808, 471], "命莲寺": [911, 399], "命莲寺墓地": [1037, 431], "博丽神社": [1645, 234], "妖怪兽道": [1355, 403], "博丽神社后山": [1706, 143], "博丽神社附近的温泉": [1500, 127], "妖怪之山": [875, 94], "风神之湖": [1010, 133], "守矢神社": [949, 97], "天狗聚落": [850, 222], "妖怪之山索桥": [1263, 174], "河童工房": [1168, 342], "九天瀑布": [537, 161], "雾之湖": [390, 201], "红魔馆": [191, 176], "红魔馆花园": [246, 237], "魔法森林": [328, 412], "雾雨魔法店": [155, 424], "爱丽丝邸": [262, 526], "香霖堂": [475, 521], "太阳花田": [205, 726], "迷途竹林": [870, 697], "永远亭": [1049, 685], "再思之道": [1413, 656], "三途河渡口": [1610, 708]}], ["人间之里 · 街市卷 01", "village-v1", 1536, 1024, {"寺子屋": [283, 207], "稗田邸": [735, 98], "命莲寺": [1218, 147], "命莲寺墓地": [1407, 133], "人间之里集市": [443, 452], "人间之里公告墙": [319, 487], "铃奈庵": [1043, 454], "鲵吞亭": [909, 702], "人间之里河埠": [817, 800], "人间之里染坊": [229, 782], "人间之里陶窑": [1333, 825]}], ["妖怪之山 · 云瀑卷 01", "mountain-v1", 1024, 1536, {"玄武涧": [150, 1410], "河童工房": [498, 1210], "大蛤蟆之池": [857, 1088], "九天瀑布": [170, 750], "妖怪之山索桥": [702, 712], "天狗聚落": [530, 493], "索道": [757, 557], "虹龙洞": [952, 352], "天狗哨所": [98, 203], "风神之湖": [618, 200], "守矢神社": [465, 143]}], ["魔法森林 · 暮灯卷 01", "forest-v1", 1536, 1024, {"香霖堂": [1320, 675], "爱丽丝邸": [377, 653], "魔法森林蘑菇坡": [134, 390], "雾雨魔法店": [322, 258], "森林深处": [842, 233], "废洋馆": [1291, 138]}], ["红魔馆 · 绯月卷 01", "scarlet-v1", 1536, 1024, {"红魔馆正门": [648, 716], "红魔馆花园": [211, 567], "红魔馆": [563, 330], "红魔馆温室": [977, 345], "雾之湖": [1337, 354], "雾之湖沉船": [1375, 850]}], ["白玉楼 · 幽樱卷 01", "hakugyokurou-v1", 1024, 1536, {"幽明结界": [510, 1270], "白玉楼庭园": [472, 644], "白玉楼": [567, 374], "白玉楼厨房": [934, 354], "西行妖": [786, 179], "冥界": [250, 976]}], ["旧地狱 · 地灵卷 01", "old-hell-v1", 1536, 1024, {"幻想风穴": [106, 128], "阻绝人迹之桥": [238, 299], "旧都": [541, 281], "旧地狱街道": [887, 447], "旧地狱公共澡堂": [535, 574], "地灵殿中庭": [1286, 251], "地灵殿": [1291, 145], "灼热地狱遗址": [810, 946], "地底核融合炉": [1326, 621]}], ["迷途竹林 · 月隐卷 01", "bamboo-v1", 1536, 1024, {"迷途竹林": [774, 836], "妹红的篝火营地": [169, 323], "竹林药草圃": [1106, 559], "永远亭": [1049, 239], "永远亭诊室": [1402, 339], "永远亭月见台": [678, 346]}], ["博丽神社 · 四境卷 01", "hakurei-v1", 1024, 1536, {"妖怪兽道": [199, 1310], "妖怪小径雨亭": [209, 1101], "博丽神社": [578, 556], "博丽神社本殿": [583, 400], "博丽神社茶间": [843, 475], "博丽神社附近的温泉": [287, 373], "博丽神社后山": [689, 192], "魔界入口": [856, 143], "博丽大结界边缘": [985, 645]}], ["月之都 · 琉璃卷 01", "lunar-v2", 1774, 887, {"月之都": [847, 135], "月都观星塔": [222, 482], "月都月兔营舍": [1371, 594], "月都境界": [1553, 173]}], ["魔界全境 · 星流卷", "makai-v1", 1774, 887, {"魔界入口": [197, 667], "魔空间": [663, 748], "魔界都市": [975, 451], "冰雪世界": [751, 239], "万魔殿": [890, 99], "仙境": [192, 150], "维纳的废墟": [114, 328], "堕落神殿": [302, 327], "魔界上空": [1620, 326], "法界": [1609, 624]}], ["魔界入口 · 双扉卷", "makai-gate-v1", 1024, 1536, {"魔界入口": [503, 1161], "魔空间": [534, 419], "魔界都市": [770, 82]}], ["魔界都市 · 夜市卷", "makai-city-v1", 1536, 1024, {"门前迎宾街": [756, 828], "魔导书与工坊区": [191, 345], "中央暗夜市集": [758, 427], "水晶高塔住宅区": [594, 144]}], ["冰雪世界 · 霜境卷", "makai-ice-v1", 1536, 1024, {"魔界都市": [87, 895], "冰雪世界": [794, 467], "万魔殿": [1314, 118]}], ["万魔殿 · 六翼卷", "makai-palace-v1", 1536, 1024, {"迎宾庭院": [764, 908], "水晶大厅": [772, 741], "宝座间": [774, 598], "藏书回廊": [241, 621], "梦子的事务室": [1285, 664], "爱丽丝的旧房间": [278, 366], "家常茶室": [610, 367], "神绮的寝室": [918, 364], "梦子的卧室": [1211, 367]}], ["仙境与遗迹 · 双景卷", "makai-wonder-v1", 1774, 887, {"仙境": [471, 228], "维纳的废墟": [1178, 574], "堕落神殿": [1574, 192]}], ["法界 · 残印卷", "makai-hokkai-v1", 1024, 1536, {"魔界上空": [684, 166], "法界": [509, 795]}], ["天界 · 有顶天", "heaven-v1", 1024, 1536, {"玄云海": [215, 1273], "天界": [311, 621], "有顶天": [696, 385]}], ["中有之道 · 三途渡", "higan-v1", 1774, 887, {"中有之道": [296, 531], "三途河渡口": [742, 638], "三途河": [1107, 487], "彼岸": [1325, 288], "是非曲直厅": [1458, 190], "彼岸审判厅": [1562, 213]}], ["再思之道 · 无缘塚", "muenzuka-v1", 1536, 1024, {"再思之道": [516, 634], "无缘塚": [1220, 274]}], ["太阳花田与无名之丘", "wildflowers-v1", 1774, 887, {"太阳花田": [518, 372], "无名之丘": [1314, 464]}], ["畜生界 · 灵长园", "animal-v1", 1774, 887, {"畜生界": [359, 286], "灵长园": [883, 316]}], ["后户之国 · 四季门", "hidden-v1", 1536, 1024, {"后户之国": [751, 441]}], ["梦世界 · 槐安通道", "dreamway-v1", 1536, 1024, {"梦世界": [639, 374], "梦世界倒影车站": [1274, 628]}], ["辉针城 · 逆悬天守", "castle-v1", 1024, 1536, {"辉针城": [528, 393], "辉针城天守阁": [519, 793]}], ["圣域 · 浅间净秽山", "sanctum-v1", 1024, 1536, {"山麓圣域": [524, 229], "浅间净秽山": [494, 716], "山麓圣域化石洞": [736, 1301]}], ["梦殿大祀庙与仙界道场", "tao-v1", 1774, 887, {"神灵庙地宫": [335, 596], "梦殿大祀庙": [679, 271], "神灵庙": [1445, 326]}], ["命莲寺 · 晨钟", "myouren-v1", 1536, 1024, {"命莲寺": [854, 252], "命莲寺山门": [768, 788], "命莲寺墓地": [1361, 228], "命莲寺钟楼": [1322, 533], "命莲寺斋堂": [385, 665], "圣辇船": [180, 88]}], ["地狱谷与沉愁地狱", "geyser-v1", 1024, 1536, {"间歇泉地下中心": [905, 352], "旧地狱": [302, 782], "地底核融合炉": [682, 669], "沉愁地狱": [518, 1305]}], ["迷途之家与林间三景", "mysticwood-v1", 1774, 887, {"迷途之家": [218, 390], "妖怪狸之森": [863, 181], "妖怪狸之森戏台": [929, 525], "妖精树屋": [1632, 197]}], ["妖怪之山 · 云外三景", "summit-v1", 1024, 1536, {"妖怪树海": [391, 1252], "华扇的修行所": [485, 593], "月虹市场": [511, 163]}], ["红魔馆 · 地下藏书", "library-v1", 1536, 1024, {"红魔馆大图书馆": [673, 414], "红魔馆地下室": [1449, 739]}], ["浮生拾景 · 书与花", "interiors-v1", 1774, 887, {"文文新闻编辑间": [226, 580], "地灵殿花厅": [869, 463], "辉针城小人藏书间": [1459, 521]}], ["浮生拾景 · 小径到湖畔", "walks-v1", 1774, 887, {"妖怪小径": [386, 686], "妖怪小径雨亭": [124, 479], "守矢神社绘马廊": [676, 420], "雾之湖薄冰浅滩": [1510, 653]}]];
+const portraitNames=Object.keys(hd.portraits), portraits={},personNames={'博丽灵梦':['灵梦','巫女'],'魔理沙':['雾雨魔理沙'],'帕秋莉·诺蕾姬':['帕琪']};
+const portraitPath=n=>hd.portraits[n],picture=n=>hd.places[n],personKey=n=>String(n).trim().toLowerCase();
+const villageViews=Object.values(hd.house);
+const biographies=[
+ ['铃奈庵','借书屋的看店人把账页翻到昨天。那本无名游记，只剩封皮和一张手绘的地图。'],
+ ['博丽神社','灵梦拿扫帚指了指廊下。人没来，倒是有只乌鸦往赛钱箱里塞了一页纸。'],
+ ['雾雨魔法店','魔理沙说书页的背面写着一条近路。她把纸对着灯一照，墨迹竟缓缓转了个方向。'],
+ ['红魔馆','女仆长准时递来一封请柬，连你从湖边走到门前会花几分钟都算在里面。'],
+ ['稗田邸','阿求认出了纸上的旧地名。她提笔在旁边添了一行小字，又给你留出空白。'],
+ ['雾之湖','冰之妖精坚持湖对面就在脚下。冰面凝住的那一刻，倒真的浮出一个倒写的门牌。'],
+ ['寺子屋','慧音让孩子们画一画昨天走过的路。你认出其中一条绕过了已拆去多年的旧桥。'],
+ ['守矢神社','早苗送给你一枚写着平安的纸签。风一吹，它总朝山下的方向转。'],
+ ['河童工房','荷取借出一只防水纸筒。她只收一张新地图作租金，最好把浅滩的深浅也标上。'],
+ ['红魔馆大图书馆','帕秋莉从索引柜里找出了同一部游记的四个书名。她让你试试按季节排序。'],
+ ['华扇的修行所','华扇让你闭上眼睛听风。风从溪水上经过，又在檐下翻过一页。'],
+ ['鲵吞亭','美宵把最后一碗汤端到桌上。碗底压着一张写有船期的便笺。']
+];
+const bio=Object.fromEntries(portraitNames.map((n,i)=>[n,biographies[i]])),placesForPerson=n=>[bio[n][0]];
+const factions=[
+ ['人间之里','本居小铃、稗田阿求、上白泽慧音','人间之里','借阅旧报、在寺子屋旁听'],
+ ['博丽神社','博丽灵梦','博丽神社','借宿廊下、在例祭帮忙'],
+ ['红魔馆','十六夜咲夜、帕秋莉·诺蕾姬','红魔馆','持请柬入馆，请女仆长带路'],
+ ['守矢神社','东风谷早苗','守矢神社','参拜并领取山路指引'],
+ ['河童工房','河城荷取','河童工房','以测绘记录换取器材借用'],
+ ['命莲寺','圣白莲、娜兹玲','命莲寺','参加早课、借用斋堂'],
+ ['永远亭','八意永琳、铃仙','永远亭','预约问诊、领取药草图录'],
+ ['白玉楼','西行寺幽幽子、魂魄妖梦','白玉楼','受邀前往庭中观樱']
+];
+const factionDirectory=Object.fromEntries(factions.map(([n,people,place,tip])=>[n,{people,place,tip}]));
+const factionPicture=n=>picture(factionDirectory[n].place);
+const book={vistas:{},motion:v=>{motion=v;document.documentElement.classList.toggle('calm',!v)}};
+const signed=x=>x>0?'+'+x:String(x);
+const lifeSkills=[['测绘','熟练','用三座山峰校正方位'],['学识','入门','辨读旧字与地名'],['料理','入门','煮一锅河鲜粥'],['木工','初习','给书柜安上新拉手'],['采集','熟练','在晨露干前采好草叶']];
+const lessons=[...lifeSkills,['弹幕','初习','在练习场辨认弹幕间隙。'],['符卡','初习','给纸上飞出的花瓣起个名字。'],['体格','行脚','沿石阶走上山顶，不惊动松鼠。']];
+const episodes=[
+ ['春 · 借书人的约定','铃奈庵','本居小铃','落樱','午后',3,3,'小铃借你一本没有正文的游记。第一张散页夹在封皮里，还带着淡淡的樱花香。','日落前把散页送到博丽神社','借书牌','春日旧书会'],
+ ['夏 · 雾湖来信','雾之湖','琪露诺','细雨','清晨',6,6,'湖面倒映着不曾见过的桥。琪露诺敲碎一小块冰，冰里竟封着一行字。','沿湖岸寻找旧桥的桥墩','防水纸筒','河灯夜游'],
+ ['秋 · 红馆之邀','红魔馆','十六夜咲夜','星雨','黄昏',9,8,'门房的钟慢了一刻。咲夜把分针拨回原位，游记里又多了两行字。','带请柬去大图书馆核对书名','烫金请柬','月下读书会'],
+ ['冬 · 归还地图','人间之里','稗田阿求','飘雪','入夜',12,10,'四张散页拼成了回家的路。阿求问，最后一页的空白，你打算画些什么？','给游记画上新桥，再归还铃奈庵','新桥拓片','岁末围炉']
+];
+const pad=n=>String(n).padStart(2,'0'),storyClock=time=>({time}),formatStoryDate=d=>'幻想历 '+d.slice(0,4)+' 年';
+const houseNames=['木瓦小屋','和式小宅','庭院住宅','二层宅邸','临溪庭院大宅'];
+let sample,festivalCatalog;
+const factionScore=n=>sample.scores[n];
+episodes.forEach(([name],i)=>byId('scene').add(new Option(name,i)));
+function chapter(i){
+ const [,location,who,weather,time,month,date,goal,task,token,festival]=episodes[i];
+ const md=pad(month)+'-'+pad(date);
+ festivalCatalog=[[md,festival,location],[pad(month)+'-02','集市换物','人间之里集市'],[pad(month)+'-09','抄书小聚','寺子屋']].map(([start,name,place])=>({start,end:start,name,place}));
+ const day=(month-1)*10+date;
+ sample={location,day,time,weather,goal,title:'行脚绘师 · 千景',cash:820+i*310,current:[who],known:portraitNames.slice(0,4+i*2),
+ visited:['博丽神社','人间之里河埠','寺子屋','人间之里'],region:location,items:[],
+ peopleNow:{[who]:bio[who][1]},acquaintanceLabels:{},
+ contacts:Object.fromEntries([...new Set(portraitNames.slice(0,4+i*2).concat(who))].map((n,j)=>[n,{affinity:35+i*6+j,trust:28+i*4+j}])),
+ stock:[[token,1,'随身','这一幕的信物。'+task+'。'],['空白游记',1,'行囊','封底用细线缝着一个纸袋，正好装下四张散页。'],['墨条',2,'行囊','落笔后有一缕松烟香。'],['梅子饭团',3,'随身','包在晒干的竹叶里。'],['桐木画箱',1,'家中','侧边藏着一格，放着旧桥的素描。'],['纸伞',1,'家中','竹骨上有一道修补过的痕迹。']].map(([name,quantity,location,use])=>({name,quantity,location,use})),
+ promises:['今夕｜'+goal],clues:['旧桥｜河埠的石阶下有两个相同的刻印。','失物｜一把纸伞靠在门口，伞柄还系着借书牌。'],worldNotes:['村报｜寺子屋征集四季地图。'],visits:['来客｜清早有人在门口留了一袋松子。'],activity:{约定:['约定｜'+task]},
+ factionDate:'0125-'+md,scores:Object.fromEntries(factions.map(([n],k)=>[n,[55,22,4,13,11,3,2,0][k]+i*4])),
+ home:{name:'临溪书舍',type:'自有',state:'村东磨坊旁',features:['书案','临溪小院']},village:{phase:i+1},
+ spells:{'纸符「一页春山」':true}};
+}
+chapter(0);
+function details(kind,name){
+ const s=sample;
+ const pic=(src,face=false)=>'<img alt="" class="'+(face?'face':'')+'" src="'+src+'">';
+ const b=(k,v,label=v)=>'<button data-kind="'+k+'" data-name="'+escaped(v)+'">'+escaped(label)+'</button>';
+ const menu=(k,items)=>items.map(v=>b(k,v)).join('');
+ const sect=(title,text)=>'<section><h3>'+escaped(title)+'</h3>'+text+'</section>';
+ const p=x=>'<p>'+escaped(x)+'</p>';
+ let title=name,body='';
+ const allNotes=[...s.promises,...s.clues,...s.worldNotes,...s.visits,...s.activity.约定];
+ if(kind==='about'){
+  title='夜樱漫游 · 体验馆';
+  body=p('这里是《幻想乡浮生》的独立同人展示。选择春夏秋冬，翻阅行脚绘师千景寻回四张散页的故事。人物相识、日历、声望和宅邸都是虚构示例。')+
+   sect('怎么玩',p('横向拖动卷轴或用搜索框找条目。点击人物画像可放大。旅图支持拖动、滚轮和双指缩放，点击题签查看地点。家宅里可以选房间、试摆家具。'))+
+   sect('只在此页预演',p('不登录，不调用模型，不读取或写入存档。家具试摆在退出布局后清空，刷新回到春天。请勿填写个人信息。'))+
+   sect('作品说明',p('东方 Project 非官方同人，含剧透。原作归上海爱丽丝幻乐团（ZUN）及相关权利人。场景、人物和绘卷为 AI 辅助生成。同人对白、建筑与地点布局仅用于展示。整理与演示由《幻想乡万象录》提供。'));
+ }else if(kind==='now'){
+  title=episodes[byId('scene').selectedIndex][0];
+  body=pic(picture(s.location))+p(s.goal)+b('place',s.location)+b('person',s.current[0])+sect('今日约定',p(s.activity.约定[0].split('｜')[1])+b('item',s.stock[0].name))+b('notes','手记');
+ }else if(kind==='place'){
+  const map=maps.find(m=>name in m[4]),people=portraitNames.filter(n=>bio[n][0]===name||s.current.includes(n)&&s.location===name);
+  body=pic(picture(name)||hd.maps[map?.[1]]||picture('人间之里'))+p(name===s.location?s.goal:(map?map[0]+' · 地点志':'浮生风物 · '+name))+
+   (people.length?sect('在这一带找找',menu('person',people)):'')+
+   (map?sect('同卷地名',menu('place',Object.keys(map[4]).filter(x=>x!==name))):'')+b('places','全部地点');
+ }else if(kind==='places'){
+  body=maps.map(([label,,,,sites])=>sect(label,menu('place',Object.keys(sites)))).join('');
+ }else if(kind==='person'){
+  const [place,story]=bio[name],c=s.contacts[name];
+  body=pic(portraitPath(name),true)+p(story)+p(c?'好感 '+c.affinity+'　信任 '+c.trust:'还未结识')+b('place',place)+sect('相关势力',menu('faction',factions.filter(x=>x[1].includes(name)).map(x=>x[0]))||'暂无记录')+b('people','人物名册');
+ }else if(kind==='people'){
+  body=sect('此刻在场',menu('person',s.current))+sect('已结识',menu('person',s.known))+sect('全部小传',menu('person',portraitNames));
+ }else if(kind==='player'){
+  title=s.title;body=p('替人画地图，也替远行的人捎信。最近在找一本游记散落的四页。')+p('零钱 '+s.cash+' 円')+
+   ['随身','行囊','家中'].map(k=>sect(k,s.stock.filter(x=>x.location===k).map(x=>b('item',x.name,x.name+' × '+x.quantity)).join(''))).join('');
+ }else if(kind==='item'){
+  const x=s.stock.find(x=>x.name===name);body=p(x.location+' × '+x.quantity)+p(x.use)+b('player','返回个人档案');
+ }else if(kind==='notes'){
+  body=allNotes.map(x=>sect(x.split('｜')[0],p(x.split('｜')[1]))).join('');
+ }else if(kind==='calendar'){
+  title='幻想历 · '+Number(s.factionDate.slice(5,7))+' 月';
+  body=p('浮生每月十日。所列为本月示例活动。')+festivalCatalog.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(x=>sect(x.start+'　'+x.name,b('place',x.place))).join('')+sect('今日约定',p(s.activity.约定[0]));
+ }else if(kind==='factions'){
+  body=factions.map(([n,who])=>sect(n,b('faction',n,'声望 '+signed(factionScore(n))+' · 查看待遇')+p(who))).join('');
+ }else if(kind==='faction'){
+  const d=factionDirectory[name];body=pic(picture(d.place))+p('声望 '+signed(factionScore(name))+'　'+d.people)+sect('往来与待遇',p(d.tip)+b('place',d.place))+menu('person',portraitNames.filter(n=>d.people.includes(n)));
+ }else if(kind==='home'){
+  title='临溪书舍 · 营建图册';body=p('现居 '+houseNames[s.village.phase-1]+'。任选五期格局，打开后可在房间里试摆家具。')+houseNames.map((n,i)=>b('room',i+1,n)).join('')+sect('家中寄存',menu('item',s.stock.filter(x=>x.location==='家中').map(x=>x.name)));
+ }else if(kind==='training'||kind==='life-skill'){
+  body=lessons.filter(([n])=>kind==='training'||n===name).map(([n,r,d])=>sect(n+' · '+r,p(d))).join('')+sect('习得符卡',p(Object.keys(s.spells).join('、')))+b('place','华扇的修行所');
+ }
+ byId('pages').innerHTML='<h2>'+escaped(title)+'</h2>'+body+'<p class="note">幻想乡浮生 · 虚构体验，不保存进度</p>';
+ byId('prior').hidden=log.length<2;
+ dialog.scrollTop=0;
+}
+function openDetail(type,name){
+ if(type==='room'){openHouseAtlas(+name);return}
+ log.push({type,name});details(type,name);
+ if(!dialog.open)dialog.showModal();
+ byId('leave').focus({preventScroll:true});
+}
+byId('prior').onclick=()=>{log.pop();const x=log.at(-1);details(x.type,x.name)};
+byId('pages').onclick=e=>{const x=e.target.closest('button');if(x)openDetail(x.dataset.kind,x.dataset.name)};
+byId('leave').onclick=()=>dialog.close();
+byId('about').onclick=()=>openDetail('about','说明');
+dialog.addEventListener('close',()=>{log.length=0});
+
+function openHouseAtlas(initial=1){
+ const fixed=0;
+ const host=document.createElement('div')
+ const root=host.attachShadow({mode:'open'})
+ root.innerHTML="<style>\n*{box-sizing:border-box}#book{margin:0;color:#f3e4ce;background:radial-gradient(ellipse at top,#36252c,transparent 72%),#110f14;font:15px/1.65 \"Microsoft YaHei\",sans-serif;--gold:#f4d197;--line:#554039;--muted:#c7b2a4;--paper:#241c22}\nmain{max-width:1160px;margin:auto;padding:20px}\nheader,.row,nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}\nheader{margin-bottom:14px;color:var(--gold);letter-spacing:.11em}\nbutton,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:#30232a;border-radius:7px;padding:6px 11px;cursor:pointer;min-width:0}\nbutton:hover,button:focus-visible,select:hover{border-color:var(--gold);color:#ffe4ae}\nbutton.on{background:#743534;border-color:#df9074;color:#fff4db}\nsmall,footer,p{color:var(--muted)}p{margin:8px 0 14px}small,footer,header button{font-size:13px}\nh1,h2,h3{margin:0;color:var(--gold);font-family:SimSun,serif;line-height:1.45}\nh1{font-size:clamp(24px,3.5vw,38px);letter-spacing:.07em;color:#fff1d2}h2{font-size:21px}h3{font-size:18px}\n .hero{display:grid;grid-template-columns:30% 70%;background:#241a20;border:1px solid #815641;border-radius:14px;overflow:hidden;align-items:center}\n.hero div{padding:18px}.hero small{color:#eed2ac}.hero p{margin-bottom:0}\n#zoom{border:0;padding:0;border-radius:0;display:block;width:100%;cursor:zoom-in}\n#zoom img,dialog img{display:block;width:100%;aspect-ratio:2;object-fit:contain}\ndialog{width:min(96vw,1774px);padding:9px;background:#171219;border:1px solid #815641;color:#ffe5bf;border-radius:12px}\ndialog::backdrop{background:#080609ed}dialog img{max-height:78dvh}dialog .row{margin-top:8px;justify-content:center}dialog button{font-size:14px}\nnav{margin:15px 0}nav button{flex:1;padding:10px 2px;background:#211920}nav span{margin-right:8px;color:#e4b986}\nsection,aside,details{border-radius:13px;background:var(--paper);border:1px solid var(--line);padding:17px;min-width:0}\n.columns{display:grid;grid-template-columns: minmax(0,1.85fr) minmax(300px,1fr);gap:14px;align-items:start}\n.tools{flex-wrap:wrap}.tools button{font-size:14px}.tools div{display:flex;gap:5px}\n.board{background-color:#19171a;background-image:linear-gradient(#bc98760b 1px,transparent 1px),linear-gradient(90deg,#bc98760b 1px,transparent 1px);background-size:20px 20px;border:1px solid #513e38;border-radius:9px;padding:10px;margin:14px 0 9px;container-type:inline-size}\n.north{text-align:center;color:#96c7c6;font-size:13px;letter-spacing:.16em;margin-bottom:10px;background:linear-gradient(90deg,transparent,#254043,transparent)}\n.south{text-align:center;font-size:13px;margin-top:10px;color:#d3b991}\n#map{display:grid;position:relative;margin:auto;isolation:isolate}\n.tile{position:relative;border:1px solid #a27f57;border-radius:2px;background:repeating-linear-gradient(90deg,#554132,#554132 13px,#584636 14px);color:#fff0ce;display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:clamp(11px,2.55cqw,17px);line-height:1.35;padding:0;overflow:hidden;overflow-wrap:anywhere}\n.tile em{font:normal 12px sans-serif;opacity:.8;margin-top:4px}\n.tile.wet{background:#294048;border-color:#628184;color:#c6e8e6}\n.tile.hall{background:repeating-linear-gradient(0deg,#49332e,#49332e 4px,#543933 5px);font-size:clamp(10px,2.1cqw,14px)}\n.tile.green{background:#283c33;color:#d7e5be;border-color:#728061}\n.tile.new{background-color:#693939;background-image:linear-gradient(135deg,#86483c66,transparent);border-color:#da9674}\n.tile.chosen,.tile:hover{box-shadow:inset 0 0 0 2px #ffdb92;z-index:2;color:#fff2ca}\n.tile.narrow{writing-mode:vertical-rl;font-size:clamp(10px,2.1cqw,14px)}\n.tile.ghost{border:1px dashed #99836d;background:#302b26;color:#d4c0a6}\n.legend{display:flex;gap:14px;flex-wrap:wrap;color:#cdbba9;font-size:13px}.legend b{color:#df9279}\n#stats{display:flex;justify-content:space-around;text-align:center;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}\n#stats strong{display:block;font:23px Georgia;color:var(--gold)}\n.art{background:url(art/71.webp);background-position:var(--pos);background-size:201% 201%;aspect-ratio:1.5;border-radius:8px;margin-bottom:15px}\nhr{border:0;border-top:1px solid var(--line);margin:16px 0}\n.tag{color:#f5ce9d;font-size:13px}.chip{margin:5px 5px 0 0;font-size:13px}form{display:flex;gap:6px;margin-top:10px}input{flex:1;cursor:text}\ndetails{margin-top:14px}summary{cursor:pointer;color:var(--gold);font-weight:bold}\n.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-top:14px}\nlabel{color:#deccb6}select{width:100%;margin:4px 0}select:disabled{opacity:.55}\nfooter{padding:14px 0}.row{flex-wrap:wrap}\n@container(max-width:465px){.tile em{display:none}.tile{font-size:11px}.tile.narrow{font-size:10px}}\n@media(max-width:790px){.columns{grid-template-columns:1fr}main{padding:10px}.hero{padding:16px;min-height:160px;background-size:cover,cover}nav{gap:4px}nav span{display:block;margin:0}nav button{font-size:13px}section,aside,details{padding:12px}.board{padding:6px}.hero p{max-width:75%;font-size:13px}#stats strong{font-size:19px}}\n@media(max-width:440px){nav button{font-size:12px;line-height:1.45;padding-inline:0}nav button:last-child{flex:1.28}.hero{background-position:center}.tools button{padding:5px 8px}.hero p{text-shadow:1px 1px 3px black}}\n@media(max-width:790px){main .hero{display:flex;flex-direction:column-reverse;padding:0}main .hero div{padding:10px 14px;width:100%}main .hero p{max-width:none;margin:2px 0}dialog button{padding:5px 8px}}\n.art.sheet0{background-image:url(art/72.webp)}\n.art.sheet1{background-image:url(art/73.webp)}\n.art.sheet2{background-image:url(art/74.webp)}\n.art.sheet3{background-image:url(art/75.webp)}\n.art.sheet4{background-image:url(art/76.webp)}\n.art.sheet5{background-image:url(art/77.webp)}\n.art.sheet6{background-image:url(art/78.webp)}\n.art.sheet7{background-image:url(art/79.webp)}\n.art.sheet8{background-image:url(art/80.webp)}\nbutton.art{width:100%;display:block;position:relative;cursor:zoom-in}\nbutton.art:after{content:'放大 ↗';position:absolute;bottom:8px;right:8px;background:#140e14cc;color:#ffebc3;padding:2px 8px;border-radius:6px;font-size:12px}\n#inside{width:min(95vw,930px,114dvh)}\n#inside .art{margin:0}\n#inside .row{margin-top:8px}\n@media(max-width:500px){#inside button{font-size:13px;padding:4px 6px}#roomLabel{width:100%;text-align:center;order:-1}}\n#book{width:100%;height:100dvh;max-width:none;max-height:none;border:0;padding:0;overflow:auto;overscroll-behavior:contain}#book header{position:sticky;top:0;background:#21161e;z-index:5;padding:6px;flex-wrap:wrap;letter-spacing:0}#actual{color:#f4d197;font-size:13px}</style><dialog id=\"book\" aria-label=\"五期营建预览\">\n<main>\n<header><b>村东木瓦屋 · 试排</b><button id=\"reset\">重置</button><button id=\"leave\">返回家宅</button></header><p id=\"actual\"></p>\n<div class=\"hero\"><div><small>人间之里　·　村东磨坊偏巷</small><h1 id=\"title\"></h1><p id=\"intro\"></p><small>点击外景放大 ↗</small></div><button id=\"zoom\"><img id=\"exterior\" alt=\"\"></button></div>\n<dialog id=\"inside\" aria-labelledby=\"roomLabel\"><div id=\"picture\"></div>\n<div class=\"row\"><button id=\"backRoom\">‹ 上一间</button><b id=\"roomLabel\"></b><button id=\"nextRoom\">下一间 ›</button><button id=\"exitRoom\">关闭</button></div></dialog>\n<dialog id=\"viewer\"><img id=\"large\" alt=\"\"><div class=\"row\"><button id=\"prev\">‹ 上一期</button><b id=\"caption\"></b><button id=\"next\">下一期 ›</button><button id=\"dismiss\">关闭</button></div></dialog>\n<nav id=\"stages\"></nav>\n<div class=\"columns\">\n<section>\n<div class=\"tools\"><h2>宅邸图</h2><div id=\"floors\"></div></div>\n<div class=\"board\"><div class=\"north\">北　↑　溪流与磨坊</div><div id=\"map\"></div><div class=\"south\" id=\"edge\"></div></div>\n<div class=\"legend\"><b>■ 本期新建或改造</b><span>▣ 当前选中</span><span>点选空间查看详情</span></div>\n<div id=\"stats\"></div>\n</section>\n<aside id=\"info\"></aside>\n</div>\n<details open><summary>附属建筑与庭院</summary>\n<div class=\"row\"><small>各地块独立选配。切回早期会暂时隐藏尚未开放的选项。</small><button id=\"site\">查看总平面 ↗</button></div>\n<div class=\"options\" id=\"options\"></div></details>\n<details><summary>房契与扩建条件</summary>\n<p>第一期可模拟从租住转为自有。谈价时沿用租约，交割后原宅、家具与钥匙延续。第二期起假设已经买下，相关地界和营建许可均已确认。此处按 24 × 30 米试排，实际地契与价格待剧情确定。</p>\n<p>面积为规划格估算，不含墙厚、露天区域、缘侧、阳台和附属建筑。按每间寝室住一至两人估算，实际入住以寝具和住客意愿为准。原有六叠和室保留作兼用寝室，独立卧室建成后不计入常住床位。</p></details>\n<footer>营建草图　·　图中房间位置、面积和未来工程均为预案。切换阶段只在页面内预演，关闭恢复默认。插画中的摆设仅供参考。</footer>\n</main>\n</dialog>"
+ document.body.append(host)
+ const book=root.getElementById('book')
+ book.addEventListener('close',()=>host.remove(),{once:true})
+ root.getElementById('leave').onclick=()=>book.close()
+ const current=sample.home
+ root.getElementById('actual').textContent='村东临溪书舍 · 试摆仅在本次浏览中有效。'
+ book.style.cssText+=';height:calc(min(100dvh,1042px) - var(--book-inset,0px));inset:var(--book-inset,0px) 0 auto;margin:0';book.showModal()
+
+const $=id=>root.getElementById(id)
+const stages=[
+ ['木瓦小屋','六叠和室昼作起居，夜铺被褥。推开后窗，隔壁水车声便近了。','和室'],
+ ['和式小宅','向北添一间独立卧室和洗浴区。原来的和室留给白天会客。','原主卧'],
+ ['庭院住宅','西侧添两间客房、书房与餐厅。厨房扩至缘侧东端，方便日常合炊。','客房一'],
+ ['二层宅邸','二楼分出主人的卧房、两间客房与私厅。原主卧可供长期同住。','主卧'],
+ ['临溪庭院大宅','两翼围出中庭，西侧设宴，东侧品茶藏书。楼上再添两间寝室。','大广间']
+]
+const plots=[
+ ['西侧工坊',2,0,17,6,5,'木工作坊','河童机巧工坊','综合工坊'],
+ ['东侧仓储',1,18,17,6,5,'小仓房','大仓房'],
+ ['研究用地',3,18,23,6,6,'独立书斋','魔法研究室','药草房'],
+ ['院内种植',1,0,23,6,6,'菜畦','花圃','药草园'],
+ ['前庭景观',1,7,23,4,5,'池塘','石灯笼','凉亭'],
+ ['临溪台地',3,8,0,8,2,'观景平台','垂钓台','临溪茶亭']
+]
+const art={'和室':'left top','厨房':'right top','小院':'left bottom','缘侧':'right bottom'}
+let phase=1,level=1,selected='和室',tenure=0
+let furniture,choices
+function reset(){
+ phase=initial;level=phase===4?2:1;selected=stages[phase-1][2];tenure=current?.type==='自有'?2:0
+ furniture={'和室':['胡桃木矮桌','被褥']}
+ choices=plots.map(()=>'')
+ render()
+}
+function sitePlan(){
+ const blocks=floorPlan(phase).filter(r=>r.f===1).map(r=>({...r,x:r.x+4,y:r.y+2}))
+ if(!fixed)plots.forEach(([name,min,x,y,w,h],i)=>{
+  const installed=phase>=min&&(phase>1||tenure===2)&&choices[i]
+  blocks.push({id:name,x,y,w,h,name:installed||name,type:installed?'green':'ghost',plot:i,
+    desc:phase<min?'第 '+min+' 期开放。':installed?'已选配 '+installed+'，可在下方换建。':'已留出地块，可在下方选配。'})
+ })
+ blocks.push({id:'院门',name:'竹院门',x:11,y:28,w:3,h:2,type:'hall',desc:'由偏巷入院，沿中央石径走向木缘侧。'})
+ blocks.push({id:'前庭',name:'前庭',x:7,y:18,w:10,h:4,type:'green',desc:'两侧通往工坊和仓房，正中留出入宅通道。'})
+ return blocks
+}
+function button(text,fn,active=false){
+ const el=document.createElement('button')
+ el.textContent=text
+ el.classList.toggle('on',active)
+ el.onclick=fn
+ return el
+}
+function go(f,id){
+ level=f;selected=id;render()
+}
+function draw(blocks){
+ const map=$('map')
+ const width=level===0?24:16
+ const height=level===0?30:level===1?15:9
+ map.style.cssText='grid-template-columns:repeat('+width+',1fr);grid-template-rows:repeat('+height+',1fr);aspect-ratio:'+width+'/'+height+';max-width:'+(level===0?'480px':'100%')
+ map.replaceChildren()
+ for(const r of blocks){
+  const el=button(r.name,()=>go(level,r.id))
+  el.className=['tile',r.type,r.since===phase?'new':'',r.id===selected?'chosen':'',r.w<2||level===0&&r.w<=3&&r.h>=3?'narrow':''].join(' ')
+  el.style.gridArea=[r.y+1,r.x+1,r.y+r.h+1,r.x+r.w+1].join('/')
+  el.title=r.name
+  if(level&&r.w>=3&&r.h>=3&&r.type!=='green'){
+   const size=document.createElement('em')
+   size.textContent=r.w*r.h+' ㎡'
+   el.append(size)
+  }
+
+  map.append(el)
+ }
+}
+const interiors = [['原主卧', '浴室', '厕间', '储藏'], ['玄关', '短廊', '横廊', '和室改'], ['客房一', '客房二', '书房', '餐厅'], ['厨房改', '西缘侧', '横廊改', '楼梯'], ['客房三', '客房四', '主卧', '私厅'], ['上层廊', '衣间', '卫浴', '晒台'], ['阳台', '客房五', '客房六', '中庭'], ['大广间', '茶室', '藏书室', '收藏室'], ['西回廊', '东回廊', '阳台改', '缘侧改']]
+const shots=new Map()
+interiors.forEach((group,sheet)=>group.forEach((key,index)=>{
+ shots.set(key,{sheet,pos:['left top','right top','left bottom','right bottom'][index]})
+}))
+function scene(id){
+ if(phase===5&&id==='小院')return '中庭'
+ if(phase===5&&['缘侧','阳台'].includes(id))return id+'改'
+ if(phase>=3&&['厨房','横廊'].includes(id))return id+'改'
+ if(phase>=2&&id==='和室')return '和室改'
+ return id
+}
+function paint(el,id){
+ const shot=shots.get(scene(id))
+ el.className=shot?'art sheet'+shot.sheet:'art'
+ el.style.setProperty('--pos',shot?.pos||art[id])
+}
+let tour=[],currentRoom=0
+function visit(step){
+ currentRoom=(currentRoom+step+tour.length)%tour.length
+ const r=tour[currentRoom]
+ paint($('picture'),r.id)
+ $('roomLabel').textContent=(r.f===1?'一层':'二层')+' · '+r.name
+}
+function openRoom(r){
+ tour=floorPlan(phase).filter((room,i,list)=>list.findIndex(other=>other.id===room.id)===i)
+ currentRoom=tour.findIndex(room=>room.id===r.id)
+ visit(0)
+ $('inside').showModal()
+}
+$('nextRoom').onclick=()=>visit(1)
+$('backRoom').onclick=()=>visit(-1)
+$('exitRoom').onclick=()=>$('inside').close()
+$('inside').onkeydown=e=>{
+ if(e.key==='ArrowLeft')visit(-1)
+ if(e.key==='ArrowRight')visit(1)
+}
+function detail(r){
+ const panel=$('info')
+ panel.replaceChildren()
+ if(r.f&&(art[r.id]||shots.has(scene(r.id)))){
+  const img=button('',()=>openRoom(r))
+  img.setAttribute('aria-label','放大查看'+r.name)
+  paint(img,r.id)
+  panel.append(img)
+ }
+ const head=document.createElement('h2')
+ head.textContent=r.name
+ panel.append(head)
+ const text=document.createElement('p')
+ text.textContent=r.desc
+ const tag=document.createElement('div')
+ tag.className='tag'
+ tag.textContent=(r.plot!==undefined?'预留用地':r.type==='green'?'户外':r.f===2?'二层':'一层')+'　·　'+r.w+' × '+r.h+' 米（示意）'
+ panel.append(tag,text)
+
+ if(r.id==='楼梯')panel.append(button(level===2?'下楼':'上楼',()=>go(level===2?1:2,'楼梯')))
+ if(fixed){if(level===0&&r.f)panel.append(button('查看一层',()=>go(1,r.id)));return}
+ if(r.plot!==undefined){
+  panel.append(button('查看选配',()=>$('options').scrollIntoView({block:'center'})))
+ }else if(!['hall','ghost'].includes(r.type)&&r.f){
+  panel.insertAdjacentHTML('beforeend','<hr><h3>家具试摆</h3><div id="chips"></div><form><input aria-label="家具名称" maxlength="24" required placeholder="如纸灯、河童风扇"><button>添置</button></form>')
+  const contents=furniture[r.id]??=[]
+  if(!contents.length)$('chips').innerHTML='<small>还没添置可移动物件。</small>'
+  contents.forEach((name,i)=>{const el=button(name+' ×',()=>{contents.splice(i,1);detail(r)})
+   el.className='chip';el.title='移除这件陈设';$('chips').append(el)})
+  panel.querySelector('form').onsubmit=e=>{
+   e.preventDefault()
+   const name=panel.querySelector('input').value.trim()
+   if(name){contents.push(name);detail(r)}
+  }
+ }
+ panel.insertAdjacentHTML('beforeend','<hr><div class="tag">产权模拟</div>')
+ if(phase===1){
+  panel.append(button(['租住 · 模拟洽谈','洽谈中 · 模拟交割','自有 · 回看租住'][tenure],()=>{tenure=(tenure+1)%3;render()}))
+ }else panel.append('假设已购入原宅')
+ if(level===0&&r.f)panel.append(button('查看一层',()=>go(1,r.id)))
+}
+const exteriors = villageViews
+function showExterior(){
+ const name=stages[phase-1][0]
+ for(const id of ['exterior','large']){
+  const image=$(id)
+  if(image.alt!==name){
+   image.src=exteriors[phase-1]
+   image.alt=name
+  }
+ }
+ $('caption').textContent=name
+}
+$('zoom').onclick=()=>$('viewer').showModal()
+$('dismiss').onclick=()=>$('viewer').close()
+function changePhase(step){
+ if(fixed)return
+ phase=(phase-1+step+stages.length)%stages.length+1
+ go(phase===4?2:1,stages[phase-1][2])
+}
+$('next').onclick=()=>changePhase(1)
+$('prev').onclick=()=>changePhase(-1)
+$('viewer').onkeydown=e=>{
+ if(e.key==='ArrowLeft')changePhase(-1)
+ if(e.key==='ArrowRight')changePhase(1)
+}
+function render(){
+ showExterior()
+ $('title').textContent=stages[phase-1][0]
+ $('intro').textContent=stages[phase-1][1]
+ $('stages').replaceChildren(...stages.map(([name,,focus],i)=>{
+  const el=button(name,()=>{phase=i+1;go(phase===4?2:1,focus)},phase===i+1)
+  const num=document.createElement('span');num.textContent='一二三四五'[i]
+  el.prepend(num);return el
+ }))
+ const floors=['总平面','一层','二层'].slice(0,phase>=4?3:2)
+ $('floors').replaceChildren(...floors.map((name,i)=>button(name,()=>go(i,i===2?'主卧':'和室'),level===i)))
+ $('edge').textContent=['南 · 磨坊偏巷　|　用地假设 720 ㎡','南 · 通往前庭与竹院门','南 · 俯瞰庭院'][level]
+ const all=floorPlan(phase)
+ const blocks=level?all.filter(r=>r.f===level):sitePlan()
+ const focus=blocks.find(r=>r.id===selected)||blocks[0]
+ selected=focus.id
+
+ draw(blocks)
+ detail(focus)
+ const area=all.filter(r=>r.type!=='green'&&!['阳台','缘侧','西缘侧'].includes(r.id)).reduce((sum,r)=>sum+r.w*r.h,0)
+ const beds=all.filter(r=>r.id.includes('卧')||r.id.startsWith('客房')).length
+ $('stats').innerHTML=[[area+' ㎡','主宅室内约'],[beds,'独立寝室'],[beds?beds+'–'+beds*2+' 人':'和室铺寝','建议常住']].map(([value,key])=>'<div><strong>'+value+'</strong><small>'+key+'</small></div>').join('')
+ $('options').replaceChildren(...plots.map(([name,min,x,y,w,h,...opts],i)=>{
+  const label=document.createElement('label')
+  label.textContent=name
+  const select=document.createElement('select')
+  select.disabled=phase<min||phase===1&&tenure!==2
+  const empty=phase<min?'第 '+min+' 期开启':select.disabled?'购入后开启':'留空'
+  select.add(new Option(empty,''))
+  for(const opt of opts)select.add(new Option(opt,opt))
+  select.value=select.disabled?'':choices[i]
+  select.onchange=()=>{choices[i]=select.value;go(0,name)}
+  label.append(select);return label
+ }))
+}
+$('site').onclick=()=>{go(0,'前庭');$('floors').scrollIntoView({block:'start'})}
+$('reset').onclick=reset
+reset()
+
+}
+function floorPlan(n){
+ const list=[]
+ function room(f,id,x,y,w,h,since,desc='',type='',name=id){
+  list.push({f,id,x,y,w,h,since,desc,type,name})
+ }
+ const upper=n>=4,final=n===5
+ room(1,'和室',6,5,4,3,1,'六叠榻榻米。'+(n===1?'后窗临溪。白天起居，入夜挪桌铺被。':'北侧扩建后，原后窗改作朝向横廊的内窗。临溪视野移至北侧寝室，和室保留会客与临时铺寝功能。'),'', '六叠和室')
+ room(1,'厨房',10,5,3,n>=3?4:3,n>=3?3:1,'独立泥炉与双层实木调料架。'+(n>=3?'向南增设备餐台。':'灶边可以准备家常菜。'),'wet')
+ room(1,'缘侧',6,8,n>=3?4:7,1,1,'木缘侧朝院，雨檐与修缮以实际记录为准。','hall','木缘侧')
+ if(n>=2){
+  room(1,'原主卧',6,0,4,4,2,'八叠寝室，临溪一侧。'+(upper?'主卧迁往楼上，这间可留给长期住客。':'与会客区分开，日常睡眠有了独立空间。'),'',upper?'溪侧卧室':'八叠主卧')
+  room(1,'浴室',10,0,2,4,2,'沿北墙安排浴池和更衣处，可选配河童热水器。','wet')
+  room(1,'厕间',12,0,1,2,2,'与浴室分隔，侧门通往短廊。','wet')
+  room(1,'储藏',12,2,1,2,2,'存放备用被褥与日用品。')
+  room(1,'短廊',13,0,1,4,2,'连接厕间与主走廊。','hall','短廊')
+  room(1,'玄关',13,5,3,3,2,'从东侧入户，经横廊进入各房。')
+  room(1,'横廊',n>=3?0:6,4,n>=3?16:10,1,n>=3?3:2,'连通前后房间。','hall')
+ }
+ if(n>=3){
+  room(1,'客房一',0,0,3,4,3,'靠西的独立寝室，可安排一至两人。')
+  room(1,'客房二',3,0,3,4,3,'临近原主卧，适合长期同住。')
+  room(1,'书房',0,5,3,3,3,'日常读写，向北通往横廊。')
+  room(1,'餐厅',3,5,3,3,3,'小桌日常用餐，向南连着庭院。')
+  room(1,'西缘侧',0,8,6,1,3,'串联书房、餐厅与原屋。','hall')
+ }
+ if(upper){
+  for(const f of [1,2]) room(f,'楼梯',14,0,2,4,4,'上下两层同一位置，南接走廊。','hall')
+  room(2,'客房三',0,0,4,4,4,'西北角独立寝室。')
+  room(2,'客房四',4,0,4,4,4,'面向溪流，可安排一至两人。')
+  room(2,'主卧',8,0,6,4,4,'十二叠主卧，临溪开窗。')
+  room(2,'上层廊',0,4,16,1,4,'通往所有二楼寝室与楼梯。','hall')
+  room(2,'私厅',8,5,4,3,4,'起居与夜谈，向南通阳台。')
+  room(2,'衣间',12,5,2,3,4,'存放礼服与换季衣物。')
+  room(2,'卫浴',14,5,2,3,4,'二层共用。','wet')
+  room(2,'阳台',0,8,16,1,4,'俯瞰中庭与前院。','hall','观景阳台')
+  if(!final)room(2,'晒台',0,5,8,3,4,'预留未来两间卧室的位置。','green')
+ }
+ if(final){
+  room(2,'客房五',0,5,4,3,5,'原晒台西半部改建，面向阳台。')
+  room(2,'客房六',4,5,4,3,5,'原晒台东半部改建，靠近私厅。')
+  room(1,'大广间',0,9,5,6,5,'西翼宴席与节庆聚会，沿回廊直达餐厅。')
+  room(1,'西回廊',5,9,1,6,5,'通往大广间和中庭。','hall')
+  room(1,'东回廊',10,9,1,6,5,'连接厨房、茶室、藏书与收藏区。','hall')
+  room(1,'茶室',11,9,5,2,5,'向中庭开门，适宜静谈。')
+  room(1,'藏书室',11,11,5,2,5,'收藏典籍，日常读写仍可在原书房。')
+  room(1,'收藏室',11,13,5,2,5,'展陈纪念物与旅行所得。')
+ }
+ room(1,'小院',6,9,4,6,1,'保留水井、葡萄架和竹篱。从院门沿石径通往缘侧。','green',final?'中庭':'小院')
+ return list
+}
+
+;(()=>{
+ const host=document.createElement('div')
+ host.id='scrolls';document.body.append(host)
+ const dom=host.attachShadow({mode:'open'})
+ dom.innerHTML="<style>*{box-sizing:border-box}\n:host{--gold:#f0ca88;--line:#ddb57875;--pad:5vw;color:#fff4dc;background:#190f19;font:18px \"Noto Serif SC\",SimSun,serif;color-scheme:dark}\n#stage{margin:0;isolation:isolate;overflow:hidden}\nbutton,select,textarea{cursor:pointer;color:inherit;font:inherit;background:none;border:none;padding:10px 15px;transition:transform .32s,color .32s,background-color .32s,filter .32s}\nsvg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.45;vertical-align:middle;margin-right:8px;color:var(--gold)}\n#back,#back img,#back:after{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}\n#back{z-index:-2}\n#back:after{content:'';background:linear-gradient(#150d18eb,transparent 25%,#170f1920 40%,#160f19dc 76%,#140e18 100%),linear-gradient(90deg,#150b1885,transparent 68%)}\n#stage:not(.p0) #back:after{background:linear-gradient(100deg,#140d18f5,#1e111bc9 55%,#27142091)}\n.p1 #back:after{backdrop-filter:blur(12px)}\nheader,nav,.rule,.rail,section,aside{display:flex;align-items:center}\nheader{height:11vh;margin:0 var(--pad);border-bottom:1px solid var(--line);justify-content:space-between;position:relative}\nheader:after{content:'◆';position:absolute;font-size:10px;color:var(--gold);bottom:-6px}\nstrong,h1{font:clamp(24px,2.45vw,44px) STXingkai,STKaiti,KaiTi,serif;letter-spacing:.08em;color:#ffe4ae}\nstrong svg{width:45px;height:45px;stroke-width:1}\nnav{height:100%;gap:1vw;white-space:nowrap;overflow:auto;scrollbar-width:none}\nnav button{height:100%;border-bottom:2px solid transparent;letter-spacing:.12em}\n.on{color:var(--gold);background:linear-gradient(transparent,#c5814929);border-color:#f7cd89}\n#motion{font-size:15px;color:var(--gold);border:1px solid var(--line);border-radius:30px}\nmain{position:relative;height:89dvh}\n.time,.slip,article,footer,.bio,.portrait,.split,.map,.mapHead{position:absolute}\n.time{top:5%;left:var(--pad);text-shadow:1px 1px 6px black}\n.slip{right:var(--pad);top:6%;color:#542721;background:linear-gradient(110deg,#fff1cb,#f4dbac);text-align:left;font:21px/1.55 KaiTi,serif;border:1px solid #bf915a;outline:4px solid #f5deb2;box-shadow:0 12px 30px #1b101952;rotate:3deg;padding:10px 22px;width:230px}\n.slip:after{content:'';position:absolute;right:15px;top:-5px;background:#9a362b;width:20px;height:40px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}\n.slip b,.slip span{font-size:16px;font-weight:400}\narticle,footer{left:var(--pad);right:var(--pad)}\narticle{bottom:clamp(162px,24vh,245px)}\nsmall,.rule{color:var(--gold);letter-spacing:.12em;font-size:16px}\nsmall:before{content:'';display:inline-block;width:40px;border-top:1px solid;margin-right:12px;vertical-align:middle}\nh1{font-size:clamp(44px,5.6vw,100px);color:#fff4dc;margin:.22em 0;text-shadow:0 3px 15px #170d16}\ni{display:inline-block;writing-mode:vertical-rl;font:16px KaiTi;letter-spacing:3px;margin-left:18px;vertical-align:middle;transform:rotate(5deg);background:#922d24;border:1px solid var(--gold);outline:3px solid #902d24;padding:6px 4px}\np{line-height:1.9;letter-spacing:.04em}\narticle p{margin:0;font-size:20px;max-width:53%;text-shadow:1px 1px 5px #120915}\naside{right:0;bottom:0;position:absolute}\n.red{border:1px solid #ebc07c;outline:3px solid #883125;background:linear-gradient(120deg,#ab4433,#802721);margin:4px;padding:12px 22px}\nfooter{bottom:3%}\n.rule{font-size:15px;gap:18px}\nhr{border:none;flex:1;border-top:1px solid var(--line)}\nsection{overflow:auto;scrollbar-width:none;gap:1.4%;padding:16px 5px 8px;position:relative;flex:1;scroll-snap-type:x proximity}\nsection button{position:relative;flex:0 0 18.88%;height:clamp(76px,12vh,144px);padding:0;border:1px solid var(--line);scroll-snap-align:center}\nsection img{width:100%;height:100%;object-fit:cover;filter:brightness(.78);transition:filter .48s ease}\nsection b{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#120b16ed);padding:20px 0 8px;text-shadow:1px 1px 4px black}\n.picked{outline:1px solid var(--gold);outline-offset:3px;color:#ffdfa2}\nsection .picked:after{content:'◈';position:absolute;top:-16px;left:48%;font-size:22px;text-shadow:0 0 6px #301119}\n.rail>button{color:var(--gold);font-size:24px;padding:12px}\n.portrait{right:0;height:100%;width:63%;object-fit:cover;object-position:50% 22%;mask-image:linear-gradient(to right,transparent,#000 40%),linear-gradient(black 52%,transparent 87%);mask-composite:intersect}\n.p2 section img{object-position:50% 24%}\n.bio{left:var(--pad);width:39%;top:9%}\n.bio h1{font-size:4.5vw}\n.split{inset:0 9%;display:grid;grid-template-columns:46% 44%;align-items:center;justify-content:space-between}\n.split h1{font-size:4.8vw}\n.bag,.days{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}\n.bag button,.detail,dialog{background:linear-gradient(135deg,#38232be8,#1b131fed);border:1px solid var(--line);box-shadow:0 16px 45px #0e09134a}\n.bag svg,.detail>svg{display:block;width:65px;height:65px;margin:8px auto 16px}\n.detail>svg{width:130px;height:130px}\n.detail,.paper{padding:3vw;outline:1px solid var(--line);outline-offset:-9px}\n.detail{text-align:center}\nh2{font:34px KaiTi,serif;margin:18px 0}\n.paper{background:linear-gradient(115deg,#ffefcb,#e9cfa3);color:#482722;rotate:1.5deg;box-shadow:0 20px 40px #120b17aa;outline-color:#97634287}\n.paper img{width:100%;height:21vh;object-fit:cover;margin-bottom:18px}\n.paper small,.paper button,.paper svg{color:#8d3327}\n.line{display:block;width:100%;text-align:left;border-bottom:1px solid var(--line);padding:24px 8px}\n.line span{color:var(--gold);margin-right:24px;font-size:15px}\n.days{grid-template-columns:repeat(7,1fr);text-align:center;gap:6px}\n.days span{color:var(--gold);font-size:15px}\n.days button{position:relative;padding:12px 0}\n.days .picked{background:#96382e}\n.event:after{content:'◆';color:var(--gold);position:absolute;bottom:0;font-size:9px;left:45%}\n.mapHead{top:2%;left:var(--pad);right:var(--pad);display:flex;align-items:center}\nselect,option{background:#241920;color:var(--gold);border:1px solid var(--line);margin-right:auto}\n.map{inset:12% var(--pad) 4%;overflow:auto;display:grid;background:#120d18a1}\n.sheet{position:relative;width:100%;margin:auto}\n.sheet img{display:block;width:100%}\n.big .sheet{width:190%}\n.pin{position:absolute;translate:-50% -50%;background:#26131bee;color:#ffe7ac;border:1px solid #d9ad69;font-size:14px;white-space:nowrap;padding:4px 7px;box-shadow:0 3px 10px #24142255}\ndialog{width:min(460px,92vw);padding:26px;background:#261923;color:inherit}\ndialog img{width:100%}\ndialog[open]{animation:enter .42s}\ndialog::backdrop{background:#0f081099;backdrop-filter:blur(5px)}\ntextarea{width:100%;height:150px;cursor:text;border:1px solid var(--line);margin-bottom:14px;line-height:1.7}\n@keyframes enter{from{opacity:.6;translate:0 4px}to{opacity:1;translate:0 0}}\n@media(hover:hover){button:hover{transform:translateY(-1px);filter:brightness(1.035);color:var(--gold)}.slip:hover{transform:rotate(-1.5deg);color:#63291b}section button:hover img,.picked img{filter:brightness(.99)}.pin:hover{background:#743229;z-index:3}}\nbutton:active{transform:scale(.985)}\n.still *{transition:none!important;animation:none!important}\n@media(max-width:950px),(max-height:680px){\n:host{font-size:16px}#stage{overflow:auto}header{height:104px;flex-wrap:wrap}nav{order:3;width:100%;height:46px;justify-content:space-between;gap:0}nav button{padding:8px 4px;letter-spacing:0}main{height:calc(100vh - 104px);min-height:610px}\nstrong svg{width:32px;height:32px}#motion{padding:6px 10px}.slip{top:13%;width:165px;font-size:16px;padding:6px 12px}.slip span,.slip b{font-size:13px}\narticle{bottom:146px}article p{max-width:100%;font-size:16px}h1,.bio h1,.split h1{font-size:36px}aside{position:static;margin-top:12px}button,.red{padding:9px 7px}svg{width:18px;margin-right:4px}\nsection button{flex-basis:42%;height:72px}section{gap:10px}.rail>button{padding:4px;font-size:17px}\n.bio{width:90%;top:auto;bottom:145px}.bio p{margin:8px 0;line-height:1.55}.portrait{width:100%;height:79%;mask-image:linear-gradient(black 15%,transparent 76%)}\n.split{display:block;inset:4% 6% auto;padding-bottom:36px}.detail,.paper{margin-top:24px;padding:24px}.bag{gap:10px;margin-top:18px}.bag svg{width:36px;height:36px;margin:0 auto}.detail>svg{width:56px;height:56px}.line{padding:12px 0}.days{margin-top:16px}.mapHead{flex-wrap:wrap;justify-content:space-between}select{width:100%}.map{top:17%}.sheet{min-width:1050px}.big .sheet{min-width:1750px}.time{font-size:14px}\n}\n.portrait{mask-image:none;right:12%;top:5%;width:min(37vw,52vh);height:62%;object-position:center 23%;border:6px double #a27743;outline:5px solid #25171d;box-shadow:0 14px 44px #10091599;rotate:1.5deg;filter:sepia(.12)}\n.p2 section img{object-position:50% 33%}\nsection .picked:after{translate:0 0}\n.map{grid-template-columns:100%;grid-template-rows:100%}\n.sheet{width:min(100%,149vh);align-self:start}\n.big .sheet{width:190%}\n@media(max-width:950px),(max-height:680px){\n.portrait{width:74%;height:35%;top:3%;right:13%;object-position:center 26%}\n.bio{bottom:auto;top:41%}.bio h1{font-size:31px}.bio p{font-size:15px;margin:5px 0}\n.bio small{font-size:14px}.bio .red{padding:5px 12px}\n.sheet{min-width:1050px}\n}\n.map.previous{pointer-events:none}\nheader{margin:0 4vw}\nnav{gap:0}\nnav button{padding:0 .85vw;font-size:clamp(16px,1.4vw,23px)}\nstrong{font-size:clamp(23px,2.15vw,37px)}\n#stage:not(.p0) #back:after,#back:after{background:linear-gradient(180deg,#150c19cd 0%,#140a1820 23%,transparent 40%,#150a16b0 77%,#130916e0),linear-gradient(90deg,#13091955,transparent 64%)}\n#stage.p1 #back:after{background:#1b0e1ea8}\n#stage:is(.p2,.p3,.p4,.p8) #back:after{background:linear-gradient(#150d18eb,transparent 28%,#150d18a8),linear-gradient(90deg,#160d1ab8,transparent 85%)}\nmain{text-shadow:0 2px 6px #12090fea,0 1px 15px #170b18}\nmain button{text-shadow:inherit}\n.slip{text-shadow:none}\n.bookBtn{position:absolute;right:5%;top:4%;color:#ffe6ab;border-bottom:1px solid #f2ce8999;background:linear-gradient(90deg,transparent,#28132058,transparent)}\n.p0 .slip{top:16%}\n.p1 .bookBtn{top:13%;z-index:2;background:#20131cce}\n.p2 .bookBtn{right:3%;top:auto;bottom:26%}\n.portrait{width:min(33vw,50vh);right:15%;height:60%;rotate:2deg;box-shadow:0 8px 20px #15081652}\n.bio{top:14%}\n.changing h1{font-size:clamp(44px,5.3vw,90px)}\n.changing p{max-width:26em;font:21px/1.85 KaiTi,serif;margin:18px 0 26px}\n.houseInfo,.carry,.season,.memory,.practice,.envoy{position:absolute;left:6%;bottom:26%;max-width:60%}\n.stages,.moon,.pockets{position:absolute;inset:auto 6% 4%;display:flex;align-items:start;justify-content:space-between}\n.stages button,.moon button,.pockets button{display:grid;justify-items:center;gap:12px;position:relative;padding:10px;flex:1;font-family:KaiTi,serif;font-size:20px;color:#f4e2c9}\n.stages:before,.moon:before,.pockets:before{content:\"\";position:absolute;left:9%;right:9%;height:1px;top:31px;background:linear-gradient(90deg,transparent,#efcc83,#efcc83,transparent)}\n.stages b,.moon b{font:22px/42px KaiTi;border:1px solid #dabb7a;border-radius:50%;width:42px;height:42px;background:#251620bd}\n.chosen,.stages button.chosen,.moon button.chosen,.pockets button.chosen{color:#ffdd96}\n.chosen b,.wheel .chosen,.pockets .chosen svg{background:#923529d9;outline:1px solid #ffc678;outline-offset:4px}\n.p7 #back img{object-position:center 48%}\n.turn{position:absolute;right:5%;bottom:7%;color:#ffdb99}\n.flags{position:absolute;top:0;left:6%;display:flex;gap:2vw}\n.flags button,.ribbons button{position:relative;height:33vh;width:7vw;min-width:64px;min-height:168px;padding:0;border:1px solid #f3c47e94;border-top:0;box-shadow:0 12px 28px #14091566;overflow:hidden}\n.flags img{width:100%;height:100%;object-fit:cover;filter:brightness(.78)}\n.flags span{position:absolute;inset:0;display:flex;align-items:center;justify-content:end;padding-bottom:22px;writing-mode:vertical-rl;letter-spacing:.19em;font:clamp(19px,1.75vw,34px) KaiTi;background:linear-gradient(transparent,#180c19d9)}\n.flags .chosen{border:2px solid #fbd287;transform:translateY(20px)}\n.flags .chosen span{background:linear-gradient(transparent,#8b2724ef)}\n.flags button:hover{transform:translateY(10px)}\n.envoy{bottom:7%}\n.identity{position:absolute;top:9%;left:6%}\n.identity p{font-size:21px}\n.pockets:before{top:48px}\n.pockets svg{background:#23131ba6;border:1px solid var(--line);border-radius:50%;margin:0;padding:10px;width:76px;height:76px}\n.ribbons{position:absolute;top:0;right:22%;display:flex;gap:16px}\n.ribbons button{writing-mode:vertical-rl;display:flex;align-items:center;gap:25px;padding:24px 0;letter-spacing:.22em;height:54vh;width:60px;min-width:48px;background:linear-gradient(#341f2bac,#21111aec);font-family:KaiTi;font-size:23px;clip-path:polygon(0 0,100% 0,100% 100%,50% 94%,0 100%)}\n.ribbons span{color:#efc38a;font-size:16px}\n.ribbons .chosen{background:linear-gradient(#79251bb0,#922f28);transform:translateY(22px)}\n.memory{max-width:45%;bottom:18%}\n.memory h1{font-size:4.7vw}\n.wheel{position:absolute;top:49%;right:7%;translate:0 -50%;width:min(41vw,59vh);aspect-ratio:1;border:1px solid var(--line);border-radius:50%;background:radial-gradient(circle,#21102160,transparent 70%)}\n.wheel:before,.wheel:after{content:'';position:absolute;inset:17.5%;border:1px solid #ffd78998;rotate:45deg;pointer-events:none}\n.wheel:after{rotate:0deg}\n.wheel button{position:absolute;translate:-50% -50%;border-radius:50%;border:1px solid #ffdc949c;font:20px KaiTi;width:19%;aspect-ratio:1;background:#22141ea3;padding:5px;z-index:1}\n.wheel em{display:grid;place-items:center;height:100%;color:#ffe7b8;font:clamp(64px,8vw,140px) STXingkai,KaiTi}\n.practice{bottom:33%;width:39%}\n.moon b{background:#ffe6b1;border:0;width:32px;height:32px;box-shadow:0 0 18px #ffe29a4d;overflow:hidden}\n.moon b:after{content:'';display:block;width:100%;height:100%;background:#302134;border-radius:50%;translate:calc(105% - var(--phase))}\n.moon button:nth-child(n+6) b:after{translate:calc(var(--phase) - 105%)}\n.moon:before{top:26px}\n#more{padding:0;width:min(930px,96vw);max-width:96vw;height:92dvh;max-height:95dvh;background:#1c111bbe}\n#more iframe{display:block;border:0;width:100%;height:calc(100% - 48px)}\n#return{color:#ffda92;height:48px}\n@media(min-width:951px) and (max-width:1150px){strong{font-size:20px}strong svg{width:32px}nav button{padding:0 .6vw}}\n@media(max-width:950px),(max-height:680px){\nheader{height:122px}nav{display:grid;grid-template-columns:repeat(9,1fr);width:100%;height:56px}nav button{font-size:15px;padding:0;letter-spacing:0}\nmain{height:calc(100vh - 122px);min-height:625px}\n.bookBtn,.p2 .bookBtn{top:1%;bottom:auto;right:4%;font-size:14px;padding:5px}\n.p0 .time{top:2%;font-size:12px}.p0 .slip{top:12%}\n.p2 .portrait{width:65%;height:30%;top:7%;right:17%}.bio{top:40%}.bio p{line-height:1.35}\n.changing h1{font-size:34px}.changing p{font-size:17px;margin:12px 0}\n.houseInfo,.season,.envoy,.carry,.practice,.memory{max-width:88%;width:88%;bottom:26%}\n.stages,.pockets,.moon{left:3%;right:3%;bottom:6%}\n.stages button,.pockets button,.moon button{font-size:15px;padding:8px 4px}\n.pockets svg{width:54px;height:54px}.pockets:before{top:35px}\n.moon b{width:22px;height:22px}.moon:before{top:18px}\n.identity{top:11%}\n.envoy{bottom:15%}\n.flags{gap:1vw;left:4%;top:8%}.flags button{min-width:0;width:12vw;height:31vh}.flags span{font-size:16px}\n.turn{bottom:3%}\n.wheel{width:min(68vw,31vh);right:50%;translate:50% 0;top:11%}\n.wheel button{font-size:14px;padding:2px}\n.practice{bottom:5%}\n.ribbons{right:auto;left:6%}.ribbons button{height:38vh;font-size:17px;gap:10px;padding:8px 0;width:42px}\n.memory{bottom:9%}\n.p1 .bookBtn{top:17%}\n}\n@media(max-width:580px){nav{grid-template-columns:repeat(5,1fr);height:67px}nav button{padding:4px}#motion{font-size:13px}.p0 .time{left:3%}.p0 .bookBtn svg{display:none}.p0 .bookBtn{font-size:12px}}\n\n.changing{position:absolute;inset:0;pointer-events:none}\n.changing button{pointer-events:auto}\n.p1 .bookBtn{top:2%;right:calc(5% + 290px)}\n@media(max-width:950px),(max-height:680px){.p1 .bookBtn{top:17%;right:5%}}\n@media(max-width:580px){.stages button{font-size:14px}.flags button{height:32vh}.flags span{letter-spacing:.06em}.p0 .time{max-width:71%}}\n#more{inset:0;margin:0;border:0;max-width:none;max-height:none;width:100vw;height:100vh;overflow:hidden;background:#130b16;outline:none}\n#more[open]{display:flex;flex-direction:column;animation:none}\n#more #return{display:flex;align-items:center;justify-content:space-between;flex:none;width:100%;padding:0 4.5vw;background:linear-gradient(100deg,#2b1922,#170d17);border-bottom:1px solid var(--line);font:18px KaiTi,serif}\n#more #return:after{content:\"幻想乡浮生　◇　夜樱漫游\";font:18px STXingkai,KaiTi;letter-spacing:.1em}\n#more #return:hover{transform:none;color:#fff}\n#more iframe{flex:1;min-height:0}\n@media(max-width:570px){#more #return:after{font-size:14px}#more #return{font-size:16px}}\n#more:not([open]){display:none}\n#stage>dialog:not(#more){background:linear-gradient(130deg,#38202aea,#190f1aea);border:1px solid #e6b87991;outline:1px solid #dda55550;outline-offset:-6px;backdrop-filter:blur(12px);width:min(600px,94vw)}\n#stage>dialog:not(#more) h2{font:39px STXingkai,KaiTi;color:#ffdd9d;border-bottom:1px solid var(--line);padding-bottom:14px}\n#stage>dialog:not(#more) img{max-height:42vh;object-fit:contain}\n#stage>dialog:not(#more) textarea{background:#170c1677;cursor:text}\n@media(max-width:560px){.carry button{font-size:14px;padding:7px 4px}.carry{max-width:94%;width:94%;left:4%}}\n\n:host{display:block;line-height:1.55;color:#fff4dc}\n#stage{overflow:hidden;height:auto;min-height:690px;background:#170e19}\n#stage header{height:76px}#stage main{height:clamp(630px,calc(100vh - 76px),1000px)}\n#back,#back img,#back:after{position:absolute}\n#stage{position:relative}\n#stage #back{z-index:0}#stage header,#stage main{z-index:1}\n#stage h1{font-size:clamp(32px,4.5vw,76px);overflow-wrap:anywhere}\n#stage p{max-height:20vh;overflow:auto;overflow-wrap:anywhere}\n#stage .time{max-width:70%}\n.slip{top:17%;max-height:25%;overflow:auto;font-size:16px}\n.shelf{position:absolute;bottom:4%;left:4%;right:4%;display:flex;gap:10px;align-items:center;border-block:1px solid var(--line)}\n.shelf button{max-width:20%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n.shelf .chosen{color:#ffe1a0;border-bottom:2px solid var(--gold)}\n#stage .moon b{background:#f8dc99}\n#stage .moon b:after{display:none}\n#stage section b{max-height:100%;overflow:auto}\n@media(max-width:950px){#stage header{height:117px}#stage main{height:clamp(630px,calc(100vh - 117px),900px)}#stage .bio{top:40%}#stage .time{max-width:64%;font-size:13px}#stage .pockets button{font-size:13px}#stage .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:0}#stage .shelf button{min-width:0;max-width:100%;font-size:14px}#stage .carry{bottom:23%}#stage article p{max-width:98%;font-size:16px}#stage .mapHead{top:0}#stage.p1 .bookBtn{top:16%}}\n@media(max-width:570px){#stage .bookBtn{font-size:13px;padding:5px}#stage .bookBtn svg{display:none}#stage nav{height:66px}#stage h1{font-size:31px}#stage .envoy{bottom:16%}#stage .practice p{max-height:12vh}#stage article{bottom:150px}#stage .rail>button{padding:3px}}\n#stage .viewer[hidden]{display:none}\n#stage .viewer{position:absolute;inset:0;z-index:10;background:#110d13;display:grid;grid-template-rows:1fr auto}\n.viewer .canvas{position:relative;overflow:hidden;touch-action:none;cursor:grab}\n.viewer .canvas:active{cursor:grabbing}\n.viewer .canvas img{position:absolute;left:0;top:0;max-width:none;max-height:none;pointer-events:none;user-select:none}\n.viewer .lens{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1vw,16px);border-top:1px solid var(--line);padding:9px 0;background:#22171e;color:#ffdfab;font:16px KaiTi,serif}\n.lens output{min-width:50px;text-align:center}\n.lens button{padding:10px clamp(5px,1vw,14px);white-space:nowrap}\n.lens button:hover{background:#843629;color:#fff4dc}\n#stage .see{border:1px solid #edc27e88;color:#ffe7b8;background:#21121c55;margin-right:6px}\n#stage .portrait{cursor:zoom-in}\n#stage section b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-height:none;font-size:clamp(14px,1.35vw,20px);padding:18px 5px 8px}\n#stage.p0{--landH:56.28cqw;min-height:0;background:#170f18}\n#stage.p0 #back{height:var(--landH);inset:0 0 auto;width:100%}\n#stage.p0 #back img{object-fit:contain}\n#stage.p0 #back:after{background:linear-gradient(#150d18da,transparent 30%,transparent 60%,#170f18 100%)}\n#stage.p0 main{min-height:0;height:auto;display:grid;grid-template-columns:1fr auto;align-items:start;gap:16px 12px;padding:0 5% 14px}\n#stage.p0 .time,#stage.p0 .bookBtn,#stage.p0 .slip,#stage.p0 article,#stage.p0 footer{position:static;max-width:none;inset:auto}\n#stage.p0 .time{grid-area:1/1;align-self:center;font-size:clamp(14px,1.2vw,19px);padding-top:6px}\n#stage.p0 .bookBtn{grid-area:1/2;font-size:16px;white-space:nowrap}\n#stage.p0 article{grid-area:2/1/3/-1;position:relative;margin-top:max(80px,calc(var(--landH) - 298px));align-self:end}\n#stage.p0 article h1{font-size:clamp(36px,4.4vw,72px);margin:10px 0}\n#stage.p0 article p{font-size:clamp(16px,1.55vw,22px);max-height:95px;line-height:1.65}\n#stage.p0 .slip{grid-area:2/1/3/-1;justify-self:end;margin:12px 3px;width:clamp(165px,18vw,258px);max-height:clamp(84px,12vw,188px);padding:12px 20px;font-size:clamp(14px,1.28vw,20px);overflow:auto;z-index:2}\n#stage.p0 footer{grid-area:3/1/4/-1;min-width:0}\n#stage.p0 section button{height:auto;aspect-ratio:1.82}\n#stage.p0 .rail section{min-width:0}\n#stage.p0 #back img:last-child{cursor:zoom-in;pointer-events:auto}\n#stage.p0 main{pointer-events:none}\n#stage.p0 main :is(button,article,footer){pointer-events:auto}\n#stage.p0 .time{overflow-wrap:anywhere}\n#stage.p0 .rail section button{min-width:0}\n#stage.p0 .slip:after{display:none}\n@media(max-width:950px){\n #stage.p0 header{height:106px}\n #stage.p0 #back{top:168px}\n #stage.p0 #back:after{background:linear-gradient(#170f1833,transparent 12%,transparent 81%,#170f18a6)}\n #stage.p0 main{grid-template-rows:62px var(--landH) auto auto;gap:0 6px;padding:0 4% 14px}\n #stage.p0 .time{font-size:14px;line-height:1.4;padding:0;max-height:58px;overflow:auto;pointer-events:auto}\n #stage.p0 .bookBtn{padding:6px;font-size:14px}\n #stage.p0 .slip{grid-area:3/2;align-self:center;max-height:100px;width:clamp(135px,27vw,210px);margin:14px 4px 14px 0;padding:8px 12px;rotate:2deg}\n #stage.p0 article{grid-area:3/1/4/-1;margin:14px 0 16px}\n #stage.p0 article aside{display:flex;position:static;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}\n #stage.p0 article h1{font-size:clamp(26px,5vw,42px)}\n #stage.p0 .slip~article :is(h1,p){max-width:64%;overflow-wrap:anywhere}\n #stage.p0 .slip~article aside{max-width:65%}\n #stage.p0 footer{grid-area:4/1/5/-1}\n #stage.p0 section button{flex-basis:31%;aspect-ratio:1.5}\n #stage.p0 article button{font-size:15px;padding:9px 8px}\n}\n@media(max-width:570px){\n #stage.p0 header{height:120px}\n #stage.p0 #back{top:190px}\n #stage.p0 main{grid-template-rows:70px var(--landH) auto auto auto}\n #stage.p0 .time{font-size:13px}\n #stage.p0 .slip{grid-area:4/1/5/-1;justify-self:stretch;margin:0 2px 16px;width:auto;rotate:0deg;font-size:14px;line-height:1.45;max-height:90px}\n #stage.p0 .slip~article :is(h1,p,aside){max-width:100%}\n #stage.p0 footer{grid-area:5/1/6/-1}\n #stage.p0 section button{flex-basis:46%}\n #stage.p0 .bookBtn svg{display:none}\n #stage.p0 article aside{gap:2px}\n}\n\n#stage.p0 .rail section{position:relative;scroll-padding-inline:4px}\n#stage.p0 .slip{scrollbar-width:thin}\n@media(min-width:571px) and (max-width:950px){\n #stage.p0 section button{flex:0 0 32.4%;aspect-ratio:1.78}\n #stage.p0 .rail section{gap:1.4%}\n #stage.p0 .slip~article aside{max-width:100%}\n #stage.p0 .slip{align-self:start}\n}\n@media(min-width:951px) and (max-width:1120px){\n #stage.p0 article{margin-top:calc(var(--landH) - 278px)}\n #stage.p0 article p{max-width:48%}\n #stage.p0 aside button{padding:8px}\n}\n#stage.p2{min-height:0}\n#stage.p2 main{\n height:auto;min-height:0;display:grid;align-items:center;\n grid-template-columns:minmax(0,1fr) minmax(0,1fr);\n grid-template-areas:\"index index\" \"bio art\" \"foot foot\";\n padding:0 5% 12px;gap:clamp(12px,2cqw,30px) 3%;\n}\n#stage.p2 #back:after{background:linear-gradient(180deg,#180e19dd,transparent 30%,#190f194d 58%,#170f19ef 92%),linear-gradient(90deg,#160b19bd,#1a0e1936 66%)}\n#stage.p2 .bookBtn{grid-area:index;position:static;justify-self:end}\n#stage.p2 .bio,#stage.p2 footer{position:static;width:auto;min-width:0;inset:auto}\n#stage.p2 .bio{grid-area:bio;padding:14px 0 14px 2cqw}\n#stage.p2 .bio h1{font-size:clamp(29px,5.25cqw,68px);line-height:1.33;margin:.24em 0;overflow-wrap:anywhere;text-wrap:balance}\n#stage.p2 .bio i{font-size:clamp(13px,1.45cqw,17px);margin-left:12px}\n#stage.p2 .bio p{overflow:visible;max-height:none;line-height:1.7;font-size:clamp(16px,1.85cqw,21px);margin:12px 0;color:#fff1d9}\n#stage.p2 .bio p+p{display:flex;gap:6px 16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;margin-bottom:18px}\n#stage.p2 .bio p span{white-space:nowrap}\n#stage.p2 .bio p b{font-weight:400;color:#ffdb98;font-size:1.12em;margin-left:5px}\n#stage.p2 main:not(:has(.portraitFrame))::before{content:\"\";pointer-events:none}\n#stage.p2 main::before,#stage.p2 .portraitFrame{\n grid-area:art;justify-self:center;width:min(95%,clamp(225px,37cqw,450px));aspect-ratio:13/19;\n}\n#stage.p2 .portraitFrame{\n position:relative;display:grid;place-items:center;rotate:1.5deg;\n padding:0;cursor:zoom-in;box-shadow:0 14px 40px #12091080;outline:2px solid #301d22;\n background:linear-gradient(135deg,#523527,#23151d);border:5px double #dbb174;\n}\n#stage.p2 .portraitFrame .portrait{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;mask-image:none;rotate:0deg;box-shadow:none;outline:none;border:none;filter:none}\n#stage.p2 footer{grid-area:foot;margin-top:14px}\n#stage.p2 .rail section{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1cqw,18px);padding:15px 5px 7px;min-width:0;overflow:visible}\n#stage.p2 section button{display:flex;align-items:center;gap:8px;min-width:0;height:auto;background:#1a0f1a80}\n#stage.p2 section button.picked{background:#78332f8c;outline-offset:2px}\n#stage.p2 section img{display:block;width:42%;height:auto;aspect-ratio:13/19;object-fit:contain;object-position:center;background:#231821}\n#stage.p2 section b{position:static;background:none;padding:4px 3px;white-space:normal;line-height:1.3;overflow-wrap:anywhere;color:inherit;min-width:0;max-height:none;font-size:clamp(14px,1.38cqw,19px);font-weight:400;flex:1}\n#stage.p2 section .picked:after{left:50%;translate:-50% 0;top:-15px}\n@container (max-width:860px){\n #stage.p2 .rail section{grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch}\n #stage.p2 section button{flex-direction:column;gap:0}\n #stage.p2 section img{width:auto;max-width:100%;height:clamp(65px,16cqw,115px)}\n #stage.p2 section b{white-space:nowrap;max-width:100%;width:100%;text-overflow:ellipsis;overflow:hidden}\n #stage.p2 .bio{padding-left:0}\n #stage.p2 .bio p+p{gap:3px 12px}\n}\n@container (max-width:519px){\n #stage.p2 main{grid-template-areas:\"index\" \"art\" \"bio\" \"foot\";grid-template-columns:minmax(0,1fr);gap:8px}\n #stage.p2 #back:after{background:linear-gradient(#170d18db,transparent 35%,#160c198c 57%,#170f19f5 92%)}\n #stage.p2 main::before,#stage.p2 .portraitFrame{width:clamp(170px,49cqw,236px);margin-bottom:8px}\n #stage.p2 .bio{padding:4px 0;text-align:center}\n #stage.p2 .bio small:before{display:none}\n #stage.p2 .bio p{margin:5px 0;line-height:1.5}\n #stage.p2 .bio p+p{justify-content:center;padding-top:6px;margin-bottom:8px}\n #stage.p2 footer{margin-top:4px}\n #stage.p2 .rail>button{padding:4px 0}\n #stage.p2 .rule{gap:10px;font-size:14px}\n}\n#stage.p2 .ribbon{position:relative;inset:auto}\n#stage.p2 .ribbon .rule{gap:12px;justify-content:space-between;white-space:nowrap}\n.ribbon .rule:after{content:\"\";height:1px;flex:1;background:var(--line);order:1}\n.ribbon .lookup{position:relative;order:2}\n.ribbon output{order:3;font-variant-numeric:tabular-nums;font:15px Georgia;min-width:68px;text-align:right;letter-spacing:.05em}\n.ribbon input[type=search]{font:16px KaiTi,serif;color:#fff0ca;width:clamp(120px,22cqw,230px);border:1px solid var(--line);background:#180f18a8;padding:7px 10px;border-radius:16px;outline-color:var(--gold)}\n.ribbon input::placeholder{color:#e2cda9}\n.ribbon .matches{position:absolute;bottom:110%;right:0;z-index:5;background:#21151bf7;min-width:min(240px,74cqw);border:1px solid var(--line);box-shadow:0 6px 30px #0008;white-space:normal}\n.ribbon .matches button,.ribbon .matches span{display:block;text-align:left;font-size:16px;width:100%;padding:10px 14px}\n.ribbon .matches button:is(:hover,:focus-visible){background:#78342c}\n#stage.p2 .ribbon .rail section{display:block;position:relative;overflow:hidden;padding:0;height:clamp(104px,11cqw,170px);cursor:grab;user-select:none;touch-action:pan-y pinch-zoom;scroll-snap-type:none}\n#stage.p2 .ribbon .rail section:active{cursor:grabbing}\n#stage.p2 .ribbon section button{position:absolute;inset-block:15px 8px;width:18.5%;margin-left:.75%;cursor:inherit;transition:background-color .25s,color .25s;transform:none}\n#stage.p2 .ribbon section button>*{pointer-events:none}\n#stage.p2 .ribbon section img{height:100%;max-width:51%;width:auto;aspect-ratio:13/19}\n#stage.p2 .ribbon section b{overflow:hidden;max-height:95%;text-overflow:ellipsis}\n#stage.p2 .ribbon section i{margin:auto}\n.ribbon input[type=range]{display:block;width:92%;margin:1px auto 0;cursor:pointer;appearance:none;background:transparent;touch-action:none;height:23px}\n.ribbon input[type=range]::-webkit-slider-runnable-track{height:2px;background:linear-gradient(90deg,#ac714c88,#e4bb7499,#ac714c88)}\n.ribbon input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;rotate:45deg;background:#9a382b;border:2px solid #f7cf88;box-shadow:0 0 0 2px #32151d;margin-top:-6px}\n@container(max-width:860px){\n #stage.p2 .ribbon .rail section{height:clamp(119px,22cqw,170px)}\n #stage.p2 .ribbon section button{display:grid;grid-template-rows:minmax(0,1fr) auto;justify-items:center}\n #stage.p2 .ribbon section img{width:100%;max-width:100%;min-height:0}\n #stage.p2 .ribbon section b{font-size:14px;max-height:none}\n}\n@container(max-width:490px){\n #stage.p2 .ribbon .rule{gap:5px;font-size:13px;letter-spacing:0}\n .ribbon .rule:after{display:none}\n .ribbon input[type=search]{font-size:14px;width:112px}\n .ribbon output{font-size:13px;min-width:51px}\n #stage.p2 .ribbon .rail section{height:clamp(96px,26cqw,120px)}\n}\n#stage:not(.p2) .ribbon .rule{gap:12px;justify-content:space-between;white-space:nowrap}\n#stage:not(.p2) .ribbon .rail section{display:block;position:relative;min-width:0;padding:0;height:clamp(94px,12cqw,154px);cursor:grab;user-select:none;touch-action:pan-y pinch-zoom;overflow:hidden;scroll-snap-type:none}\n#stage:not(.p2) .ribbon .rail section:active{cursor:grabbing}\n#stage:not(.p2) .ribbon .rail section button{position:absolute;inset-block:15px 8px;width:18.5%;height:auto;aspect-ratio:auto;margin-left:.75%;cursor:inherit;transition:background-color .25s,color .25s,box-shadow .25s;transform:none}\n#stage .ribbon section button>*{pointer-events:none}\n#stage .ribbon .matches{max-height:270px;overflow:auto;overscroll-behavior:contain;z-index:8}\n#stage .ribbon .matches button{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:min(360px,72cqw)}\n#stage .ribbon .rail section .picked:after{left:50%;translate:-50% 0;top:-15px;pointer-events:none}\n#stage.p0 .ribbon{pointer-events:auto}\n#stage.p0 .ribbon .rail img{object-fit:cover}\n#stage.p0 .ribbon section b{font-size:clamp(13px,1.6cqw,19px);padding-inline:3px}\n#stage:is(.p3,.p4) .ribbon{bottom:2%;left:5%;right:5%}\n#stage:is(.p3,.p4) .carry{bottom:clamp(225px,21cqw,295px);max-width:80%;width:88%}\n#stage:is(.p3,.p4) .carry p{max-height:170px;line-height:1.65}\n#stage:is(.p3,.p4) .carry h1{font-size:clamp(30px,4.5cqw,66px);max-height:175px;overflow:auto}\n#stage:is(.p3,.p4) .ribbon .rail section{height:clamp(130px,13cqw,166px)}\n#stage:is(.p3,.p4) .ribbon section button{display:flex;flex-direction:column-reverse;align-items:center;justify-content:center;gap:10px;background:linear-gradient(145deg,#53333996,#1d121cb0);color:#f4ddbe}\n#stage:is(.p3,.p4) .ribbon section button.picked{background:linear-gradient(135deg,#963c36df,#4c2428dc);outline-offset:1px}\n#stage:is(.p3,.p4) .ribbon section b,#stage:is(.p3,.p4) .ribbon section span{position:static;padding:0 4px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow-wrap:anywhere;overflow:hidden;width:100%;line-height:1.4;font:clamp(14px,1.5cqw,20px)/1.4 KaiTi,serif;background:none}\n#stage:is(.p3,.p4) .ribbon section span{font:clamp(12px,1.12cqw,16px)/1.45 SimSun,serif;color:#e7bf87}\n#stage.p4 .ribbon section button{border-top:3px solid #c79d67;background:linear-gradient(160deg,#48313cd4,#241826bd)}\n#stage.p6 .ribbon{position:absolute;inset:0 4.5% auto;display:flex;flex-direction:column}\n#stage.p6 .ribbon .rail{order:-1}\n#stage.p6 .ribbon .rail section{height:clamp(194px,33vh,348px)}\n#stage.p6 .ribbon .rail section button{width:12.7%;top:0;bottom:28px;box-shadow:0 12px 28px #14091566;transition:bottom .3s}\n#stage.p6 .ribbon section button.picked{bottom:10px;outline-offset:0}\n#stage.p6 .ribbon section b{display:flex;writing-mode:vertical-rl;align-items:center;justify-content:end;inset:0;width:100%;font:clamp(16px,2cqw,26px) KaiTi,serif;padding:0 0 16px;letter-spacing:.07em;background:linear-gradient(transparent,#190e1bef);white-space:nowrap}\n#stage.p6 .ribbon section .picked b{background:linear-gradient(transparent,#932d26f2)}\n#stage.p6 .ribbon section .picked:after{display:none}\n#stage.p6 .envoy{bottom:5%;width:88%;max-width:88%}\n#stage.p6 .envoy h1{font-size:clamp(32px,4.6cqw,64px)}\n#stage.p6 .envoy p{max-height:65px;margin:10px 0}\n#stage.p6 .bookBtn{top:auto;bottom:5%;right:5%}\n#stage.p6 main{min-height:clamp(690px,33vh + 425px,800px)}\n#stage .ribbon .matches button:focus-visible{outline:1px solid var(--gold)}\n@container(max-width:570px){\n #stage:not(.p2) .ribbon .rule{gap:5px;font-size:13px;letter-spacing:0}\n #stage .ribbon .rail>button{padding-inline:0}\n #stage.p0 .ribbon .rail section{height:86px}\n #stage.p6 .ribbon .rail section{height:205px}\n #stage.p6 main{min-height:635px}\n #stage.p6 .ribbon section b{font-size:14px}\n #stage:is(.p3,.p4) .carry{max-width:92%;bottom:223px}\n #stage:is(.p3,.p4) .ribbon section button{gap:4px}\n #stage:is(.p3,.p4) .ribbon section b{font-size:14px;-webkit-line-clamp:3}\n #stage:is(.p3,.p4) .ribbon section span{font-size:12px}\n #stage:is(.p3,.p4) .ribbon section button{padding:0}\n #stage.p6 .bookBtn{font-size:14px}\n}\n#stage:not(.p2) .ribbon .rail section[data-slots=\"3\"] button{width:31%;margin-left:1.16%}\n#stage.p0 .ribbon .rail section[data-slots=\"3\"]{height:clamp(84px,20cqw,125px)}\n#stage:is(.p3,.p4) .ribbon .rail section[data-slots=\"3\"] b{-webkit-line-clamp:2}\n#stage.p6 .ribbon .matches{bottom:auto;top:110%;max-height:210px}\n#stage.p6 .ribbon .matches button{max-width:min(245px,68cqw)}\n#stage.p1{min-height:0;background:radial-gradient(ellipse at 18% 0%,#43242d,transparent 60%),linear-gradient(130deg,#231621,#120e15)}\n#stage.p1 #back{display:none}\n#stage.p1 main{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:\"title book tools\" \"view view view\" \"rail rail rail\";align-items:center;padding:0 4% 14px;gap:0 12px}\n#stage.p1 .atlasTitle{grid-area:title;display:flex;align-items:center;gap:15px;margin:21px 0 18px;min-width:0}\n#stage.p1 .atlasTitle i{margin:0;font:15px KaiTi;letter-spacing:.12em;color:#ffebbb;background:#8e3127}\n.atlasTitle label{position:relative;min-width:0;font:clamp(26px,3.7cqw,48px)/1.22 STXingkai,KaiTi,serif;color:#fff0d1;letter-spacing:.06em}\n.atlasTitle label span{font:22px serif;color:var(--gold);padding-left:10px}\n.atlasTitle select{position:absolute;inset:0;height:100%;width:100%;opacity:0;font:17px KaiTi;cursor:pointer}\n.atlasTitle label:focus-within{outline:1px solid var(--gold);outline-offset:4px}\n#stage.p1 .bookBtn{position:static;grid-area:book;background:none;border:0;white-space:nowrap;padding:6px;color:#f2cd90}\n#stage.p1 .atlasTools{grid-area:tools;display:flex;align-items:center}\n.atlasTools button{border:1px solid var(--line);background:#22151e77;color:#ffe1ad;padding:5px 10px;height:35px;font:18px KaiTi;white-space:nowrap}\n.atlasTools button+button{border-left:none}\n.atlasTools .tagMode{margin-right:12px;border:1px solid #dfa962ad;border-radius:3px;background:linear-gradient(120deg,#813129,#57212a);padding:4px 14px;font:17px KaiTi;letter-spacing:.08em}\n.atlasTools .tagMode[aria-pressed=true]{color:#2f171c;background:#f1d6a3}\n.atlasTools .tagMode+button{border-left:1px solid var(--line)}\n.landmark[hidden]{display:none!important}\n@container(max-width:380px){.atlasTools .tagMode{margin-right:6px;padding:4px 8px}}\n.atlasTools .fitScale{min-width:66px;font:16px KaiTi}\n.atlasTools button:hover{background:#70332b;transform:none}\n#stage.p1 .folio{grid-area:view;display:grid;min-width:0;grid-template-columns:minmax(0,1fr)}\n.viewport{width:100%;position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none;cursor:grab;outline:1px solid #dbaf72;outline-offset:3px;box-shadow:0 8px 25px #1008107a}\n.viewport:active{cursor:grabbing}\n.paperArt,.paperArt img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;transform-origin:0 0}\n.viewport:after{content:\"\";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 20px #431a162b,inset 0 0 0 1px #ffde9e9e}\n.landmark{width:24px;height:24px;padding:0;position:absolute;translate:-50% -50%;transition:none}\n.landmark:before{content:'';width:9px;height:9px;border:1px solid #fff8cb;outline:2px solid #5a2c1e;position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:45deg;background:#f1c174;box-shadow:0 1px 6px 2px #2409136b;transition:scale .26s}\n.landmark span{position:absolute;display:block;white-space:nowrap;color:#fff3c9;font:600 clamp(13px,1.5cqw,19px)/1.2 KaiTi,serif;letter-spacing:.05em;padding:3px 10px;pointer-events:none;opacity:0;transition:opacity .22s;background:linear-gradient(90deg,transparent,#20111ded 14%,#20111deb 86%,transparent);text-shadow:0 1px 4px #170815}\n.landmark:hover span,.landmark:focus-visible span{opacity:1}\n.landmark.here:before,.landmark:hover:before,.landmark:focus-visible:before{scale:1.4;background:#c63c2c;outline:2px solid #82261a;box-shadow:0 0 0 4px #ffedbba6}\n.landmark.here span,.landmark:hover span,.landmark:focus-visible span{background:linear-gradient(90deg,transparent,#84231b 12% 88%,transparent);color:#fff7da}\n.landmark:hover,.landmark:focus-visible{z-index:4;transform:none;filter:none}\n.atlasLine{display:flex;align-items:center;justify-content:space-between;font:17px KaiTi;color:var(--gold);gap:15px;padding:13px 0 10px;border-bottom:1px solid var(--line);margin-bottom:14px}\n.atlasLine .locate,.atlasLine>span{color:#ffdea3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 0;min-width:0}\n.atlasLine details{position:relative}\n.atlasLine summary{list-style:none;white-space:nowrap;cursor:pointer;padding:6px 0}\n.atlasLine summary:after{content:'　⌃'}\n.atlasLine details[open] summary:after{content:'　⌄'}\n.gazette{position:absolute;right:0;bottom:110%;width:min(78cqw,460px);max-height:min(45cqw,325px);overflow:auto;background:#21151bf5;border:1px solid var(--line);box-shadow:0 12px 40px #130a15ad;z-index:5;display:grid;grid-template-columns:1fr 1fr;padding:10px;gap:2px}\n.gazette button{font:16px KaiTi;color:#ffeace;text-align:left;padding:9px 12px}\n.gazette button:hover,.gazette .currentSite{background:#863b2e85}\n#stage.p1 .ribbon{grid-area:rail;position:relative;inset:auto;min-width:0}\n#stage.p1 .ribbon .rail section{height:clamp(90px,10cqw,134px)}\n#stage.p1 .ribbon .rail section button{overflow:visible}\n#stage.p1 .ribbon section img{object-fit:cover}\n#stage.p1 .ribbon section b{padding:16px 2px 7px;font:clamp(14px,1.5cqw,19px) KaiTi;background:linear-gradient(transparent,#140b16ef);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n#stage.p1 .ribbon section .picked{outline:1px solid #ffd493;outline-offset:2px}\n#stage.p1 .ribbon .matches{max-height:min(270px,50cqw)}\n@container(min-width:740px){\n #stage.p1 .folio.vertical{grid-template-columns:minmax(0,1fr) 31%;gap:5%;align-items:center;max-width:1000px;width:100%;margin:auto}\n .vertical .atlasLine{display:block;align-self:stretch;margin:0 0 14px;border:none}\n .vertical details{display:block}\n .vertical summary{display:none}\n .vertical .gazette{position:static;width:auto;max-height:55cqw;grid-template-columns:1fr;background:none;box-shadow:none;border-inline:0;padding:6px 0}\n .vertical .gazette button{border-bottom:1px solid #d0a77c40}\n .vertical .locate,.vertical .atlasLine>span{display:block;max-width:100%;margin-bottom:12px}\n}\n@container(max-width:710px){\n #stage.p1 main{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:\"title book\" \"view view\" \"tools tools\" \"rail rail\";gap:0}\n #stage.p1 .atlasTitle{margin:16px 0;gap:10px}\n #stage.p1 .atlasTools{justify-content:center;margin-bottom:16px}\n #stage.p1 .bookBtn{font-size:15px}\n #stage.p1 .atlasTitle label{font-size:clamp(21px,5.6cqw,30px)}\n .atlasLine{font-size:15px;margin-bottom:10px}\n .landmark:before{width:7px;height:7px;outline-width:1px}\n .landmark span{font-size:13px;padding:2px 7px}\n .gazette{padding:5px;max-height:42cqw}\n .gazette button{font-size:14px;padding:7px 4px}\n}\n@container(max-width:440px){\n .landmark{width:18px;height:18px}\n\n .landmark:before{width:6px;height:6px}\n .atlasLine{font-size:14px;gap:7px}\n .atlasLine summary:after{content:'⌃'}\n}\n.landmark:not(.here):not(:hover):not(:focus-visible):before{scale:.68;background:#ffe4af}\n#stage.p1 .ribbon section img{filter:brightness(.8) saturate(.8);image-rendering:auto}\n#stage.p1 .ribbon section :is(.picked,:hover) img{filter:brightness(1)}\n#stage.p1 .ribbon .rail section button b{text-shadow:0 2px 3px black}\n#stage.p1 .viewport{contain:paint}\n@container(min-width:740px){\n #stage.p1 .folio.vertical{grid-template-columns:minmax(0,clamp(360px,45cqw,460px)) minmax(0,1fr);gap:6%;max-width:900px;align-items:start}\n #stage.p1 .vertical .atlasLine{padding:2cqw 0 0}\n #stage.p1 .vertical .gazette{max-height:470px;scrollbar-width:thin;scrollbar-color:#b38a59 transparent}\n #stage.p1 .vertical summary{display:block;font-size:20px;pointer-events:none;color:#ffe4bc}\n #stage.p1 .vertical summary:after{content:none}\n #stage.p1 .vertical .gazette button:before{content:'◇';padding-right:12px;color:var(--gold)}\n #stage.p1 .vertical .gazette button{padding:10px 4px}\n}\n@container(max-width:739px){\n #stage.p1 .vertical .viewport{max-width:445px;justify-self:center}\n}\n</style><div id=\"stage\"><svg style=\"display:none\" aria-hidden=\"true\"><defs>\n<symbol id=\"crest\" viewBox=\"0 0 48 48\"><circle cx=\"24\" cy=\"24\" r=\"22\"/><circle cx=\"24\" cy=\"24\" r=\"19.5\"/><path d=\"M8 21Q24 3 40 21L24 38Z\" fill=\"currentColor\" fill-opacity=\".16\"/><path d=\"M14 28Q24 20 34 28M16 15L24 38V12M32 15L24 38M21 40L38 19M27 40L10 19\"/><circle cx=\"24\" cy=\"20\" r=\"4\" fill=\"currentColor\"/></symbol>\n<symbol id=\"pin\" viewBox=\"0 0 24 24\"><path d=\"M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></symbol>\n<symbol id=\"map\" viewBox=\"0 0 24 24\"><path d=\"m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15\"/></symbol>\n<symbol id=\"switch\" viewBox=\"0 0 24 24\"><path d=\"M2 7h10m5 0h5M2 17h5m5 0h10\"/><circle cx=\"14.5\" cy=\"7\" r=\"2.5\"/><circle cx=\"9.5\" cy=\"17\" r=\"2.5\"/></symbol>\n<symbol id=\"write\" viewBox=\"0 0 24 24\"><path d=\"M2 22 16 8M5 19C2 10 13 3 22 2c-.5 3-2 6-4 9l-5 1 3 2c-4 4-8 5-11 5ZM13 21h9\"/></symbol>\n<symbol id=\"book\" viewBox=\"0 0 24 24\"><path d=\"M12 6C9 4 6 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2v15\"/></symbol>\n<symbol id=\"arrow\" viewBox=\"0 0 24 24\"><path d=\"m8 4 8 8-8 8\"/></symbol>\n<symbol id=\"x\" viewBox=\"0 0 24 24\"><path d=\"m5 5 14 14M5 19 19 5\"/></symbol>\n</defs></svg><div id=\"back\"></div><header><strong><svg><use href=\"#crest\"/></svg>幻想乡浮生</strong><nav></nav><button id=\"motion\" data-act=\"motion\">动效 开</button></header><main></main></div>"
+ const fit=document.createElement('style')
+ fit.textContent=`
+ #stage .viewer{position:fixed;z-index:20}
+ @media(min-width:951px){
+ #stage.p0{--landH:clamp(460px,calc(100dvh - 322px),56.28cqw)}
+ #stage.p0 #back img{object-fit:cover}
+ #stage.p0 article{margin-top:max(75px,calc(var(--landH) - 338px))}
+ #stage.p0 article p{max-width:55%;margin:5px 0}
+ #stage.p2 main::before,#stage.p2 .portraitFrame{width:min(90%,clamp(225px,calc((100dvh - 430px)*.68),450px))}
+ #stage.p2 main{gap:12px 3%}
+ #stage:not(.p0,.p1,.p2) main{height:clamp(630px,calc(100dvh - 120px),1000px)}
+ }
+ `
+ dom.append(fit)
+ const $=q=>dom.querySelector(q),main=$('main'),esc=escaped
+ const names=['总览','旅图','人物','你','手记','日历','势力','家宅','修行']
+ const keys=['overview','map','people','player','overview','calendar','factions','home','training']
+ const captions=['此刻详情','地点志','人物名册','个人档案','往日线索','节庆全历','往来名录','家宅账册','修行详情']
+ const btn=(k,t,cl='')=>'<button data-act="'+k+'" class="'+cl+'">'+esc(t)+'</button>'
+ const art=n=>hd.places[n]||picture(n)||hd.places['寺子屋']
+ const pic=n=>portraitPath(n)
+ const title=(a,b,c)=>'<small>'+esc(a)+'</small><h1>'+esc(b)+'<i>'+esc(c)+'</i></h1>'
+ const text=x=>'<p>'+esc(x||'暂无记录')+'</p>'
+ const row=(items,i,cls,fn=x=>x)=>'<div class="'+cls+'">'+items.map((v,k)=>btn('n'+k,fn(v,k),k===i?'chosen':'')).join('')+'</div>'
+ let tab=0,idx=0,seq=0,len=0,chosen='',type='',open=false
+ const cache=new Map()
+ function image(url,fn){
+  if(!url)return
+  if(!cache.has(url))cache.set(url,new Promise(resolve=>{const im=new Image();im.onload=()=>resolve(im.src);im.onerror=()=>{cache.delete(url);resolve('')};im.src=url}))
+  cache.get(url).then(src=>{if(src)fn(src)})
+ }
+ // 图片独立于页面布局，缩放以手指或鼠标所在的图像点为中心。
+const viewer=document.createElement('div')
+viewer.className='viewer'
+viewer.hidden=true
+viewer.setAttribute('role','dialog')
+viewer.setAttribute('aria-label','查看原画')
+viewer.innerHTML='<div class="canvas"><img alt="原画" draggable="false"></div><div class="lens"><button data-v="close">‹ 返回</button><button data-v="out" aria-label="缩小">−</button><output></output><button data-v="in" aria-label="放大">＋</button><button data-v="fit">全图</button><button data-v="real">原大</button></div>'
+$('#stage').append(viewer)
+const canvas=viewer.querySelector('.canvas'),large=canvas.querySelector('img'),points=new Map()
+let factor=1,dx=0,dy=0,base=1,distance=0,prior,viewerToken=0
+function layoutPhoto(){
+ if(viewer.hidden||!large.naturalWidth||!canvas.clientWidth)return
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ base=Math.min(w/large.naturalWidth,h/large.naturalHeight)
+ const iw=large.naturalWidth*factor*base,ih=large.naturalHeight*factor*base
+ const bound=(p,n)=>Math.sign(p)*Math.min(Math.abs(p),Math.max(0,n/2))
+ dx=bound(dx,iw-w);dy=bound(dy,ih-h)
+ large.style.width=iw+'px';large.style.height=ih+'px'
+ large.style.transform='translate3d('+((w-iw)/2+dx)+'px,'+((h-ih)/2+dy)+'px,0)'
+ viewer.querySelector('output').textContent=Math.round(factor*100)+'%'
+}
+new ResizeObserver(layoutPhoto).observe(canvas)
+function scaleTo(z,x=0,y=0){
+ const next=Math.min(Math.max(6,1/base),Math.max(1,z))
+ dx=x-(x-dx)*next/factor;dy=y-(y-dy)*next/factor
+ factor=next;layoutPhoto()
+}
+function inspectPhoto(url){
+ if(!url)return
+ const version=++viewerToken
+ prior=dom.activeElement
+ image(url,src=>{
+  if(version!==viewerToken)return
+  factor=1;dx=dy=0;points.clear()
+  viewer.hidden=false;weatherFX();main.inert=true;$('header').inert=true
+  large.onload=layoutPhoto;large.src=src;layoutPhoto()
+  viewer.querySelector('button').focus({preventScroll:true})
+ })
+}
+function endPhoto(){
+ ++viewerToken;points.clear();viewer.hidden=true;weatherFX();main.inert=false;$('header').inert=false;large.removeAttribute('src');prior?.focus({preventScroll:true})
+}
+const pos=e=>{const r=canvas.getBoundingClientRect();return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2]}
+canvas.onwheel=e=>{e.preventDefault();scaleTo(factor*Math.exp(-Math.sign(e.deltaY)*.19),...pos(e))}
+canvas.ondblclick=e=>scaleTo(factor>1.01?1:2.3,...pos(e))
+function span(){const [a,b]=points.values();return a&&b?Math.hypot(a[0]-b[0],a[1]-b[1]):0}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);points.set(e.pointerId,pos(e));distance=span()}
+canvas.onpointermove=e=>{
+ const a=points.get(e.pointerId)
+ if(!a)return
+ const b=pos(e);points.set(e.pointerId,b)
+ if(points.size===1){dx+=b[0]-a[0];dy+=b[1]-a[1];layoutPhoto()}
+ else if(points.size===2){const [p,q]=points.values(),r=span();if(distance>1)scaleTo(factor*r/distance,(p[0]+q[0])/2,(p[1]+q[1])/2);distance=r}
+}
+canvas.onlostpointercapture=e=>points.delete(e.pointerId)
+viewer.onclick=e=>{
+ const v=e.target.dataset.v
+ if(v==='close')return endPhoto()
+ if(v)scaleTo(v==='fit'?1:v==='real'?1/base:v==='in'?factor*1.35:factor/1.35)
+}
+dom.addEventListener('keydown',e=>{if(!viewer.hidden&&e.key==='Escape'){e.stopPropagation();endPhoto()}})
+
+
+ // 坐标始终使用绘卷原始像素。题签可以避让，落点不动。
+const scrollName=i=>i?maps[i][0].replace(/ 01$/,''):'幻想乡全境'
+function chartLocation(){
+ const pieces=String(sample.location||'').split(/[·・｜]/).map(x=>x.trim()).reverse()
+ return [sample.location,...pieces,sample.region].find(x=>maps.some(m=>Object.hasOwn(m[4],x)))||sample.location
+}
+const chart={id:-1,z:1,x:.5,y:.5,clean:false}
+let chartWatch=null
+function chartPage(){
+ const [_,code,w,h,sites]=maps[idx]
+ const list=Object.keys(sites)
+ const current=chartLocation()
+ const pins=list.map((name,i)=>'<button class="landmark'+(name===current?' here':'')+'" aria-label="'+esc(name)+'" data-act="pin'+i+'"><span>'+esc(name)+'</span></button>').join('')
+ const seal='<i>旅图</i>'
+ const menu='<div class="atlasTitle">'+seal+'<label>'+esc(scrollName(idx))+'<span>⌄</span><select aria-label="切换绘卷">'+maps.map((m,i)=>'<option value="'+i+'" '+(idx===i?'selected':'')+'>'+esc(scrollName(i))+'</option>').join('')+'</select></label></div>'
+ const tools='<div class="atlasTools">'+btn('tags','净图','tagMode')+btn('less','−')+btn('fit','全图','fitScale')+btn('plus','＋')+'</div>'
+ const places='<div class="gazette">'+list.map((n,i)=>btn('pin'+i,n,n===current?'currentSite':'')).join('')+'</div>'
+ const now=maps.findIndex(m=>Object.hasOwn(m[4],current))
+ const line='<div class="atlasLine">'+(now<0?'<span>◇ '+esc(sample.location)+'</span>':btn('locate','◆ 此刻 · '+current,'locate'))+'<details><summary>本卷地点　'+list.length+' 处</summary>'+places+'</details></div>'
+ return menu+'<div class="folio'+(w<h?' vertical':'')+'"><div class="viewport" style="aspect-ratio:'+w+'/'+h+'" tabindex="0" aria-label="旅图，可滚轮缩放、拖动查看"><div class="paperArt"><img draggable="false" alt="'+esc(scrollName(idx))+'" data-image="'+hd.maps[code]+'"></div>'+pins+'</div>'+line+'</div>'+tools+ribbonMarkup()
+}
+function mountChart(){
+ const [_,code,w,h,sites]=maps[idx],pairs=Object.entries(sites)
+ const box=$('.viewport'),paper=$('.paperArt'),marks=[...box.querySelectorAll('.landmark')]
+ const current=chartLocation()
+ const mode=$('.tagMode'),scale=$('.fitScale')
+ if(chart.id!==idx)Object.assign(chart,{id:idx,z:1,x:.5,y:.5})
+ $('select').onchange=e=>{idx=e.target.selectedIndex;draw()}
+ const clamp=(n,l,r)=>Math.max(l,Math.min(n,r))
+
+ const directory=$('.atlasLine details')
+ let expanded=false
+ function layout(){
+  const side=w<h&&host.clientWidth>=740
+  if(side!==expanded){directory.open=side;expanded=side;directory.querySelector('summary').tabIndex=side?-1:0}
+  const W=box.clientWidth,H=box.clientHeight,z=chart.z
+  if(!W||!H)return
+  box.style.touchAction=z===1?'pan-y':'none'
+  const half=.5/z
+  chart.x=clamp(chart.x,half,1-half);chart.y=clamp(chart.y,half,1-half)
+  const l=W*(.5-chart.x*z),t=H*(.5-chart.y*z)
+  paper.style.transform='translate('+l+'px,'+t+'px) scale('+z+')'
+  scale.textContent=z===1?'全图':Math.round(z*100)+'%'
+  scale.title='恢复全图';scale.setAttribute('aria-label','恢复全图')
+  mode.textContent=chart.clean?'退出净图':'净图'
+  mode.title=chart.clean?'恢复图钉':'隐藏所有图钉，欣赏原画'
+  mode.setAttribute('aria-pressed',String(chart.clean))
+  mode.setAttribute('aria-label',mode.textContent)
+  for(const [i,el] of marks.entries()){
+   const [px,py]=pairs[i][1],x=l+px/w*W*z,y=t+py/h*H*z
+   el.hidden=chart.clean||x<0||y<0||x>W||y>H
+   if(el.hidden)continue
+   el.style.left=x+'px';el.style.top=y+'px'
+   const label=el.firstChild,tw=label.offsetWidth,th=label.offsetHeight
+   label.style.left=clamp(x-tw/2,3,W-tw-3)-x+el.offsetWidth/2+'px'
+   label.style.top=el.offsetHeight/2+(y>=th+13?-th-10:10)+'px'
+  }
+ }
+ let raf=0
+ function request(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(box.isConnected)layout()})}
+ function zoom(z,x=.5,y=.5){
+  const after=clamp(z,1,6)
+  chart.x+=(x-.5)*(1/chart.z-1/after);chart.y+=(y-.5)*(1/chart.z-1/after)
+  chart.z=after;request()
+ }
+ function point(e){const r=box.getBoundingClientRect();return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]}
+ const pts=new Map()
+ let moved=false,block=false
+ box.onpointerdown=e=>{
+  if(e.button!==0)return
+  if(!pts.size){block=false;moved=false}
+  pts.set(e.pointerId,[e.clientX,e.clientY])
+ }
+ box.onpointermove=e=>{
+  const a=pts.get(e.pointerId)
+  if(!a)return
+  const dx=e.clientX-a[0],dy=e.clientY-a[1]
+  if(!moved&&Math.hypot(dx,dy)<4)return
+  moved=block=true
+  box.setPointerCapture(e.pointerId)
+  if(pts.size===2){
+   const b=[...pts.entries()].find(([id])=>id!==e.pointerId)[1]
+   const d=Math.hypot(a[0]-b[0],a[1]-b[1])
+   if(d>1)zoom(chart.z*Math.hypot(e.clientX-b[0],e.clientY-b[1])/d,...point({clientX:(e.clientX+b[0])/2,clientY:(e.clientY+b[1])/2}))
+  }else{
+   chart.x-=dx/box.clientWidth/chart.z;chart.y-=dy/box.clientHeight/chart.z;request()
+  }
+  pts.set(e.pointerId,[e.clientX,e.clientY])
+ }
+ box.onpointerup=box.onpointercancel=e=>pts.delete(e.pointerId)
+ box.onpointerleave=e=>{if(!box.hasPointerCapture(e.pointerId))pts.delete(e.pointerId)}
+ box.addEventListener('click',e=>{if(block&&e.detail){e.stopPropagation();block=false}},true)
+ box.addEventListener('wheel',e=>{
+  if(e.ctrlKey||!e.deltaY)return
+  if(chart.z===1&&e.deltaY>0)return
+  e.preventDefault();zoom(chart.z*Math.exp(-Math.sign(e.deltaY)*.2),...point(e))
+ },{passive:false})
+ box.ondblclick=e=>{if(!e.target.closest('button'))zoom(chart.z>1?1:2.3,...point(e))}
+ box.onkeydown=e=>{
+  if(e.key==='+'||e.key==='=')zoom(chart.z*1.4)
+  if(e.key==='-')zoom(chart.z/1.4)
+  if(e.key==='0')zoom(1)
+ }
+ const control=$('.atlasTools')
+ for(const [action,title] of [['plus','放大地图'],['less','缩小地图'],['fit','恢复全图'],['tags','净图']]){
+  const b=control.querySelector('[data-act='+action+']')
+  b.setAttribute('aria-label',title)
+ }
+
+ control.onclick=e=>{
+  const op=e.target.dataset.act
+  if(!op)return
+  e.stopPropagation()
+  if(op==='tags'){chart.clean=!chart.clean;layout()}
+  else zoom(op==='fit'?1:chart.z*(op==='plus'?1.45:1/1.45))
+ }
+ $('.locate')?.addEventListener('click',e=>{
+  e.stopPropagation()
+  const next=Object.hasOwn(sites,current)?idx:maps.findIndex(m=>Object.hasOwn(m[4],current))
+  if(next<0)return
+  const [,,width,height,points]=maps[next]
+  Object.assign(chart,{id:next,z:2.3,x:points[current][0]/width,y:points[current][1]/height})
+  if(idx===next)layout()
+  else{idx=next;draw()}
+ })
+ chartWatch=new ResizeObserver(request);chartWatch.observe(box)
+ layout()
+}
+
+ let photoUrl,portraitUrl
+ function bg(url){
+  photoUrl=url
+  const token=++seq,b=$('#back')
+  if(b.querySelector('img:last-of-type')?.dataset.url===url)return
+  image(url,src=>{
+   if(token!==seq)return
+   const im=new Image();im.src=src;im.dataset.url=url;im.alt=''
+   im.decode().then(()=>{
+    if(token!==seq)return
+    b.append(im)
+    const done=()=>{while(im.previousElementSibling?.tagName==='IMG')im.previousElementSibling.remove()}
+    if(im.previousElementSibling?.tagName!=='IMG'||!motion||reduced.matches)return done()
+    im.animate([{opacity:0},{opacity:1}],{duration:850,easing:'ease-out'}).onfinish=done
+   }).catch(()=>{})
+  })
+ }
+ const data=()=>[
+  [...new Set([sample.location,...sample.visited.slice().reverse(),...Object.keys(hd.places)])],
+  maps.map((_,i)=>scrollName(i)),[...new Set([...sample.current,...sample.known,...portraitNames])],
+  [...new Set([...sample.stock.map(x=>x.name),...sample.items])],
+  [...sample.promises,...sample.clues,...sample.worldNotes,...sample.visits,...sample.activity.约定],
+  Array.from({length:10},(_,i)=>String(i+1)),
+  factions.map(x=>x[0]),['木瓦小屋','和式小宅','庭院住宅','二层宅邸','临溪庭院大宅'],[...lifeSkills.map(x=>x[0]),'弹幕','符卡','体格']
+ ][tab]
+ function area(name){
+  const parts=String(name).split(/[·・｜]/).map(x=>x.trim())
+  return [...parts.reverse(),sample.region].find(n=>hd.places[n]||picture(n))||'寺子屋'
+ }
+ let ribbon=null
+const shelfKinds={
+ 0:['足迹与风景','搜地点'],1:['山水绘卷','搜绘卷或地点'],2:['人物与相识','搜名字或简称'],3:['物品与寄存','搜物品或去处'],
+ 4:['往日留痕','搜人名或旧事'],6:['势力绘卷','搜势力或人物']
+}
+function mountRibbon(list){
+ const wrap=$('.ribbon'),lane=wrap.querySelector('section'),count=list.length
+ const kind=tab, key=kind+JSON.stringify(list)
+ if(ribbon?.wrap===wrap&&ribbon.key===key){ribbon.sync();return}
+ ribbon?.destroy()
+ const range=wrap.querySelector('input[type=range]'),readout=wrap.querySelector('output')
+ const input=wrap.querySelector('input[type=search]'),matches=wrap.querySelector('.matches')
+ const mod=i=>(i%count+count)%count
+ const capacity=()=>kind===6?7:kind!==2&&lane.clientWidth<460?3:5
+ let slots=capacity(),edge=Math.ceil(slots/2)
+ lane.dataset.slots=slots
+ const titleFor=n=>kind===2?portraits[n]?.title||n:n
+ const names=list.map((n,i)=>{
+  const extra=kind===1?Object.keys(maps[i][4]):kind===2?[...(personNames[n]||[])]:
+   kind===3?sample.stock.filter(x=>x.name===n).map(x=>x.location):
+   kind===6?[factionDirectory[n]?.people]:kind===0?[area(n)]:[]
+  return [n,...extra].map(personKey)
+ })
+ let position=idx,goal=idx,frame=0,timer=0,drag=null,blocked=false,shown=-1
+ const visible=new Map()
+ const alive=()=>tab===kind&&wrap.isConnected&&!open
+ range.max=count-1
+ if(count<2)wrap.querySelectorAll("button,input").forEach(el=>el.disabled=true)
+ function thumb(i){
+  const n=list[i],el=document.createElement('button')
+  const url=kind===1?hd.maps[maps[i][1]]:kind===2?portraitPath(n):kind===0?picture(area(n))||art(area(n)):kind===6?factionPicture(n)||book.vistas[n]:''
+  el.dataset.index=i;el.dataset.act='n'+i;el.title=titleFor(n);el.tabIndex=-1
+  const label=document.createElement('b')
+  label.textContent=kind===1?([30,31,32,33].includes(i)?n.split(' · ').at(-1):n.split(' · ')[0]):kind===0?n.split('·').at(-1):kind===4?n.split('｜')[0]:n
+  if(kind===4&&/^介入-/.test(n))label.textContent=n.split('｜')[1]||'约定'
+  if(url){
+   const im=new Image();im.alt='';im.draggable=false
+   el.append(im)
+   const load=()=>image(url,src=>{if(im.isConnected)im.src=src})
+   if(kind===1)setTimeout(()=>{if(im.isConnected)load()},120)
+   else image(url,src=>{im.src=src})
+  }else if(kind===3||kind===4){
+   const mark=document.createElement('span'),note=kind===4
+   if(note){
+    const rows=n.split('｜')
+    mark.textContent=rows.length>1?(rows[/^介入-/.test(n)&&rows.length>2?2:1]).slice(0,24):'第 '+(i+1)+' 则'
+   }else{
+    const items=sample.stock.filter(x=>x.name===n)
+    const qty=items.reduce((a,x)=>a+x.quantity,0)
+    mark.textContent=items.length?(items[0].location.split(/[：:]/)[0]+' × '+qty):'随身'
+   }
+   el.append(mark)
+  }else{
+   const monogram=document.createElement('i');monogram.textContent=n.slice(0,1);el.append(monogram)
+  }
+  el.append(label);lane.append(el);return el
+ }
+
+ function paint(x){
+  position=x
+  const middle=Math.round(x),active=mod(middle)
+  if(shown!==middle){
+   shown=middle
+   for(const [k,el] of visible)if(Math.abs(k-middle)>edge){el.remove();visible.delete(k)}
+   for(let k=middle-edge;k<=middle+edge;k++){
+    if(count<=slots&&(k<middle-Math.floor(count/2)||k>=middle+Math.ceil(count/2))){visible.get(k)?.remove();visible.delete(k);continue}
+    if(!visible.has(k))visible.set(k,thumb(mod(k)))
+    const el=visible.get(k)
+    el.classList.toggle('picked',k===middle);el.setAttribute('aria-pressed',String(k===middle))
+    el.tabIndex=k===middle?0:-1
+   }
+   readout.textContent=(active+1)+' / '+count
+   range.value=active;range.setAttribute('aria-valuetext',list[active])
+  }
+  for(const [k,el] of visible)el.style.left=(50+(k-x-.5)*100/slots)+'%'
+ }
+ function stop(){clearTimeout(timer);cancelAnimationFrame(frame);frame=0}
+ function commit(){
+  if(!alive())return
+  const target=mod(Math.round(position))
+  if(idx!==target){idx=target;draw()}
+ }
+ function glide(to,finish=true){
+  cancelAnimationFrame(frame)
+  goal=to
+  const from=position,start=performance.now(),delta=to-from
+  const duration=motion&&!reduced.matches&&Math.abs(delta)>.001?Math.min(440,220+50*Math.abs(delta)):0
+  function tick(now){
+   if(!alive())return
+   const t=duration?Math.max(0,Math.min(1,(now-start)/duration)):1
+   paint(from+delta*(1-(1-t)**3))
+   if(t<1)frame=requestAnimationFrame(tick)
+   else{frame=0;if(finish)commit()}
+  }
+  tick(start)
+ }
+ function jump(i){
+  stop()
+  const delta=mod(i-mod(Math.round(position))+Math.floor(count/2))-Math.floor(count/2)
+  if(Math.abs(delta)>5){goal=i;paint(i);commit()}
+  else glide(Math.round(position)+delta)
+ }
+ function step(by){stop();glide(Math.round(goal)+by)}
+ lane.onpointerdown=e=>{
+  if(e.button!==0||drag)return
+  stop();blocked=false
+  drag={x:e.clientX,y:e.clientY,at:position,id:e.pointerId,moved:false}
+ }
+ lane.onpointermove=e=>{
+  if(drag?.id!==e.pointerId)return
+  const dx=e.clientX-drag.x
+  if(!drag.moved){
+   if(Math.abs(dx)<6)return
+   if(Math.abs(e.clientY-drag.y)>Math.abs(dx)){drag=null;return}
+   lane.setPointerCapture(e.pointerId);drag.moved=true;blocked=true
+  }
+  paint(drag.at-dx*slots/lane.clientWidth)
+ }
+ function release(e){
+  if(drag?.id!==e.pointerId)return
+  const moved=drag.moved;drag=null
+  if(moved||e.type==='pointercancel')glide(Math.round(position))
+ }
+ lane.onpointerup=lane.onpointercancel=release
+ lane.onlostpointercapture=e=>{if(e.target===lane)release(e)}
+ lane.onpointerleave=e=>{if(drag&&!drag.moved)release(e)}
+ lane.addEventListener('wheel',e=>{
+  if(e.ctrlKey||drag)return
+  const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY
+  if(!d)return
+  e.preventDefault();stop()
+  const increment=d*(e.deltaMode?32:1)/100
+  glide(goal+Math.max(-3,Math.min(3,increment)),false)
+  timer=setTimeout(()=>glide(Math.round(goal)),155)
+ },{passive:false})
+ lane.onkeydown=e=>{
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+ }
+ range.oninput=()=>{stop();goal=Number(range.value);paint(goal)}
+ range.onchange=()=>{stop();commit()}
+ function hide(){matches.hidden=true;input.value=''}
+ function search(){
+  const term=personKey(input.value)
+  if(!term)return hide()
+  const ids=names.map((labels,i)=>({i,rank:labels.includes(term)?0:labels.some(x=>x.startsWith(term))?1:labels.some(x=>x.includes(term))?2:3})).filter(x=>x.rank<3).sort((a,b)=>a.rank-b.rank).slice(0,6)
+  matches.innerHTML=ids.map(({i})=>'<button data-result="'+i+'">'+esc(titleFor(list[i]))+'</button>').join('')||'<span>未找到匹配项</span>'
+  matches.hidden=false
+ }
+ input.oninput=search
+ input.onkeydown=e=>{
+  if(e.isComposing)return
+  if(e.key==='Escape')hide()
+  if(e.key==='Enter'){e.preventDefault();matches.querySelector('button')?.click()}
+ }
+ wrap.addEventListener('focusout',e=>{if(!wrap.querySelector('.lookup').contains(e.relatedTarget))hide()})
+ wrap.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  e.stopPropagation()
+  if(b.dataset.result!==undefined){jump(+b.dataset.result);hide();input.blur();return}
+  if(b.dataset.index!==undefined){
+   if(!blocked||e.detail===0)jump(+b.dataset.index)
+   blocked=false
+  }else step(b.dataset.act==='next'?1:-1)
+ })
+ paint(idx)
+ const sizeWatch=new ResizeObserver(()=>{
+  if(slots===capacity()||!alive())return
+  slots=capacity();edge=Math.ceil(slots/2);lane.dataset.slots=slots
+  shown=-1;paint(position)
+ })
+ sizeWatch.observe(lane)
+ ribbon={key,wrap,destroy(){sizeWatch.disconnect();stop()},sync(){if(mod(Math.round(position))!==idx){stop();paint(goal=idx)}}}
+}
+function ribbonMarkup(){
+ if(!len)return ''
+ const [label,hint]=shelfKinds[tab]
+ return '<footer class="ribbon"><div class="rule"><span>◆　'+label+'</span><div class="lookup"><input type="search" placeholder="'+hint+'" aria-label="'+hint+'" ><div class="matches" hidden></div></div><output></output></div><div class="rail">'+btn('prev','〈')+'<section aria-label="拖动或滚轮选择条目"></section>'+btn('next','〉')+'</div><input type="range" min="0" step="1" aria-label="快速翻阅条目"></footer>'
+}
+
+
+// fs-sky-v1 · 只看已存天气，不从地点推定当前天气
+function fsAtmosphere(value){
+ const actual=String(value||'').split(/预报|预计|可能|或许|也许|明天|将要|即将|将有|恐怕|快要/)[0]
+   .replace(/(?:没有|无|未见|不再|未下|没下|并未|不下)(?:降|大|小)?[雨雪雾]/g,'')
+   .replace(/(?:大|细|小|暴)?(?:雨|雪)(?:已经|刚刚|刚|已)?(?:停|过|后|歇|止|霁)|雾(?:已|渐)?(?:散|退)/g,'');
+ const sky=actual.split(/转为|转成|渐转|转|放晴后/).at(-1);
+ if(/花瓣|花雨|落樱|樱吹雪|桃花雪/.test(sky))return 'petal';
+ if(/光雨|星雨|流星|光屑|光尘|孢子|萤光|发光花粉|金色花粉|光点/.test(sky))return 'glow';
+ if(/暴雪|飘雪|小雪|大雪|风雪|细雪|降雪|雪花|飞雪|中雪|冰晶|下雪/.test(sky)||sky.trim()==='雪')return 'snow';
+ if(/暴雨|大雨|倾盆|雷雨|雷阵雨|骤雨|瓢泼/.test(sky))return 'pour';
+ if(/雨|细霖/.test(sky)&&!/雨停|雨后|雨过|雨歇|雨霁|雨云|欲雨|雨水残留|将雨/.test(sky))return 'rain';
+ if(/雾|岚气|烟霭|云海|霜气/.test(sky))return 'mist';
+ if(/晴|日照|阳光|晨曦|暖阳|夕照/.test(sky))return 'sun';
+ return '';
+}
+function fsMountWeather(dom){
+ const rules=document.createElement('style');
+ rules.textContent=".fs-sky{position:absolute;inset:0;pointer-events:none!important;overflow:hidden;contain:strict;container-type:size;z-index:1;opacity:.85;transition:opacity .8s;mask-image:linear-gradient(transparent,black 19%,black 76%,transparent)}\n.fs-sky[data-sky=\"\"]{opacity:0}\n.fs-sky.fs-faint{opacity:.36;mask-image:linear-gradient(90deg,#000,transparent 42%,transparent 58%,#000)}\n.fs-sky[data-sky]:not([data-sky=\"\"]){animation:fs-arrive 1.15s ease-out}\n#detail>.fs-sky{position:fixed;z-index:-1}\n.fs-sky i{all:unset;position:absolute;display:block;pointer-events:none;top:-36px;width:var(--size);height:var(--size);border-radius:50%;background:#fffae7;animation:fs-flake linear infinite;opacity:var(--fade)}\n.fs-sky:is([data-sky=rain],[data-sky=pour]){background:linear-gradient(#26456547,#48698814 55%,#29395323)}\n.fs-sky[data-sky=pour]{background:linear-gradient(#0c1d3c99,#3a496345)}\n#back>img{transition:filter 1.2s ease}\n#back:has(>.fs-sky:is([data-sky=rain],[data-sky=pour],[data-sky=snow]))>img{filter:saturate(.7) brightness(.88)}\n.fs-sky:is([data-sky=rain],[data-sky=pour]) i{width:1.15px;background:linear-gradient(transparent,#def4ffec);animation-name:fs-drop}\n.fs-sky[data-sky=pour] i{height:calc(var(--size)*1.5)}\n.fs-sky[data-sky=snow]{background:linear-gradient(140deg,#a6bace38,transparent)}\n.fs-sky[data-sky=petal] i{background:#ffd2df;width:calc(var(--size)*2);height:calc(var(--size)*1.45);border-radius:100% 5% 80% 15%}\n.fs-sky[data-sky=glow] i{background:#ffedb6;box-shadow:0 0 7px 2px #ffce6a99;animation-name:fs-mote}\n.fs-sky[data-sky=mist]::before,.fs-sky[data-sky=mist]::after,.fs-sky[data-sky=sun]::before{content:\"\";position:absolute;inset:-8%;background:radial-gradient(ellipse at 20% 54%,#e4eafa59,transparent 45%),radial-gradient(ellipse at 88% 41%,#ebf6ff40,transparent 35%);animation:fs-breeze 17s ease-in-out infinite alternate}\n.fs-sky[data-sky=mist]::after{inset:25% -10% -15%;animation-duration:25s;animation-direction:alternate-reverse}\n.fs-sky[data-sky=sun]::before{background:linear-gradient(124deg,transparent 45%,#ffdb8b08 50%,#ffedb125 56%,transparent 62%,#ffe19718 69%,transparent 75%);animation-duration:13s}\n@keyframes fs-arrive{from{opacity:0}}\n@keyframes fs-drop{from{transform:translate3d(4cqh,0,0) rotate(8deg)}to{transform:translate3d(-11cqh,calc(100cqh + 60px),0) rotate(8deg)}}\n@keyframes fs-flake{0%{transform:translate3d(0,0,0)}48%{transform:translate3d(var(--drift),52cqh,0) rotate(205deg)}100%{transform:translate3d(-15px,calc(100cqh + 55px),0) rotate(430deg)}}\n@keyframes fs-mote{0%{transform:translate3d(0,95cqh,0);opacity:0}36%,65%{opacity:var(--fade)}100%{transform:translate3d(var(--drift),16cqh,0);opacity:0}}\n@keyframes fs-breeze{from{transform:translate3d(-6%,1%,0);opacity:.6}to{transform:translate3d(6%,-2%,0);opacity:1}}\n@media(prefers-reduced-motion:reduce){.fs-sky{display:none!important}#back>img{transition:none}}";
+ dom.append(rules);
+ document.head.append(rules.cloneNode(true));
+ function layer(host){
+   const el=document.createElement('div');
+   el.className='fs-sky';el.setAttribute('aria-hidden','true');
+   host.prepend(el);
+   return el;
+ }
+ const vista=layer(dom.getElementById('back')), page=layer(byId('scenery')), pane=layer(dialog);
+ const drawLayer=(el,kind,dim)=>{
+   el.classList.toggle('fs-faint',dim);
+   if(el.dataset.sky===kind)return;
+   el.dataset.sky=kind;
+   const count=({rain:34,pour:62,snow:31,glow:19,petal:14})[kind]||0;
+   const set=document.createDocumentFragment();
+   for(let i=0;i<count;i++){
+     const p=document.createElement('i');
+     const u=(Math.sin((i+1)*433.77)+1)/2;
+     const rain=kind==='rain'||kind==='pour';
+     const interval=rain?(kind==='rain'?1.65:1.13)+u*.83:kind==='glow'?14+u*9:9+u*8;
+     p.style.cssText='left:'+((i*61.803+9)%104)+'%;animation-duration:'+interval+'s;animation-delay:-'+(interval*((i*.3719+u*.6)%1))+'s;--fade:'+(rain?.32+u*.33:.46+u*.43)+';--size:'+(rain?10+u*19:2+u*3)+'px;--drift:'+(-34+u*88)+'px';
+     set.append(p);
+   }
+   el.replaceChildren(set);
+ };
+ let active='',muted=false;
+ function detailSky(){
+   const d=log.at(-1);
+   const away=d?.type==='place'&&!(sample.location===d.name||String(sample.location).startsWith(d.name+'·'));
+   drawLayer(pane,dialog.open&&!away&&d?.type!=='map'?active:'',true);
+   drawLayer(page,!open||dialog.open||tab===1?'':active,true);
+ }
+ function update(){
+   const current=tab===0?idx===0:tab===2?sample.current.includes(data()[idx]):![1,6,7].includes(tab);
+   muted=!motion||reduced.matches||document.hidden;
+   active=muted?'':fsAtmosphere(sample.weather);
+   const inside=/室内|卧室|书房|客房|屋内|店内|厨房|馆内|浴室|大图书馆|寝室|教室|地下室/.test(sample.location);
+   drawLayer(vista,current&&!open&&viewer.hidden?active:'',inside||tab!==0);
+   detailSky();
+   const toggle=dom.getElementById('motion');
+   toggle.disabled=reduced.matches;
+   toggle.textContent=reduced.matches?'动效已减弱':motion?'动效 开':'动效 关';
+ }
+ dialog.addEventListener('close',update);dialog.addEventListener('toggle',update);
+ reduced.addEventListener('change',update);
+ document.addEventListener('visibilitychange',update);
+
+ return update;
+}
+ const weatherFX=fsMountWeather(dom);
+ function draw(){
+  if(!sample.activity)return
+  const a=data();len=a.length
+  if(idx>=len||idx<0)idx=0
+  const n=a[idx]||'',s=sample,t=title
+  let html='',photo=art(area(s.location))
+  chosen=n;type=''
+  $('#stage').className='p'+tab+(motion&&!reduced.matches?'':' still')
+  $('nav').innerHTML=names.map((x,k)=>btn('p'+k,x,tab===k?'on':'')).join('')
+  if(tab===0){
+   const loc=area(n)
+   photo=art(loc);chosen=loc;type='place'
+   const tip=s.activity.约定.at(-1)?.split('｜').at(-1)
+   html='<div class="time">'+esc([s.location,storyClock(s.time).time,s.weather].join('　·　'))+'</div>'+(tip?btn('memo',tip,'slip'):'')+
+    '<article>'+t('第 '+s.day+' 天',n.split('·').at(-1),idx?'预览':'此刻')+text(idx?n:s.goal)+'<aside>'+btn('view','看全图','see')+btn('p1','旅图')+btn('detail','地点详情','red')+'</aside></article>'+ribbonMarkup()
+  }else if(tab===1){
+   photo=hd.maps[maps[idx][1]]
+   html=chartPage()
+  }else if(tab===2){
+   type='person'
+   const contact=s.contacts[n]||{}
+   const where=s.current.includes(n)?area(s.location):placesForPerson(n).find(x=>hd.places[x]&&x!=='幻想乡总图')
+   photo=art(where||'铃奈庵')
+   html=(pic(n)?'<button class="portraitFrame" data-act="portrait" aria-label="查看完整画像"><img class="portrait" alt="'+esc(n)+'" data-image="'+esc(pic(n))+'"></button>':'')+'<div class="bio">'+t(s.current.includes(n)?'此刻在场':s.known.includes(n)?'已结识':'图鉴',portraits[n]?.title||n,'小传')+text(s.peopleNow[n]||s.acquaintanceLabels[n]||placesForPerson(n).slice(0,3).join(' · '))+'<p>'+([['好感',contact.affinity],['信任',contact.trust]].filter(x=>x[1]!=null).map(([k,v])=>'<span>'+k+'<b>'+esc(v)+'</b></span>').join('')||'暂无记录')+'</p>'+btn('detail','翻阅小传','red')+'</div>'+ribbonMarkup()
+  }else if(tab===3||tab===4){
+   photo=art(tab===3?'铃奈庵':'人间之里河埠')
+   const stock=s.stock.filter(x=>x.name===n)
+   type=tab===3&&n?'item':''
+   html='<div class="carry">'+t(tab===3?s.title+' · '+s.cash+' 円':'手记 · 第 '+s.day+' 天',tab===3?n||'行囊为空':'往日留痕',tab===3?'行囊':'手记')+text(tab===3?stock.map(x=>x.location+' × '+x.quantity).join(' · ')||s.itemFacts[n]?.use:n)+(type?btn('detail','物品详情','red'):'')+'</div>'+ribbonMarkup()
+  }else if(tab===5){
+   photo=art('西行妖')
+   const date=s.factionDate||'',md=date.slice(5,8)+n.padStart(2,'0')
+   html='<div class="season">'+t(date?formatStoryDate(date):'岁时',Number(date.slice(5,7))+'月'+n+'日',date.endsWith('-'+md)?'今日':'历日')+text(festivalCatalog.filter(x=>x.start<=md&&x.end>=md).map(x=>x.name+' · '+x.place).join('　')||'当日未列节庆')+btn('book','查看节历与约定','red')+'</div>'+row(a,idx,'moon').replaceAll(/>(\d+)<\/button>/g,(_,d)=>'><b></b>'+d+'</button>')
+  }else if(tab===6){
+   type='faction';photo=book.vistas[n]||factionPicture(n)||photo
+   html='<div class="envoy">'+t('声望　'+signed(factionScore(n)),n,'往来')+text(factionDirectory[n]?.people)+btn('detail','查看待遇','red')+'</div>'+ribbonMarkup()
+  }else if(tab===7){
+   photo=villageViews[idx]
+   html='<div class="houseInfo">'+t(s.home?.name||'村东营建图册',n,s.village?.phase===idx+1?'现居':'预览')+text(s.village?.phase===idx+1?s.home.state+' · '+s.home.features.join('、'):'第 '+(idx+1)+' 期格局预览')+btn('room','查看房屋布局','red')+'</div>'+row(a,idx,'stages').replace(/>([^<>]+)<\/button>/g,(_,x)=>'<TEMP>'+x+'</button>').replaceAll('<TEMP>','><b>◇</b>')
+  }else{
+   photo=art('华扇的修行所')
+   type=idx<lifeSkills.length?'life-skill':''
+   const rec=type?{stage:lifeSkills[idx][1],outcome:lifeSkills[idx][2]}:null
+   const info=rec?[rec.stage,rec.outcome||rec.description||rec.scope].join(' · '):n==='符卡'?Object.keys(s.spells).join('、'):'查看当前等级与成长记录'
+   html='<div class="practice">'+t('修行录',n,'研习')+text(info)+btn(type?'detail':'book','翻阅记录','red')+'</div><div class="wheel"><em>道</em>'+a.map((x,k)=>btn('n'+k,x,k===idx?'chosen':'').replace('<button','<button style="left:'+(50+46*Math.sin(k*Math.PI/4))+'%;top:'+(50-46*Math.cos(k*Math.PI/4))+'%"')).join('')+'</div>'
+  }
+  portraitUrl=tab===2?pic(n):null
+  chartWatch?.disconnect();chartWatch=null
+  if(tab!==1)bg(photo);else seq++
+  weatherFX()
+  const next=document.createElement('div')
+  next.innerHTML=html+btn('book',captions[tab],'bookBtn')
+  if(main.dataset.active===String(tab)){
+   for(const selector of ['.time','.slip','.bookBtn','.wheel','.stages','.flags','.moon','footer']){
+    if(shelfKinds[tab]&&selector==='footer')continue
+    const last=main.querySelector(selector),fresh=next.querySelector(selector)
+    if(!last||!fresh||last.textContent!==fresh.textContent)continue
+    const prev=[...last.querySelectorAll('button')],curr=[...fresh.querySelectorAll('button')]
+    if(prev.length!==curr.length||prev.some((b,i)=>b.dataset.act!==curr[i].dataset.act))continue
+    prev.forEach((b,i)=>b.className=curr[i].className)
+    fresh.replaceWith(last)
+   }
+  }
+  const previous=main.querySelector('.portrait[src]')
+  const frame=next.querySelector('.portraitFrame')
+  if(previous&&frame&&motion&&!reduced.matches){
+   const incoming=frame.querySelector('img')
+   const old=previous.cloneNode(false)
+   old.removeAttribute('data-image');old.alt='';old.style.pointerEvents='none'
+   frame.append(old)
+   incoming.onload=incoming.onerror=()=>{
+    if(old.isConnected)old.animate([{opacity:1},{opacity:0}],{duration:450,easing:'ease-out'}).onfinish=()=>old.remove()
+   }
+  }
+  main.dataset.active=String(tab)
+  if(shelfKinds[tab]&&ribbon?.wrap.parentElement===main&&ribbon.key===tab+JSON.stringify(a)){
+   next.querySelector('.ribbon').remove()
+   for(const el of [...main.children])if(el!==ribbon.wrap)el.remove()
+   main.insertBefore(next,ribbon.wrap)
+   next.replaceWith(...next.childNodes)
+  }else{
+   ribbon?.destroy();ribbon=null
+   main.replaceChildren(...next.childNodes)
+  }
+  if(shelfKinds[tab]&&len)mountRibbon(a)
+  for(const im of main.querySelectorAll('[data-image]:not([src])'))image(im.dataset.image,url=>{if(im.isConnected)im.src=url})
+  if(tab===1)mountChart()
+ }
+ function show(detail,key,house){
+   if(house)return openHouseAtlas(idx+1)
+   if(detail)return openDetail(detail,key)
+   openDetail(['now','places','people','player','notes','calendar','factions','home','training'][tab],captions[tab])
+ }
+ byId('scene').onchange=e=>{
+   chapter(e.target.selectedIndex);tab=0;chart.id=-1;reset();draw()
+ }
+ dom.addEventListener('keydown',e=>{
+  if(e.target.matches('input,select')||!viewer.hidden||!len)return
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();idx=(idx+len+(e.key==='ArrowRight'?1:-1))%len;draw()
+  }
+ })
+ function reset(){idx=tab===7?(sample.village?.phase||1)-1:tab===5?Math.max(0,Number(sample.factionDate?.slice(-2)||1)-1):0}
+ dom.addEventListener('click',e=>{
+  if(e.target.closest('.portraitFrame'))return inspectPhoto(portraitUrl)
+  if(e.target.closest('#back')&&tab===0)return inspectPhoto(photoUrl)
+  const a=e.target.closest('[data-act]')?.dataset.act
+  if(!a)return
+  if(a==='view')return inspectPhoto(photoUrl)
+  if(a==='motion'){motion=!motion;book.motion(motion);$('#stage').classList.toggle('still',!motion);weatherFX();return}
+  if(a==='memo'){tab=4;idx=Math.max(0,data().length-1);draw();return}if(a==='book')return show()
+  if(a==='room')return show(null,null,true)
+  if(a==='detail')return show(type,chosen)
+  if(a.startsWith('pin'))return show('place',Object.keys(maps[idx][4])[+a.slice(3)])
+  if(/^p[0-8]$/.test(a)){tab=+a.slice(1);reset()}
+  else if(/^n\d+$/.test(a))idx=+a.slice(1)
+  else if(len)idx=(idx+len+({prev:-1,next:1,left:-7,right:7}[a]||0))%len
+  draw()
+ })
+
+ draw()
+})()
+
+</script></body></html>

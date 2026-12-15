@@ -94,6 +94,8 @@
 无需安装插件，打开浏览器即可自由拖动镜头、拨动底部时间轴暂停或倒放：
 
 - **第一幕 · [彼岸花开](https://644-l.github.io/touhou-gensokyo--kb/bloom/)** — 数千光点在三维空间绽开双层彼岸花与十二道螺旋光臂，可绕到侧面看花瓣分层、推近花心。
+  - **[♫ 随乐演武](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=flower&music=1)**　试听 32 秒原创小曲《花渡》，或选择本机音乐。低音激起涟漪，花瓣随乐句开合。点进度条上的 ✦ 跳到花标，按「点花」记下一拍，按「撤花」取消。点曲名调节音乐、场景音效与鼓点偏移。切幕或退出随乐后清空本次花标。
+  - 《花渡》由浏览器合成拨弦、簧管、低音和鼓声，未使用外部录音。自选音频只在浏览器内解码、分析和播放，不上传、不保存。
 - **第二幕 · [隙间星渡](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift)** — 红彼岸花拆解卷成星流隧道，穿过三重光环后在尽头重聚为蓝花，拖时间轴可逆向回渡。
 - **第三幕 · [引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse)** — 拖动黑洞观察背景星河被引力透镜掰成内外双像，点击「引爆」释放冰蓝冲击波。
 - **第四幕 · [时间破碎](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass)** — 点击星钟从落点裂成玻璃碎片，每片独立进入停时、顺行、逆行或快进，倒拖时间轴可看碎镜重圆。

@@ -6,7 +6,7 @@ const BloomAudio = (() => {
   let ctx = null, master = null, dry = null, wet = null, rev = null;
   let noiseBuf = null;
   let ambGain = null, ambNodes = [];
-  let enabled = false, currentAct = 'flower', lastStroke = 0, lastTickSec = -1;
+  let volume = 1, enabled = false, currentAct = 'flower', lastStroke = 0, lastTickSec = -1;
 
   function ensure() {
     if (ctx) return true;
@@ -175,7 +175,7 @@ const BloomAudio = (() => {
       if (ctx.state === 'suspended') ctx.resume().catch(() => {});
       const now = ctx.currentTime;
       master.gain.cancelScheduledValues(now);
-      master.gain.setTargetAtTime(0.75, now, 0.12);
+      master.gain.setTargetAtTime(0.75 * volume, now, 0.12);
       startAmbient(currentAct);
       chime(587.33, 1.3, 0.14, 'sine');
       setTimeout(() => chime(880.0, 1.5, 0.1, 'sine'), 85);
@@ -358,6 +358,11 @@ const BloomAudio = (() => {
 
   return {
     get enabled() { return enabled; },
+    get volume() { return volume; },
+    setVolume(value) {
+      volume = value;
+      if (ctx && enabled) master.gain.setTargetAtTime(.75 * volume, ctx.currentTime, .04);
+    },
     setEnabled,
     unlock,
     setAct,

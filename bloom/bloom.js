@@ -1,6 +1,6 @@
 'use strict';
 const $ = s => document.querySelector(s);
-const canvas = $('#sky'), track = $('input');
+const canvas = $('#sky'), track = $('.track input');
 const {sin, cos, PI} = Math, tau = 2 * PI;
 const clamp = (x,min,max) => Math.max(min,Math.min(x,max));
 const ease = x => (x=clamp(x,0,1), x*x*(3-2*x));
@@ -323,11 +323,15 @@ function moveLens(dx,dy){
   lensY=clamp(lensY+dy,-.8,.8);
   dirty=true;
 }
+const music = makeMusic();
+let rhythm = null;
 function frame(){
+  rhythm = music.active ? music.tick() : null;
   cursor=lineCursor=0;
   if(mirror)maze.frame();
   else if(glass)clockwork.frame();
   else particles();
+  if(rhythm)return;
   track.value=t;
   track.style.setProperty('--t',t/24*100+'%');
   $('output').value='00:'+String(Math.floor(t)).padStart(2,'0');
@@ -342,7 +346,7 @@ function particles(){
   if(butterfly)butterflies(w,h,unit,dot);
   else if(collapse)horizon(w,h,unit,dot);
   else if(rift)riftFrame(w,h,unit,dot);
-  else flower(w,h,unit,dot,cy,sy);
+  else flower(w,h,rhythm?unit*.78:unit,dot,cy,sy);
   drawFx(w,h,dot);
   draw();
 }
@@ -350,13 +354,17 @@ function flower(w,h,unit,dot,cy,sy){
   const scatter=ease((t-17)/6.8);
   const fade=1-ease((t-20)/3.7);
   const aspect=w/h;
+  const pulse=rhythm && !reduced ? rhythm.pulse : 0;
+  const opening=rhythm ? .76 + .43*rhythm.energy + .13*pulse : 1;
+  const bloom=rhythm ? (1-ease((rhythm.bloom-1.1)/1.8)) : 0;
+  const spread=opening + (reduced ? 0 : bloom*.09);
   for(const b of beads){
     const grow=ease((t-.2-b.u*2-b.jitter*.45)/4.5);
     if(!grow || !fade) continue;
     const drift=scatter*(1.5+b.jitter*2);
     const angle=b.angle+yaw+(1-grow)*2.4+drift*b.drift+.09*sin(t*.9+b.u*5);
-    const r=b.r*grow*(1+.048*sin(t*1.4-b.u*4))+drift;
-    const y=grow*b.height+(1-grow)*b.u*grow+drift*b.drift*2;
+    const r=b.r*spread*grow*(1+.048*sin(t*1.4-b.u*4))+drift;
+    const y=grow*b.height+(1-spread)*b.u*.66+(1-grow)*b.u*grow+drift*b.drift*2;
     const x=r*cos(angle), z=r*sin(angle);
     const depth=z*cy+y*sy;
     const distance=4.5/zoom-depth;
@@ -364,6 +372,7 @@ function flower(w,h,unit,dot,cy,sy){
     const scale=4.5/distance;
     let sx=2*x*unit*scale/w, sy2=.05+2*(y*cy-z*sy)*unit*scale/h;
     let bright=(.7+.35*sin(b.jitter*27+t*2)+.22*b.u)*grow*fade;
+    if(rhythm) bright*=.78 + rhythm.energy*.56 + pulse*.65 + bloom*.33;
     let col=b.color;
     if(holdState.active){
       const dx=(pointer.nx-sx)*aspect, dy=pointer.ny-sy2;
@@ -399,7 +408,54 @@ function flower(w,h,unit,dot,cy,sy){
       point(cos(a)*rr/aspect,.05+sin(a)*rr,1.8*dot,i%3?gold:coral,.42*haloScale);
     }
   }
-  point(0,.05,22*dot,gold,1.4);
+  point(0,.05,(22+pulse*18)*dot,gold,1.4);
+  if(rhythm) flowerChorus(unit,w,h,dot,bloom);
+}
+
+// Outward waves and two staggered rings of smaller blossoms. Sampling their
+// geometry from audio time avoids stale particles on pause or rewind.
+function flowerChorus(unit,w,h,dot,bloom){
+  const rx=2*unit/w, ry=2*unit/h;
+  if(!reduced && rhythm.age<.72){
+    const life=rhythm.age/.72;
+    const radius=.15+1.66*(1-(1-life)**2);
+    for(let i=0;i<288;i++){
+      const a=i*tau/288, r=radius*(1+.035*sin(12*a+t));
+      point(rx*r*cos(a),.05+ry*r*sin(a),dot*(i%4?2:4),i%4?rose:gold,
+        (1-life)*(.48+rhythm.strength));
+    }
+  }
+  if(!bloom)return;
+  for(let ring=0;ring<2;ring++){
+    const count=ring?12:6;
+    const elapsed=reduced?1:rhythm.bloom;
+    const open=ease((elapsed+.21-ring*.16)/.58);
+    if(!open)continue;
+    for(let j=0;j<count;j++){
+      const a=(j+.5)*tau/count+(ring?-1:1)*elapsed*.12;
+      const radius=(ring?1.64:1.18)*(.69+.31*open)+elapsed*.04;
+      const cx=radius*cos(a), cy=radius*sin(a);
+      // Gilded filaments unfurl between each pair of petals.
+      for(let filament=0;filament<6;filament++){
+        const axis=a+(filament+.5)*tau/6+elapsed*.48;
+        for(let m=1;m<=13;m++){
+          const length=(ring?.25:.35)*open*m/13;
+          point(rx*(cx+length*cos(axis+length)),.05+ry*(cy+length*sin(axis+length)),
+            dot*(m===13?4.5:1.55),gold,bloom*(m===13?1.2:.64));
+        }
+      }
+      for(let petal=0;petal<6;petal++){
+        const direction=a+petal*tau/6+elapsed*.48;
+        for(let k=0;k<32;k++){
+          const u=k/32, r=(ring?.22:.32)*open*sin(PI*u);
+          const theta=direction+.44*cos(PI*u)+r*1.9;
+          point(rx*(cx+r*cos(theta)),.05+ry*(cy+r*sin(theta)),dot*(k===16?4:2.3),
+            k===16?gold:ring?rose:coral,bloom*(.85+.51*sin(PI*u)));
+        }
+      }
+      point(rx*cx,.05+ry*cy,dot*9,gold,bloom);
+    }
+  }
 }
 let last=0;
 function loop(now){
@@ -420,9 +476,9 @@ function loop(now){
   if(playing && !(glass && holdState.active) && !glassFrozen){
     const prevT=t;
     const boost=(rift && holdState.active)?(1+holdState.charge*1.8):1;
-    t=(t+dt*speed*boost)%24;
+    if(!music.active)t=(t+dt*speed*boost)%24;
     if(butterfly && holdState.active && t>11)t=11;
-    if(touring) yaw+=dt*speed*.143;
+    if(touring) yaw+=dt*(music.active?1:speed)*.143;
     if(collapse && prevT<14 && t>=14){
       triggerShake(.85);
       if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
@@ -452,6 +508,7 @@ function loop(now){
 }
 
 function play(on){
+  if(music.active){music.run(on);dirty=true}
   playing=on;
   $('#play').textContent=on?'Ⅱ':'▶';
   $('#play').ariaLabel=on?'暂停':'播放';
@@ -473,6 +530,7 @@ function hide(){
   canvas.focus();
 }
 function scene(){
+  music.leave();
   // Old shared links used only the fragment. A scene query also survives
   // clients that strip fragments and gives each act its own cache key.
   const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
@@ -498,6 +556,7 @@ function scene(){
   collapse=act==='collapse';
   if(collapse && !horizon)horizon=makeHorizon();
   $('#acts').value=mirror?'mirror':butterfly?'butterfly':glass?'glass':collapse?'collapse':rift?'rift':'flower';
+  $('#music').hidden=$('#acts').value!=='flower';
   document.body.classList.toggle('collapse',collapse);
   $('p').textContent=mirror?'按住画光　·　松手续画，换镜变阵　·　滚轮或双指缩放':butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
   lensX=0; lensY=.05;
@@ -533,6 +592,7 @@ function scene(){
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
   play(!reduced);
   tour(!reduced);
+  if(!$('#music').hidden && new URLSearchParams(location.search).get('music')==='1')music.open();
 }
 $('#acts').onchange=e=>{
   const url='?scene='+e.target.value;
@@ -583,12 +643,15 @@ function toggleSound(){
 }
 $('#sound').onclick=toggleSound;
 applyPalette(paletteIdx);
-$('#replay').onclick=()=>{t=0;play(true)};
+$('#replay').onclick=()=>{if(music.active)music.seek(0,true);else{t=0;play(true)}};
 $('#speed').onclick=e=>{
   speed=({1:1.5,1.5:2,2:.5,.5:.25,.25:1})[speed];
   e.currentTarget.textContent=speed+'×';
 };
-track.oninput=()=>{play(false);t=Number(track.value);dirty=true};
+track.oninput=()=>{
+  if(music.active){music.seek(Number(track.value),false);return}
+  play(false);t=Number(track.value);dirty=true;
+};
 $('#screen').hidden=!document.fullscreenEnabled;
 $('#screen').onclick=async()=>{
   try{
@@ -740,6 +803,7 @@ canvas.onpointercancel=canvas.onlostpointercapture=e=>{
 };
 addEventListener('blur',()=>{if(mirror)maze.finish();holdState.down=false;holdState.active=false;holdState.charge=0;fingers.clear()});
 document.onkeydown=e=>{
+  if($('#recital').open)return;
   if(mirror && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){
     e.preventDefault();maze.undo();return;
   }

@@ -99,9 +99,9 @@ body.butterfly[data-palette="1"] #sky{background:radial-gradient(ellipse at 50% 
   .mirror nav svg{width:38px;height:38px;padding:8px}
 }
 @media(max-width:355px){
-  .mirror header{inset:0 1% auto}
-  .mirror header b{left:46%}
-  .mirror #acts{font-size:12px}
+  header{inset:0 1% auto}
+  header b{left:46%}
+  #acts{font-size:12px}
 }
 /* A compact drawing bar, outside the export canvas. */
 #studio:not([hidden]){position:fixed;display:flex;align-items:center;gap:5px;left:50%;transform:translateX(-50%);bottom:calc(max(4vh,env(safe-area-inset-bottom)) + 50px);background:#080d24dc;border:1px solid #a5d9ef52;border-radius:24px;padding:4px 8px;white-space:nowrap}
@@ -124,4 +124,54 @@ body.butterfly[data-palette="1"] #sky{background:radial-gradient(ellipse at 50% 
 @media(max-height:420px){
   #studio:not([hidden]){top:47px}
   .mirror header{height:44px}
+}
+
+/* Flower recital */
+#music{color:#ffda9c}
+#music svg{border-color:#ffca81b5}
+#recital{width:min(420px,94vw);max-height:90dvh;padding:16px 24px 22px;background:radial-gradient(ellipse at 8% 0,#46162c,transparent 65%),#120c1bee;color:#ffedcf;border:1px solid #edba8670;border-radius:14px;box-shadow:0 12px 80px #05020ac9;backdrop-filter:blur(20px)}
+#recital::backdrop{background:#06041177}
+#recital h2{font:normal 26px KaiTi,STKaiti,serif;letter-spacing:.14em;margin:0}
+.musicRow:not([hidden]),#recital label,#nowPlaying:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px}
+#recital button{letter-spacing:.04em}
+#recital button:disabled{opacity:.48;cursor:default}
+#dismiss{font-size:24px}
+.songs{margin-top:12px}
+.songs button{flex:1;background:#200f20;border:1px solid #ffa27577;border-radius:7px;flex-direction:column;gap:6px;padding:14px 3px}
+.songs button:hover,#recital #demo{background:#91293c;border-color:#ffb798}
+.songs span{color:#ffe2c6cc;font-size:12px}
+#musicStatus{font-size:14px;line-height:1.7;min-height:48px;margin:14px 0;color:#efc5a7}
+#recital label{height:38px;font-size:14px;white-space:nowrap}
+#recital label span{min-width:57px;text-align:right;color:#ffcf9c;font:13px monospace}
+#recital input{flex:1;min-width:0;appearance:auto;background:none}
+#recital input::-webkit-slider-thumb{appearance:auto;transform:none;box-shadow:none}
+#songOptions{margin-top:12px;font-size:14px;border-top:1px solid #edba8644;padding-top:8px}
+#returnSong,#mark{color:#ffcf9c}
+#nowPlaying{font-size:14px;margin:0 auto 3px;width:94%}
+#songName{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-height:32px;text-align:left}
+#songClock{font:13px monospace;white-space:nowrap}
+.reciting footer :is(output,p,.track div){display:none}
+.reciting .track input{height:40px;display:block;position:relative;background-size:100% 1px}
+#waveform{position:absolute;inset:0;width:100%;height:40px;pointer-events:none;stroke:#ffa48999;stroke-width:2.6}
+#cues button{position:absolute;min-width:24px;min-height:24px;top:-20px;transform:translateX(-50%);font:18px Georgia,serif;color:#ffe69d;text-shadow:0 0 6px #ff6720}
+@media(max-width:760px) and (min-height:551px){
+  body:has(#music:not([hidden])) nav{gap:clamp(6px,calc(15vw - 38px),20px);bottom:max(14%,86px)}
+  .reciting footer{bottom:max(10px,env(safe-area-inset-bottom))}
+  #nowPlaying{font-size:12px}
+  #songClock{font-size:11px}
+}
+@media(max-height:710px) and (min-width:761px){
+  body:has(#music:not([hidden])) nav{gap:11px}
+}
+@media(max-height:550px){
+  body:has(#music:not([hidden])) nav{top:51%;transform:translateY(-50%);bottom:auto;gap:0}
+  #recital{padding:8px 18px}
+  #musicStatus{margin:6px 0;min-height:24px}
+  #recital label{height:30px}
+  .songs button{padding:6px 0}
+  .reciting footer{bottom:2%;width:68%}
+}
+@media(max-width:380px){
+  #recital{padding:10px 15px}
+  #recital .songs button{font-size:14px}
 }

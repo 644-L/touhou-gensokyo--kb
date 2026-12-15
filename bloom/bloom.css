@@ -60,3 +60,9 @@ footer{width:76%;bottom:6%}
   #switch{left:13%;top:64%}
   main{left:13%;top:41%}
 }
+#acts{font:16px Georgia,"Songti SC","SimSun",serif;color:#ffe5bb;background:#0d0a19bd;border:1px solid #ffe0a738;padding:7px 10px;border-radius:4px;cursor:pointer}
+#acts option{background:#100f1a}
+.collapse canvas{background:#03050d}
+.collapse aside,.collapse button[aria-pressed=true] svg,.collapse #play{background:#893919;border-color:#ffd294}
+.collapse #dive svg{box-shadow:0 0 18px #ff713655;border-color:#ed9754}
+@media(max-width:520px){#acts{font-size:13px;padding:6px 2px}header div button{min-width:33px}}

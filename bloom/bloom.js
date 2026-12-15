@@ -45,7 +45,7 @@ for(let arm=0;arm<12;arm++){
   }
 }
 const stars=Array.from({length:960},()=>[random(),random(),random(),random()]);
-const buffer=new Float32Array((beads.length+stars.length+851+4200)*6);
+const buffer=new Float32Array(68000*6);
 let cursor=0, lineCursor=0;
 const lines=new Float32Array(850*6*2*6);
 function streak(x,y,c,strength){
@@ -83,8 +83,8 @@ function renderer(){
         ctx.lineTo((1+lines[i+6])*canvas.width/2,(1-lines[i+7])*canvas.height/2);
         ctx.stroke();
       }
-      for(let i=0;i<cursor;i+=6){
-        const size=buffer[i+2]*.33;
+      for(let i=0;i<cursor;i+=collapse?18:6){
+        const size=buffer[i+2]*(collapse?.46:.33);
         ctx.fillStyle=ink(i);
         ctx.beginPath();
         ctx.arc((1+buffer[i])*canvas.width/2,(1-buffer[i+1])*canvas.height/2,size,0,tau);
@@ -158,16 +158,22 @@ addEventListener('resize',resize);
 canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
 canvas.addEventListener('webglcontextrestored',()=>{draw=renderer();dirty=true});
 
-let rift=false;
+let rift=false, collapse=false, horizon, lensX=0, lensY=.05;
+function moveLens(dx,dy){
+  lensX=clamp(lensX+dx,-.84,.84);
+  lensY=clamp(lensY+dy,-.8,.8);
+  dirty=true;
+}
 function frame(){
   cursor=lineCursor=0;
   const w=canvas.width,h=canvas.height, unit=Math.min(w*.32,h*.302);
   const dot=clamp(unit/227,.68,2.5);
   const cy=cos(pitch),sy=sin(pitch);
-  for(const [x,y,z,f] of stars){
+  if(!collapse)for(const [x,y,z,f] of stars){
     point(x*2-1,y*2-1,(1+4*z*z)*dot,gold,.14+.38*f+.12*sin(t*tau/6+f*37));
   }
-  if(rift)riftFrame(w,h,unit,dot);
+  if(collapse)horizon(w,h,unit,dot);
+  else if(rift)riftFrame(w,h,unit,dot);
   else flower(w,h,unit,dot,cy,sy);
   draw();
   track.value=t;
@@ -223,6 +229,7 @@ function tour(on){
   $('#tour').setAttribute('aria-pressed',String(on));
 }
 function rotate(dx,dy){
+  if(collapse){moveLens(-dx*.28,dy*.28);return}
   tour(false);
   yaw+=dx;
   pitch=clamp(pitch+dy,-PI/2,PI/2);
@@ -238,25 +245,38 @@ function scene(){
   // clients that strip fragments and gives each act its own cache key.
   const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
   rift=act==='rift';
+  collapse=act==='collapse';
+  if(collapse && !horizon)horizon=makeHorizon();
+  $('#acts').value=collapse?'collapse':rift?'rift':'flower';
+  document.body.classList.toggle('collapse',collapse);
+  $('p').textContent=collapse?'拖动黑洞弯折星河　·　滚轮或双指缩放　·　轻点空白隐藏界面':'拖动旋转　·　滚轮或双指缩放　·　轻点空白隐藏界面';
+  lensX=0; lensY=.05;
   document.body.classList.toggle('rift',rift);
-  const title=rift?'隙间星渡':'彼岸花开';
+  const title=collapse?'引力坍缩':rift?'隙间星渡':'彼岸花开';
   document.title=title+' · 弹幕万华镜 | 幻想乡万象录';
   $('h1').textContent=title;
-  $('aside').textContent=rift?'第 二 幕':'第 一 幕';
-  $('small').textContent=rift?'星河逆旅':'曼珠沙华';
+  $('aside').textContent=collapse?'第 三 幕':rift?'第 二 幕':'第 一 幕';
+  $('small').textContent=collapse?'拖动黑洞':rift?'星河逆旅':'曼珠沙华';
   $('#switch').href=rift?'?scene=flower':'?scene=rift';
-  $('#switch').textContent=rift?'‹ 第一幕　彼岸花开':'第二幕　隙间星渡 ›';
-  $('#dive').lastChild.textContent=rift?'推近':'花心';
-  $('#replay').textContent=rift?'重渡':'重绽';
-  canvas.ariaLabel=title+'，方向键旋转，加减键缩放，空格暂停或播放';
-  track.ariaLabel=rift?'穿越进度':'花期进度';
-  const steps=rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
+  $('#switch').textContent=collapse?'‹ 第二幕　隙间星渡':rift?'‹ 第一幕　彼岸花开':'第二幕　隙间星渡 ›';
+  $('#dive').lastChild.textContent=collapse?'引爆':rift?'推近':'花心';
+  $('#replay').textContent=collapse?'重启':rift?'重渡':'重绽';
+  canvas.ariaLabel=title+(collapse?'，拖动或用方向键移动黑洞':'，方向键旋转')+'，加减键缩放，空格暂停或播放';
+  track.ariaLabel=collapse?'坍缩进度':rift?'穿越进度':'花期进度';
+  const steps=collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
   document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
-  t=rift?5:8;
+  t=collapse?3:rift?5:8;
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
   play(!reduced);
   tour(!reduced);
 }
+$('#acts').onchange=e=>{
+  const url='?scene='+e.target.value;
+  if(location.protocol==='file:'){ location.href=url; return }
+  history.pushState(null,'',url);
+  scene();
+  canvas.focus();
+};
 $('#switch').onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||location.protocol==='file:')return;
   e.preventDefault();
@@ -268,8 +288,8 @@ scene();
 $('#hide').onclick=hide;
 $('#play').onclick=()=>play(!playing);
 $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
-$('#reset').onclick=()=>{yaw=0;pitch=.91;target=1;dirty=true};
-$('#dive').onclick=()=>{target=target>2?1:(rift?2.6:7)};
+$('#reset').onclick=()=>{lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
+$('#dive').onclick=()=>{if(collapse){t=13.5;play(true);return}target=target>2?1:(rift?2.6:7)};
 $('#replay').onclick=()=>{t=0;play(true)};
 $('#speed').onclick=e=>{
   speed=({1:.5,.5:.25,.25:2,2:1})[speed];
@@ -308,6 +328,7 @@ canvas.onpointermove=e=>{
   if(before){magnify(gap()/before);return}
   const dx=e.x-prev.x,dy=e.y-prev.y;
   travel+=Math.hypot(dx,dy);
+  if(collapse && travel>5){moveLens(dx*2/innerWidth,-dy*2/innerHeight);return}
   if(travel>5)rotate(-dx*.008,dy*.008);
 };
 canvas.onpointerup=e=>{
@@ -319,7 +340,7 @@ document.onkeydown=e=>{
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape')document.body.classList.remove('clean');
   if(e.key.toLowerCase()==='h')hide();
-  if(e.target.matches('button,input,a'))return;
+  if(e.target.matches('button,input,a,select'))return;
   switch(e.key){
     case ' ':e.preventDefault();play(!playing);break;
     case 'ArrowLeft':rotate(.1,0);break;

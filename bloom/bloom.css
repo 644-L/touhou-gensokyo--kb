@@ -82,3 +82,14 @@ body[data-palette="3"]:not(.rift):not(.collapse):not(.glass) canvas{background:r
 body.butterfly[data-palette="1"] #sky{background:radial-gradient(ellipse at 50% 46%,#241845,#101331 44%,#060819 80%)}
 .butterfly aside,.butterfly button[aria-pressed=true] svg,.butterfly #play{background:#613765;border-color:#f5bce9}
 .butterfly input{background-image:linear-gradient(90deg,#f5bce9 var(--t),#ffffff45 var(--t))}
+#mirrors{pointer-events:none;background:#050619}
+.mirror #sky{cursor:crosshair}
+.mirror aside,.mirror button[aria-pressed=true] svg,.mirror #play{background:#2a476f;border-color:#8ef6e5}
+.mirror #undo:disabled{opacity:.45;cursor:default}
+.mirror input{background-image:linear-gradient(90deg,#8ef6e5 var(--t),#ffffff45 var(--t))}
+@media(min-width:761px) and (min-height:551px){.mirror nav{gap:clamp(8px,2vh,20px)}}
+@media(max-width:760px){.mirror nav{gap:clamp(6px,4vw,20px)}}
+@media(max-height:550px){.mirror nav{gap:0;bottom:auto;top:50%;transform:translateY(-50%)}}
+.mirror #save{color:#a1ffed}
+@media(max-width:520px){.mirror section{gap:2px}.mirror #save{min-width:32px}.mirror .track div{font-size:10px}}
+@media(max-height:360px){.mirror nav button{min-height:34px}.mirror nav svg{width:32px;height:32px;padding:6px}}

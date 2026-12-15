@@ -182,6 +182,7 @@ addEventListener('resize',resize);
 canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
 canvas.addEventListener('webglcontextrestored',()=>{draw=renderer();dirty=true});
 
+let mirror=false, maze, mirrorPalette=2;
 let butterfly=false, butterflies, previousPalette=0, butterflyPalette=1;
 let glass=false, clockwork;
 let rift=false, collapse=false, horizon, lensX=0, lensY=.05;
@@ -324,7 +325,8 @@ function moveLens(dx,dy){
 }
 function frame(){
   cursor=lineCursor=0;
-  if(glass)clockwork.frame();
+  if(mirror)maze.frame();
+  else if(glass)clockwork.frame();
   else particles();
   track.value=t;
   track.style.setProperty('--t',t/24*100+'%');
@@ -464,7 +466,7 @@ function rotate(dx,dy){
   pitch=clamp(pitch+dy,-PI/2,PI/2);
   dirty=true;
 }
-function magnify(factor){target=clamp(target*factor,glass?1:.48,glass?3:10)}
+function magnify(factor){target=clamp(target*factor,glass||mirror?1:.48,glass||mirror?3:10)}
 function hide(){
   document.body.classList.toggle('clean');
   canvas.focus();
@@ -473,12 +475,18 @@ function scene(){
   // Old shared links used only the fragment. A scene query also survives
   // clients that strip fragments and gives each act its own cache key.
   const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
-  if(butterfly!==(act==='butterfly')){
-    if(butterfly)butterflyPalette=paletteIdx;
-    else previousPalette=paletteIdx;
-    butterfly=act==='butterfly';
-    applyPalette(butterfly?butterflyPalette:previousPalette);
-  }
+  if(maze)maze.finish();
+  // Keep the two newer acts' palette choices separate from the shared one.
+  if(mirror)mirrorPalette=paletteIdx;
+  else if(butterfly)butterflyPalette=paletteIdx;
+  else previousPalette=paletteIdx;
+  mirror=act==='mirror';
+  butterfly=act==='butterfly';
+  applyPalette(mirror?mirrorPalette:butterfly?butterflyPalette:previousPalette);
+  if(mirror && !maze)maze=makeMirrors();
+  $('#mirrors').hidden=$('#undo').hidden=$('#save').hidden=!mirror;
+  document.body.classList.toggle('mirror',mirror);
+  $('#reset').lastChild.textContent=mirror?'清空':'复位';
   if(butterfly && !butterflies)butterflies=makeButterfly();
   document.body.classList.toggle('butterfly',butterfly);
   glass=act==='glass';
@@ -488,9 +496,9 @@ function scene(){
   rift=act==='rift';
   collapse=act==='collapse';
   if(collapse && !horizon)horizon=makeHorizon();
-  $('#acts').value=butterfly?'butterfly':glass?'glass':collapse?'collapse':rift?'rift':'flower';
+  $('#acts').value=mirror?'mirror':butterfly?'butterfly':glass?'glass':collapse?'collapse':rift?'rift':'flower';
   document.body.classList.toggle('collapse',collapse);
-  $('p').textContent=butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
+  $('p').textContent=mirror?'按住画光　·　点折数换镜面　·　滚轮或双指缩放　·　M 音效':butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
   lensX=0; lensY=.05;
   ripples.length=sparks.length=meteors.length=trail.length=0;
   if(typeof BloomAudio!=='undefined') BloomAudio.setAct($('#acts').value);
@@ -499,8 +507,8 @@ function scene(){
   const title=$('#acts').selectedOptions[0].textContent.split(' · ')[1];
   document.title=title+' · 弹幕万华镜 | 幻想乡万象录';
   $('h1').textContent=title;
-  $('aside').textContent=butterfly?'第 五 幕':glass?'第 四 幕':collapse?'第 三 幕':rift?'第 二 幕':'第 一 幕';
-  $('small').textContent=butterfly?'长按聚蝶':glass?'轻触破时':collapse?'拖动黑洞':rift?'星河逆旅':'曼珠沙华';
+  $('aside').textContent=mirror?'第 六 幕':butterfly?'第 五 幕':glass?'第 四 幕':collapse?'第 三 幕':rift?'第 二 幕':'第 一 幕';
+  $('small').textContent=mirror?'指尖绘光':butterfly?'长按聚蝶':glass?'轻触破时':collapse?'拖动黑洞':rift?'星河逆旅':'曼珠沙华';
   // Keep both side links in the same order as the scene picker.
   const picker=$('#acts');
   for(const offset of [-1,1]){
@@ -513,12 +521,14 @@ function scene(){
     link.textContent=offset<0?'‹ '+label:label+' ›';
   }
   $('#dive').lastChild.textContent=butterfly?'惊蝶':glass?'击碎':collapse?'引爆':rift?'推近':'花心';
-  $('#replay').textContent=butterfly?'重现':glass?'重演':collapse?'重启':rift?'重渡':'重绽';
-  canvas.ariaLabel=title+(butterfly?'，点击惊蝶，长按聚蝶，松手成樱':glass?'，点击击碎，方向键偏转碎片':collapse?'，拖动或用方向键移动黑洞':'，方向键旋转')+'，加减键缩放，空格暂停或播放';
-  track.ariaLabel=butterfly?'蝶舞进度':glass?'破碎进度':collapse?'坍缩进度':rift?'穿越进度':'花期进度';
-  const steps=butterfly?['振翅','群舞','樱开','归蝶']:glass?['星钟','碎裂','错时','复原']:collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
+  if(mirror)maze.label();
+  else $('#dive').removeAttribute('title');
+  $('#replay').textContent=mirror?'重演':butterfly?'重现':glass?'重演':collapse?'重启':rift?'重渡':'重绽';
+  canvas.ariaLabel=title+(mirror?'，拖动画光，左右键旋转镜面':butterfly?'，点击惊蝶，长按聚蝶，松手成樱':glass?'，点击击碎，方向键偏转碎片':collapse?'，拖动或用方向键移动黑洞':'，方向键旋转')+'，加减键缩放，空格暂停或播放';
+  track.ariaLabel=mirror?'镜阵进度':butterfly?'蝶舞进度':glass?'破碎进度':collapse?'坍缩进度':rift?'穿越进度':'花期进度';
+  const steps=mirror?['开镜','折光','叠影','归环']:butterfly?['振翅','群舞','樱开','归蝶']:glass?['星钟','碎裂','错时','复原']:collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
   document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
-  t=butterfly?1:glass?0:collapse?3:rift?5:8;
+  t=mirror?0:butterfly?1:glass?0:collapse?3:rift?5:8;
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
   play(!reduced);
   tour(!reduced);
@@ -541,7 +551,9 @@ scene();
 $('#hide').onclick=hide;
 $('#play').onclick=()=>play(!playing);
 $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
-$('#reset').onclick=()=>{if(glass){clockwork.fracture(.5,.475);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
+$('#save').onclick=()=>maze.save();
+$('#undo').onclick=()=>maze.undo();
+$('#reset').onclick=()=>{if(mirror)maze.clear();if(glass){clockwork.fracture(.5,.475);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
 function shatter(x,y){
   clockwork.fracture(x,y,true);
   play(true);
@@ -553,7 +565,7 @@ function scatterButterflies(){
   play(true);
   if(typeof BloomAudio!=='undefined')BloomAudio.pulse('butterfly');
 }
-$('#dive').onclick=()=>{if(butterfly){scatterButterflies();return}if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);triggerShake(.9);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
+$('#dive').onclick=()=>{if(mirror){maze.fold();return}if(butterfly){scatterButterflies();return}if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);triggerShake(.9);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
 $('#palette').onclick=()=>{
   applyPalette(paletteIdx+1);
   if(typeof BloomAudio!=='undefined') BloomAudio.chime(587.33 + paletteIdx * 110, 1.0, 0.1, 'sine');
@@ -603,6 +615,11 @@ canvas.onpointerdown=e=>{
   pointer.ny=1-e.y/innerHeight*2;
   pointer.active=true;
   pointer.lastMove=performance.now();
+  if(mirror){
+    if(fingers.size===1)maze.pen(e.x,e.y,true);
+    else maze.finish(fingers.size>1);
+    return;
+  }
   if(fingers.size===1 && !document.body.classList.contains('clean')){
     holdState.down=true; holdState.active=false;
     holdState.startMs=performance.now(); holdState.charge=0;
@@ -616,6 +633,7 @@ canvas.onpointermove=e=>{
   const spd=Math.hypot(e.movementX||0,e.movementY||0);
   pointer.nx=nx; pointer.ny=ny; pointer.active=true; pointer.lastMove=performance.now();
   if(!fingers.has(e.pointerId)){
+    if(mirror)return;
     if(butterfly && playing && !reduced && t<4 && spd>0 && Math.hypot(nx*innerWidth, (ny-.05)*innerHeight)<Math.min(innerWidth,innerHeight)*.6)scatterButterflies();
     if(!collapse && !glass && trail.length<28 && spd>2) trail.push({x:nx,y:ny,age:0,maxAge:.55});
     if(typeof BloomAudio!=='undefined' && spd>12) BloomAudio.stroke(e.x/innerWidth,e.y/innerHeight,spd);
@@ -628,6 +646,7 @@ canvas.onpointermove=e=>{
   if(before){holdState.down=false;holdState.active=false;magnify(gap()/before);return}
   const dx=e.x-prev.x,dy=e.y-prev.y;
   travel+=Math.hypot(dx,dy);
+  if(mirror){maze.pen(e.x,e.y,false);return}
   if(travel>8 && !holdState.active){holdState.down=false}
   if(collapse && travel>5){moveLens(dx*2/innerWidth,-dy*2/innerHeight);return}
   if(butterfly && t>=4 && t<=12){dirty=true;return}
@@ -640,6 +659,12 @@ canvas.onpointerup=e=>{
   holdState.down=false; holdState.active=false; holdState.charge=0;
   const u=e.x/innerWidth, v=e.y/innerHeight;
   const nx=u*2-1, ny=1-v*2;
+  if(mirror){
+    const restore=travel<=5 && document.body.classList.contains('clean');
+    maze.finish(restore);
+    if(restore)hide();
+    return;
+  }
   if(wasHolding){
     if(butterfly){
       t=12;play(true);
@@ -704,12 +729,16 @@ canvas.onpointerup=e=>{
   if(typeof BloomAudio!=='undefined') BloomAudio.pulse('flower',u,v);
 };
 canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(mirror)maze.finish();
   fingers.delete(e.pointerId);
   holdState.down=false; holdState.active=false; holdState.charge=0;
   dirty=true;
 };
 addEventListener('blur',()=>{holdState.down=false;holdState.active=false;holdState.charge=0;fingers.clear()});
 document.onkeydown=e=>{
+  if(mirror && (e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='z'){
+    e.preventDefault();maze.undo();return;
+  }
   if(e.ctrlKey||e.altKey||e.metaKey)return;
   if(e.key==='Escape')document.body.classList.remove('clean');
   if(e.key.toLowerCase()==='h')hide();

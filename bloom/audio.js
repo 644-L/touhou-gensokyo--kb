@@ -100,7 +100,7 @@ const BloomAudio = (() => {
         o.start(now);
         nodes.push(o, f, og);
       }
-    } else if (act === 'rift') {
+    } else if (act === 'rift' || act === 'mirror') {
       // Ethereal star-stream wind + shimmering fifth
       const src = ctx.createBufferSource();
       src.buffer = noiseBuf; src.loop = true;
@@ -207,7 +207,7 @@ const BloomAudio = (() => {
     if (currentAct === 'flower' || currentAct === 'butterfly') {
       const idx = Math.floor(Math.max(0, Math.min(0.999, 1 - ny)) * SCALE.length);
       chime(SCALE[idx], 1.1, Math.min(0.11, 0.035 + speed * 0.0012), 'triangle', (nx - 0.5) * 14);
-    } else if (currentAct === 'rift') {
+    } else if (currentAct === 'rift' || currentAct === 'mirror') {
       const idx = Math.floor(Math.max(0, Math.min(0.999, nx)) * CRYSTAL.length);
       chime(CRYSTAL[idx], 0.85, Math.min(0.085, 0.025 + speed * 0.001), 'sine');
     } else if (currentAct === 'glass') {
@@ -227,7 +227,7 @@ const BloomAudio = (() => {
       chime(SCALE[base], 1.8, 0.16, 'triangle');
       setTimeout(() => chime(SCALE[base + 2], 1.6, 0.12, 'sine'), 55);
       setTimeout(() => chime(SCALE[base + 3], 1.9, 0.09, 'sine'), 120);
-    } else if (act === 'rift') {
+    } else if (act === 'rift' || act === 'mirror') {
       const f = CRYSTAL[Math.floor(Math.random() * 4)];
       chime(f, 1.5, 0.13, 'sine');
       chime(f * 1.5, 1.7, 0.09, 'triangle', 6);

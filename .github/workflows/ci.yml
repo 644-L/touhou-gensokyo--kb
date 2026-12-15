@@ -16,6 +16,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check tracked files
+        run: |
+          if git ls-files -- _private IDEAS.md '*.bundle' '.env' '.env.*' | grep -q .; then
+            echo "Remove private files from the commit."
+            exit 1
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

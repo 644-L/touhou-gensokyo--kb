@@ -10,3 +10,10 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local notes and source material
+/_private/
+/IDEAS.md
+*.bundle
+.env
+.env.*

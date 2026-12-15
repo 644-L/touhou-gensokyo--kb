@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-IGNORE_DIRS = {".git", ".github", "scripts"}
+IGNORE_DIRS = {".git", ".github", "scripts", "_private"}
 
 
 FORBIDDEN_PATTERNS = [
@@ -70,6 +70,9 @@ def main() -> int:
             json_count += 1
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
+                if rel.parent.as_posix() == "characters/人物" and isinstance(data, dict):
+                    if "小节" in data or not str(data.get("url", "")).startswith("https://thwiki.cc/"):
+                        errors.append(f"[CHECK_SOURCE] {rel.as_posix()}")
                 if data in ({}, [], None):
                     errors.append(f"[EMPTY_JSON] {rel.as_posix()}")
             except Exception as exc:

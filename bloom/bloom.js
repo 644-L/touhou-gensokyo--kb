@@ -234,14 +234,17 @@ function hide(){
   canvas.focus();
 }
 function scene(){
-  rift=location.hash==='#rift';
+  // Old shared links used only the fragment. A scene query also survives
+  // clients that strip fragments and gives each act its own cache key.
+  const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
+  rift=act==='rift';
   document.body.classList.toggle('rift',rift);
   const title=rift?'隙间星渡':'彼岸花开';
   document.title=title+' · 弹幕万华镜 | 幻想乡万象录';
   $('h1').textContent=title;
   $('aside').textContent=rift?'第 二 幕':'第 一 幕';
   $('small').textContent=rift?'星河逆旅':'曼珠沙华';
-  $('#switch').href=rift?'#flower':'#rift';
+  $('#switch').href=rift?'?scene=flower':'?scene=rift';
   $('#switch').textContent=rift?'‹ 第一幕　彼岸花开':'第二幕　隙间星渡 ›';
   $('#dive').lastChild.textContent=rift?'推近':'花心';
   $('#replay').textContent=rift?'重渡':'重绽';
@@ -249,12 +252,18 @@ function scene(){
   track.ariaLabel=rift?'穿越进度':'花期进度';
   const steps=rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
   document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
-  t=rift?(reduced?5:0):8;
+  t=rift?5:8;
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
   play(!reduced);
   tour(!reduced);
 }
-addEventListener('hashchange',scene);
+$('#switch').onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||location.protocol==='file:')return;
+  e.preventDefault();
+  history.pushState(null,'',e.currentTarget.href);
+  scene();
+};
+addEventListener('popstate',scene);
 scene();
 $('#hide').onclick=hide;
 $('#play').onclick=()=>play(!playing);

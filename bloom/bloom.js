@@ -257,8 +257,17 @@ function scene(){
   $('h1').textContent=title;
   $('aside').textContent=collapse?'第 三 幕':rift?'第 二 幕':'第 一 幕';
   $('small').textContent=collapse?'拖动黑洞':rift?'星河逆旅':'曼珠沙华';
-  $('#switch').href=rift?'?scene=flower':'?scene=rift';
-  $('#switch').textContent=collapse?'‹ 第二幕　隙间星渡':rift?'‹ 第一幕　彼岸花开':'第二幕　隙间星渡 ›';
+  // Keep both side links in the same order as the scene picker.
+  const picker=$('#acts');
+  for(const offset of [-1,1]){
+    const link=offset<0?$('#prev'):$('#next');
+    const option=picker.options[picker.selectedIndex+offset];
+    link.hidden=!option;
+    if(!option)continue;
+    link.href='?scene='+option.value;
+    const label=option.textContent.replace(' · ','　');
+    link.textContent=offset<0?'‹ '+label:label+' ›';
+  }
   $('#dive').lastChild.textContent=collapse?'引爆':rift?'推近':'花心';
   $('#replay').textContent=collapse?'重启':rift?'重渡':'重绽';
   canvas.ariaLabel=title+(collapse?'，拖动或用方向键移动黑洞':'，方向键旋转')+'，加减键缩放，空格暂停或播放';
@@ -277,7 +286,7 @@ $('#acts').onchange=e=>{
   scene();
   canvas.focus();
 };
-$('#switch').onclick=e=>{
+$('#prev').onclick=$('#next').onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||location.protocol==='file:')return;
   e.preventDefault();
   history.pushState(null,'',e.currentTarget.href);

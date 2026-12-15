@@ -43,21 +43,23 @@ nav{right:3%;bottom:22%;transform:none;flex-direction:column;gap:3px}nav button{
 footer{width:76%;bottom:6%}
 }
 [hidden]{display:none}
-#switch{position:fixed;left:3%;top:calc(46% + clamp(185px,27vh,280px));padding:10px 14px;font-size:14px;background:#140f21cf;border:1px solid #e5a37e85;border-radius:30px}
+#switch{position:fixed;left:3%;top:calc(46% + clamp(185px,27vh,280px));font-size:14px;display:flex;flex-direction:column;gap:7px}
+#switch a{padding:9px 12px;text-align:center;font-size:inherit;background:#140f21cf;border:1px solid #e5a37e85;border-radius:30px}
 .clean #switch{display:none}
 .rift canvas{background:radial-gradient(ellipse at 50% 46%,#08091c,#190f39 38%,#050616 76%)}
 .rift aside,.rift button[aria-pressed=true] svg,.rift #play{background:#333c80;border-color:#96dfff}
-.rift #switch{border-color:#8fa9ce99}
+.rift #switch a{border-color:#8fa9ce99}
 .rift input{background-image:linear-gradient(90deg,#8be1ff var(--t),#ffffff45 var(--t))}
 @media(min-width:761px) and (max-height:740px){main{top:42%}main small{display:none}#switch{top:69%;left:2%}}
-@media(max-width:760px){#switch{top:20%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;padding:7px 12px}}
+@media(max-width:760px){#switch{top:20%;left:50%;transform:translateX(-50%);white-space:nowrap;flex-direction:row;font-size:12px}#switch a{padding:8px 9px}}
 @media(max-height:550px){
-  main{left:9%;top:44%;transform:translate(-50%,-50%)}
+  main{left:9%;top:40%;transform:translate(-50%,-50%)}
   main h1{font-size:min(24px,6vh)}
-  #switch{left:9%;top:68%;transform:translateX(-50%);font-size:11px;padding:6px;white-space:nowrap}
+  #switch{left:max(66px,9%);top:63%;transform:translateX(-50%);font-size:11px;white-space:nowrap;flex-direction:column;gap:3px}
+  #switch a{padding:5px 7px}
 }
 @media(max-height:550px) and (max-width:650px){
-  #switch{left:13%;top:64%}
+  #switch{left:max(66px,13%);top:62%}
   main{left:13%;top:41%}
 }
 #acts{font:16px Georgia,"Songti SC","SimSun",serif;color:#ffe5bb;background:#0d0a19bd;border:1px solid #ffe0a738;padding:7px 10px;border-radius:4px;cursor:pointer}

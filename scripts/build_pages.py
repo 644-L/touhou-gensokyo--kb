@@ -46,6 +46,9 @@ for path in [root / "constellation/index.html", root / "locations/network/index.
     dest.write_text(page, encoding="utf-8")
 
 build_demo(root / "fusheng", target / "fusheng")
+(target / "bloom").mkdir()
+for asset in ("index.html", "bloom.css", "bloom.js", "preview.png"):
+    shutil.copyfile(root / "bloom" / asset, target / "bloom" / asset)
 people = target / "people"
 people.mkdir()
 for asset in ("index.html", "gallery.css", "gallery.js"):

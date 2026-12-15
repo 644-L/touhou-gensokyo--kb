@@ -89,7 +89,7 @@ const BloomAudio = (() => {
     ambGain = g;
     const nodes = [g];
 
-    if (act === 'flower') {
+    if (act === 'flower' || act === 'butterfly') {
       // Warm silk drone (D2 + A2 + soft high harmonic)
       for (const [freq, type, vol] of [[73.42, 'sine', 0.24], [110.0, 'triangle', 0.11], [220.0, 'sine', 0.05]]) {
         const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), og = ctx.createGain();
@@ -204,7 +204,7 @@ const BloomAudio = (() => {
     const nowMs = performance.now();
     if (nowMs - lastStroke < 95 || speed < 10) return;
     lastStroke = nowMs;
-    if (currentAct === 'flower') {
+    if (currentAct === 'flower' || currentAct === 'butterfly') {
       const idx = Math.floor(Math.max(0, Math.min(0.999, 1 - ny)) * SCALE.length);
       chime(SCALE[idx], 1.1, Math.min(0.11, 0.035 + speed * 0.0012), 'triangle', (nx - 0.5) * 14);
     } else if (currentAct === 'rift') {
@@ -219,7 +219,10 @@ const BloomAudio = (() => {
   function pulse(act, nx = 0.5, ny = 0.5) {
     if (!enabled || !ctx || ctx.state !== 'running') return;
     const now = ctx.currentTime;
-    if (act === 'flower') {
+    if (act === 'butterfly') {
+      chime(659.25, 1.6, .09, 'sine');
+      chime(987.77, 2.1, .075, 'sine');
+    } else if (act === 'flower') {
       const base = Math.floor(Math.max(0, Math.min(0.99, 1 - ny)) * (SCALE.length - 3));
       chime(SCALE[base], 1.8, 0.16, 'triangle');
       setTimeout(() => chime(SCALE[base + 2], 1.6, 0.12, 'sine'), 55);

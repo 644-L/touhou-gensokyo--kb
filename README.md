@@ -24,7 +24,7 @@
       </a>
       <br />
       <strong>✨ 弹幕万华镜 · 符卡演武场</strong><br />
-      <sub>原生 WebGL 四幕光影互动：<a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/">彼岸花开</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift">隙间星渡</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse">引力坍缩</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass">时间破碎</a></sub>
+      <sub>原生 WebGL 五幕光影互动：<a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/">彼岸花开</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift">隙间星渡</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse">引力坍缩</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass">时间破碎</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=butterfly">幽蝶千重</a></sub>
     </td>
     <td width="50%" align="center">
       <a href="https://644-l.github.io/touhou-gensokyo--kb/constellation/">
@@ -76,7 +76,7 @@
 
 | 展馆 | 在线直达 | 离线入口 | 亮点与玩法 |
 |---|---|---|---|
-| **✨ 弹幕万华镜** | [进入演武场](https://644-l.github.io/touhou-gensokyo--kb/bloom/) | `bloom/index.html` | 原生 WebGL 四幕光影：花开、星流隧道、黑洞引力透镜、碎裂星钟，全支持拖拽与时间轴倒放。 |
+| **✨ 弹幕万华镜** | [进入演武场](https://644-l.github.io/touhou-gensokyo--kb/bloom/) | `bloom/index.html` | 原生 WebGL 五幕光影：花开、星流隧道、黑洞引力透镜、碎裂星钟、幽蝶化樱，全支持拖拽与时间轴倒放。 |
 | **🌌 众生星官图** | [打开星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/) | `constellation/index.html` | 179 颗人物星、三界立体星盘/星云、三套画风、关系最短路径寻路、33 场异变点亮。 |
 | **🎴 人物图鉴** | [翻阅图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/) | `people/index.html` | 200 份人物与组合档案 + 165 张立绘，按能力/符卡/作品/种族叠加检索，直通星图与行旅。 |
 | **🗺️ 行旅手册** | [规划旅程](https://644-l.github.io/touhou-gensokyo--kb/locations/network/) | `locations/network/index.html` | 141 个标记地点可达性推演，自由开关飞行、天气敏感与跨界通行，比较去程与返程。 |
@@ -89,7 +89,7 @@
 
 ## 🧭 推门先逛四站
 
-### 第一站 · 弹幕万华镜（四幕光影演武）
+### 第一站 · 弹幕万华镜（五幕光影演武）
 
 无需安装插件，打开浏览器即可自由拖动镜头、拨动底部时间轴暂停或倒放：
 
@@ -97,6 +97,7 @@
 - **第二幕 · [隙间星渡](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=rift)** — 红彼岸花拆解卷成星流隧道，穿过三重光环后在尽头重聚为蓝花，拖时间轴可逆向回渡。
 - **第三幕 · [引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse)** — 拖动黑洞观察背景星河被引力透镜掰成内外双像，点击「引爆」释放冰蓝冲击波。
 - **第四幕 · [时间破碎](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass)** — 点击星钟从落点裂成玻璃碎片，每片独立进入停时、顺行、逆行或快进，倒拖时间轴可看碎镜重圆。
+- **第五幕 · [幽蝶千重](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=butterfly)** — 靠近巨蝶或点「惊蝶」，让 270 只小蝶绕指飞舞。长按聚蝶，松手看蝶群化作一树夜樱。
 
 ### 第二站 · 雾之湖的五分钟谜题（众生星官图）
 

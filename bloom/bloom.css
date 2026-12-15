@@ -79,3 +79,6 @@ footer{width:76%;bottom:6%}
 body[data-palette="1"]:not(.rift):not(.collapse):not(.glass) canvas{background:radial-gradient(ellipse at 50% 46%,#3c1438 0,#1d0a24 28%,transparent 60%),radial-gradient(ellipse at 24% 95%,#26133b,transparent 64%),#080612}
 body[data-palette="2"]:not(.rift):not(.collapse):not(.glass) canvas{background:radial-gradient(ellipse at 50% 46%,#0e2d4a 0,#0b1730 28%,transparent 60%),radial-gradient(ellipse at 24% 95%,#131f3b,transparent 64%),#050712}
 body[data-palette="3"]:not(.rift):not(.collapse):not(.glass) canvas{background:radial-gradient(ellipse at 50% 46%,#46210c 0,#240e09 28%,transparent 60%),radial-gradient(ellipse at 24% 95%,#2a140d,transparent 64%),#090508}
+body.butterfly[data-palette="1"] #sky{background:radial-gradient(ellipse at 50% 46%,#241845,#101331 44%,#060819 80%)}
+.butterfly aside,.butterfly button[aria-pressed=true] svg,.butterfly #play{background:#613765;border-color:#f5bce9}
+.butterfly input{background-image:linear-gradient(90deg,#f5bce9 var(--t),#ffffff45 var(--t))}

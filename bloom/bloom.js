@@ -420,6 +420,10 @@ function loop(now){
       triggerShake(.85);
       if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
     }
+    if(glass && prevT<clockwork.SHATTER_T && t>=clockwork.SHATTER_T){
+      t=clockwork.SHATTER_T-.01;
+      shatter(.5,.475);
+    }
     if(typeof BloomAudio!=='undefined') BloomAudio.tick(t,playing,speed);
     dirty=true;
   }

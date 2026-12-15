@@ -68,3 +68,7 @@ footer{width:76%;bottom:6%}
 .collapse aside,.collapse button[aria-pressed=true] svg,.collapse #play{background:#893919;border-color:#ffd294}
 .collapse #dive svg{box-shadow:0 0 18px #ff713655;border-color:#ed9754}
 @media(max-width:520px){#acts{font-size:13px;padding:6px 2px}header div button{min-width:33px}}
+#glass{pointer-events:none;background:#030419}
+.glass #sky{cursor:crosshair}
+.glass aside,.glass button[aria-pressed=true] svg,.glass #play{background:#155468;border-color:#96faff}
+.glass input{background-image:linear-gradient(90deg,#79edea var(--t),#ffffff45 var(--t))}

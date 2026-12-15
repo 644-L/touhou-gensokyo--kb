@@ -158,6 +158,7 @@ addEventListener('resize',resize);
 canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
 canvas.addEventListener('webglcontextrestored',()=>{draw=renderer();dirty=true});
 
+let glass=false, clockwork;
 let rift=false, collapse=false, horizon, lensX=0, lensY=.05;
 function moveLens(dx,dy){
   lensX=clamp(lensX+dx,-.84,.84);
@@ -166,6 +167,13 @@ function moveLens(dx,dy){
 }
 function frame(){
   cursor=lineCursor=0;
+  if(glass)clockwork.frame();
+  else particles();
+  track.value=t;
+  track.style.setProperty('--t',t/24*100+'%');
+  $('output').value='00:'+String(Math.floor(t)).padStart(2,'0');
+}
+function particles(){
   const w=canvas.width,h=canvas.height, unit=Math.min(w*.32,h*.302);
   const dot=clamp(unit/227,.68,2.5);
   const cy=cos(pitch),sy=sin(pitch);
@@ -176,9 +184,6 @@ function frame(){
   else if(rift)riftFrame(w,h,unit,dot);
   else flower(w,h,unit,dot,cy,sy);
   draw();
-  track.value=t;
-  track.style.setProperty('--t',t/24*100+'%');
-  $('output').value='00:'+String(Math.floor(t)).padStart(2,'0');
 }
 function flower(w,h,unit,dot,cy,sy){
   const scatter=ease((t-17)/6.8);
@@ -235,7 +240,7 @@ function rotate(dx,dy){
   pitch=clamp(pitch+dy,-PI/2,PI/2);
   dirty=true;
 }
-function magnify(factor){target=clamp(target*factor,.48,10)}
+function magnify(factor){target=clamp(target*factor,glass?1:.48,glass?3:10)}
 function hide(){
   document.body.classList.toggle('clean');
   canvas.focus();
@@ -244,19 +249,23 @@ function scene(){
   // Old shared links used only the fragment. A scene query also survives
   // clients that strip fragments and gives each act its own cache key.
   const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
+  glass=act==='glass';
+  $('#glass').hidden=!glass;
+  document.body.classList.toggle('glass',glass);
+  if(glass && !clockwork)clockwork=makeGlass();
   rift=act==='rift';
   collapse=act==='collapse';
   if(collapse && !horizon)horizon=makeHorizon();
-  $('#acts').value=collapse?'collapse':rift?'rift':'flower';
+  $('#acts').value=glass?'glass':collapse?'collapse':rift?'rift':'flower';
   document.body.classList.toggle('collapse',collapse);
-  $('p').textContent=collapse?'拖动黑洞弯折星河　·　滚轮或双指缩放　·　轻点空白隐藏界面':'拖动旋转　·　滚轮或双指缩放　·　轻点空白隐藏界面';
+  $('p').textContent=glass?'轻点任意位置击碎星钟　·　拖动偏转碎片　·　H 隐藏界面':collapse?'拖动黑洞弯折星河　·　滚轮或双指缩放　·　轻点空白隐藏界面':'拖动旋转　·　滚轮或双指缩放　·　轻点空白隐藏界面';
   lensX=0; lensY=.05;
   document.body.classList.toggle('rift',rift);
-  const title=collapse?'引力坍缩':rift?'隙间星渡':'彼岸花开';
+  const title=$('#acts').selectedOptions[0].textContent.split(' · ')[1];
   document.title=title+' · 弹幕万华镜 | 幻想乡万象录';
   $('h1').textContent=title;
-  $('aside').textContent=collapse?'第 三 幕':rift?'第 二 幕':'第 一 幕';
-  $('small').textContent=collapse?'拖动黑洞':rift?'星河逆旅':'曼珠沙华';
+  $('aside').textContent=glass?'第 四 幕':collapse?'第 三 幕':rift?'第 二 幕':'第 一 幕';
+  $('small').textContent=glass?'轻触破时':collapse?'拖动黑洞':rift?'星河逆旅':'曼珠沙华';
   // Keep both side links in the same order as the scene picker.
   const picker=$('#acts');
   for(const offset of [-1,1]){
@@ -268,13 +277,13 @@ function scene(){
     const label=option.textContent.replace(' · ','　');
     link.textContent=offset<0?'‹ '+label:label+' ›';
   }
-  $('#dive').lastChild.textContent=collapse?'引爆':rift?'推近':'花心';
-  $('#replay').textContent=collapse?'重启':rift?'重渡':'重绽';
-  canvas.ariaLabel=title+(collapse?'，拖动或用方向键移动黑洞':'，方向键旋转')+'，加减键缩放，空格暂停或播放';
-  track.ariaLabel=collapse?'坍缩进度':rift?'穿越进度':'花期进度';
-  const steps=collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
+  $('#dive').lastChild.textContent=glass?'击碎':collapse?'引爆':rift?'推近':'花心';
+  $('#replay').textContent=glass?'重演':collapse?'重启':rift?'重渡':'重绽';
+  canvas.ariaLabel=title+(glass?'，点击击碎，方向键偏转碎片':collapse?'，拖动或用方向键移动黑洞':'，方向键旋转')+'，加减键缩放，空格暂停或播放';
+  track.ariaLabel=glass?'破碎进度':collapse?'坍缩进度':rift?'穿越进度':'花期进度';
+  const steps=glass?['星钟','碎裂','错时','复原']:collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
   document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
-  t=collapse?3:rift?5:8;
+  t=glass?2:collapse?3:rift?5:8;
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
   play(!reduced);
   tour(!reduced);
@@ -297,8 +306,13 @@ scene();
 $('#hide').onclick=hide;
 $('#play').onclick=()=>play(!playing);
 $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
-$('#reset').onclick=()=>{lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
-$('#dive').onclick=()=>{if(collapse){t=13.5;play(true);return}target=target>2?1:(rift?2.6:7)};
+$('#reset').onclick=()=>{if(glass){clockwork.fracture(.5,.475);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
+function shatter(x,y){
+  clockwork.fracture(x,y);
+  t=3;
+  play(true);
+}
+$('#dive').onclick=()=>{if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);return}target=target>2?1:(rift?2.6:7)};
 $('#replay').onclick=()=>{t=0;play(true)};
 $('#speed').onclick=e=>{
   speed=({1:.5,.5:.25,.25:2,2:1})[speed];
@@ -342,7 +356,9 @@ canvas.onpointermove=e=>{
 };
 canvas.onpointerup=e=>{
   fingers.delete(e.pointerId);
-  if(travel<=5)hide();
+  if(travel>5)return;
+  if(glass && !document.body.classList.contains('clean'))shatter(e.x/innerWidth,e.y/innerHeight);
+  else hide();
 };
 canvas.onlostpointercapture=e=>fingers.delete(e.pointerId);
 document.onkeydown=e=>{

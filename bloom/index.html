@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>彼岸花开 · 弹幕万华镜 | 幻想乡万象录</title>
-<link rel="stylesheet" href="bloom.css?v=4">
+<link rel="stylesheet" href="bloom.css?v=5">
 </head>
 <body>
 <canvas id="sky" tabindex="0" aria-label="立体彼岸花，方向键旋转，加减键缩放，空格暂停或播放"></canvas>
+<canvas id="glass" hidden aria-hidden="true"></canvas>
 <header>
 <a href="../index.html">‹　万象录</a><b><select id="acts" aria-label="选择幕次">
 <option value="flower">第一幕 · 彼岸花开</option>
 <option value="rift">第二幕 · 隙间星渡</option>
 <option value="collapse">第三幕 · 引力坍缩</option>
+<option value="glass">第四幕 · 时间破碎</option>
 </select></b>
 <div><button id="screen" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
 <button id="hide" title="隐藏界面，轻点画面恢复 (H)" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM3 21L21 3"/><circle cx="12" cy="12" r="3"/></svg></button></div>
@@ -36,7 +38,8 @@
 <output>00:08</output>
 <button id="replay" title="从头播放">重绽</button>
 </section></footer>
+<script src="glass.js?v=5"></script>
 <script src="collapse.js?v=3"></script>
 <script src="rift.js?v=2"></script>
-<script src="bloom.js?v=4"></script>
+<script src="bloom.js?v=5"></script>
 </body></html>

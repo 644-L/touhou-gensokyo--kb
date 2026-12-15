@@ -12,7 +12,7 @@ def build_demo(source, target):
     if re.search(forbidden, html) or "connect-src 'none'" not in html:
         raise ValueError("Check demo privacy and host independence")
     images = set(re.findall(r"art/\d\d\.webp", html))
-    if images != {f"art/{i:02}.webp" for i in range(86)}:
+    if images != {f"art/{i:02}.webp" for i in range(87)}:
         raise ValueError("Image list changed. Review before publishing.")
     allowed = images | {"index.html", "README.md"}
     for entry in source.rglob("*"):

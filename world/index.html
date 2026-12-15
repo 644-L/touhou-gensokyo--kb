@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09152e">
+<title>雾之湖入夜 · 掌中世界 | 幻想乡万象录</title>
+<link rel="stylesheet" href="world.css?v=1">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="back" viewBox="0 0 24 24"><path d="M21 12H3l8-8M3 12l8 8"/></symbol>
+  <symbol id="hide" viewBox="0 0 24 24"><path d="M1 12Q12-3 23 12Q12 27 1 12ZM4 21 20 3"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+  <symbol id="quality" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+  <symbol id="fly" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="7"/><path d="m17 4 3-.8L19 6"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="M2 21h20M4 21V9m16 12V9M2 9l3-6 3 6zm14 0 3-6 3 6zM8 20V10l4-8 4 8v10m-6 1v-6h4v6"/><circle cx="12" cy="10" r="1.3"/></symbol>
+  <symbol id="boat" viewBox="0 0 24 24"><path d="M1 15h22l-4 4H5zM11 15V2L3 12h8m3 0V4l6 8zm-12 9q2 2 5 0 2 2 5 0 2 2 5 0 3 2 5 0"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M3 5v6h6m-6 0a9 9 0 1 1 1 6"/></symbol>
+  <symbol id="weather" viewBox="0 0 24 24"><path d="M6 18a4 4 0 1 1 .2-8 6 6 0 0 1 12-.4 4.2 4.2 0 0 1 0 8.4zM2 5l3 1M12 1v1M6 1l1 2"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M10 2a10 10 0 1 0 12 13A9 9 0 0 1 10 2zm8 0q0 5 4 5-4 0-4 5 0-5-4-5 4 0 4-5Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M12 2v2M3 17h18c-5-3 0-12-9-13-9 1-4 10-9 13zm6 2q3 5 6 0"/></symbol>
+</svg>
+<canvas id="lake" tabindex="0" aria-label="雾之湖立体沙盘。方向键旋转，加减键缩放，空格切换昼夜流动，H 隐藏或显示界面。"></canvas>
+<div id="loading" role="status">正在点亮雾之湖…</div>
+<div id="hud" hidden>
+  <header>
+    <a href="../index.html"><svg><use href="#back"/></svg>万象录</a>
+    <span>掌中世界</span>
+    <div>
+      <button id="sound" title="环境声与钟声" aria-label="环境声与钟声" aria-pressed="false"><svg><use href="#bell"/></svg></button>
+      <button id="low" title="省电画质" aria-label="省电画质" aria-pressed="false"><svg><use href="#quality"/></svg></button>
+      <button id="screen" title="全屏" aria-label="切换全屏"><svg><use href="#full"/></svg></button>
+      <button id="hideUI" title="隐藏界面 (H)" aria-label="隐藏界面"><svg><use href="#hide"/></svg></button>
+    </div>
+  </header>
+  <section class="title">
+    <span>第一景</span>
+    <h1>雾之湖入夜</h1>
+    <small>红魔馆</small>
+  </section>
+  <nav aria-label="游览视角">
+    <button id="tour" aria-pressed="false"><svg><use href="#fly"/></svg>巡游</button>
+    <button id="castle" aria-pressed="false"><svg><use href="#house"/></svg>钟楼</button>
+    <button id="pier" aria-pressed="false"><svg><use href="#boat"/></svg>栈桥</button>
+    <button id="home"><svg><use href="#reset"/></svg>全景</button>
+  </nav>
+  <section class="atmosphere">
+    <div id="choices" hidden>
+      <button data-sky="clear" aria-pressed="true">晴空</button>
+      <button data-sky="mist">湖雾</button>
+      <button data-sky="rain">细雨</button>
+      <button data-sky="snow">落雪</button>
+      <button data-sky="red">红雾异变</button>
+    </div>
+    <button id="sky" aria-expanded="false" aria-controls="choices"><svg><use href="#weather"/></svg><span>晴空</span><b>⌃</b></button>
+  </section>
+  <section class="clock" aria-label="昼夜">
+    <button id="cycle" aria-label="自动流转昼夜" aria-pressed="false" title="自动流转昼夜（空格）"><svg><use href="#play"/></svg></button>
+    <output for="hour" id="now">19:36</output>
+    <div class="line">
+      <input type="range" id="hour" aria-label="时间" min="0" max="1439" step="1" value="1176">
+      <div class="stops">
+        <button data-hour="0">子夜</button><button data-hour="6">清晨</button><button data-hour="12">正午</button><button data-hour="18">黄昏</button><button data-hour="22">月夜</button>
+      </div>
+    </div>
+  </section>
+  <p class="credit">同人微缩景观</p>
+  <div id="hint" role="status">拖动旋转　·　滚轮或双指缩放　·　点水泛起涟漪</div>
+</div>
+<div id="fallback" hidden>
+  <img data-src="preview.webp" alt="雾之湖与红魔馆夜景实机预览">
+  <p>当前仅显示静态预览。请开启浏览器图形加速后重试。</p>
+  <a href="../index.html">返回万象录</a>　<button onclick="location.reload()">重新载入</button>
+</div>
+<script src="three.min.js"></script>
+<script src="island.js?v=1"></script>
+<script src="light.js?v=1"></script>
+<script src="scene.js?v=1"></script>
+<script src="world.js?v=1"></script>
+</body>
+</html>

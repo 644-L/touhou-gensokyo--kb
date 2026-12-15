@@ -6,7 +6,7 @@
 
 *山川有迹，众生有名。从雾之湖的琪露诺出发，沿着人物关系走几步，才能遇见八云紫？*
 
-**[🌐 在线进入《幻想乡万象录》](https://644-l.github.io/touhou-gensokyo--kb/)** · **[✨ 弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)** · **[🌌 3D 众生星官图](https://644-l.github.io/touhou-gensokyo--kb/constellation/)** · **[🎴 人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)** · **[🗺️ 行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)** · **[🌸 夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)**
+**[🌐 在线进入《幻想乡万象录》](https://644-l.github.io/touhou-gensokyo--kb/)** · **[🌏 掌中世界](https://644-l.github.io/touhou-gensokyo--kb/world/)** · **[✨ 弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)** · **[🌌 3D 众生星官图](https://644-l.github.io/touhou-gensokyo--kb/constellation/)** · **[🎴 人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)** · **[🗺️ 行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)** · **[🌸 夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)**
 
 [下载完整离线包](https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip) · [建设规划](docs/ROADMAP.md) · [资料总目](CATALOG.md) · [来源与许可](NOTICE.md) · [提交纠错](CONTRIBUTING.md)
 
@@ -76,6 +76,7 @@
 
 | 展馆 | 在线直达 | 离线入口 | 亮点与玩法 |
 |---|---|---|---|
+| **🌏 掌中世界** | [雾之湖入夜](https://644-l.github.io/touhou-gensokyo--kb/world/) | `world/index.html` | 转动湖岛，拨动昼夜，在钟楼与栈桥之间看细雨、落雪与红雾。 |
 | **✨ 弹幕万华镜** | [进入演武场](https://644-l.github.io/touhou-gensokyo--kb/bloom/) | `bloom/index.html` | 六幕光影：花开、星流隧道、黑洞引力透镜、碎裂星钟、幽蝶化樱、万镜绘光，全支持拖拽与时间轴倒放。 |
 | **🌌 众生星官图** | [打开星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/) | `constellation/index.html` | 179 颗人物星、三界立体星盘/星云、三套画风、关系最短路径寻路、33 场异变点亮。 |
 | **🎴 人物图鉴** | [翻阅图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/) | `people/index.html` | 200 份人物与组合档案 + 165 张立绘，按能力/符卡/作品/种族叠加检索，直通星图与行旅。 |
@@ -88,6 +89,16 @@
 ---
 
 ## 🧭 推门先逛四站
+
+### [🌏 掌中世界 · 雾之湖入夜](https://644-l.github.io/touhou-gensokyo--kb/world/)
+
+[![雾之湖入夜实机截图，薄雾中的红魔馆亮起窗灯，栈桥伸向倒影](world/preview.webp)](https://644-l.github.io/touhou-gensokyo--kb/world/)
+
+先点「黄昏」，再按时间旁的播放键。等窗灯映进湖里，点一下水面，看看倒影怎样散开。左下角的天气菜单里藏着[红雾异变](https://644-l.github.io/touhou-gensokyo--kb/world/?sky=red)。
+
+- 拖动旋转，滚轮或双指缩放。点「巡游」绕岛，选「钟楼」和「栈桥」看近景，点「全景」归位。
+- 点铃铛开启环境声，昼夜自动流转时整点鸣钟。点空白处或按 H 隐藏与恢复界面。设备发热时可点叠层图标切到省电画质。
+- 微缩景观、钟楼造型和异变效果为同人演绎。解压后保留整个 `world/` 目录即可离线游览。需要 WebGL，无法启用时显示实机静态图。
 
 ### 第一站 · 弹幕万华镜（六幕光影演武）
 

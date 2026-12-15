@@ -13,6 +13,8 @@
 
 - **[人物图鉴](people/README.md)** 汇集[逐页来源](characters/SOURCES.md)和[考据补录](characters/人物与符卡考据补录.json)。浮生人物立绘由 AI 辅助生成，供同人展示。角色外观、服饰与星域分组可能与原作不同。原作及第三方内容的权利仍归各自权利人。
 
+- **[掌中世界](world/index.html)** 的建筑、地貌、昼夜与红雾特效采用程序化同人设计，场景比例和方位不作原作地理依据。声音由浏览器合成，预览图为实机截图。[Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) 随页提供，版权归 three.js authors，适用独立的 [MIT 许可](world/three-LICENSE.txt)。
+
 ## 引用示例
 
 > 资料整理自 644-L《东方幻想乡知识库》及 [THBWiki「博丽灵梦」页面贡献者](https://thwiki.cc/博丽灵梦)。整理者原创部分采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，Wiki 文本依页面标注。此次使用节选了登场记录，并按作品重新排序。

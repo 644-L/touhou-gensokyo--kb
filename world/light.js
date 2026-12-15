@@ -1,0 +1,209 @@
+/* Colours in these shaders are display RGB. No textures or external assets. */
+function lakeMaterials(T, env) {
+  const globals = `
+    uniform float hour, time, day, dusk, storm, snow, mist, red, mirror, aspect;
+    uniform vec3 lightDir;
+    float hash(vec2 p) {
+      vec3 q=fract(p.xyx*.1031);
+      q+=dot(q,q.yzx+33.33);
+      return fract((q.x+q.y)*q.z);
+    }
+    float noise(vec2 p){
+      vec2 i=floor(p), f=fract(p);
+      f=f*f*(3.-2.*f);
+      return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),
+                 mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);
+    }
+    float clouds(vec2 p) {
+      mat2 m=mat2(1.6,1.2,-1.2,1.6);
+      return .52*noise(p)+.26*noise(m*p)+.14*noise(m*m*p)+.08*noise(m*m*m*p);
+    }
+    float on(float k) {
+      float t=mod(hour+10.,24.)+14.;
+      float off= k<17.4 ? 29.87 : 25.+fract(k*15.1)*4.74;
+      return smoothstep(k,k+.23,t)*(1.-smoothstep(off,off+.5,t));
+    }
+    vec3 air(vec3 c, vec3 p) {
+      float depth=distance(cameraPosition,p);
+      float fog=clamp((depth-15.)*.003+max(0.,depth-30.)*.008,0.,.21);
+      vec3 haze=mix(vec3(.32,.39,.73),vec3(.81,.89,1.),day);
+      haze=mix(haze,vec3(1.,.48,.58),dusk*.77);
+      float roll=clouds(p.xz*.51+vec2(.086*time,.02*time));
+      float low=1.-smoothstep(-.4,1.86,p.y);
+      float steam=smoothstep(.37,.85,roll)*low;
+      float reach=length(p.xz-vec2(0.,-3.))+.55*p.y-3.*roll;
+      float scarlet=red*(1.-smoothstep(-3.+red*17.,1.+red*17.,reach));
+      c=mix(c,haze,clamp(fog+.17*storm+steam*(.25+mist*.68),0.,.86));
+      return mix(c,vec3(.93,.035,.17)*(.61+.75*roll),scarlet*(.12+.61*steam+.12*low));
+    }
+  `;
+  const shader=(vertexShader,fragmentShader,options={})=>new T.ShaderMaterial({
+    uniforms:env,vertexShader:globals+vertexShader,fragmentShader:globals+fragmentShader,...options
+  });
+  const sky=shader(`
+    varying vec2 st;
+    void main(){st=uv;gl_Position=vec4(position.xy,1.,1.);}
+  `,`
+    varying vec2 st;
+    uniform vec2 moon;
+    float stars(vec2 q, float s, float density) {
+      vec2 uv=q*s, cell=floor(uv);
+      float h=hash(cell);
+      if(h<density)return 0.;
+      vec2 d=fract(uv)-.17-.66*vec2(hash(cell+4.),hash(cell-3.));
+      float mag=hash(cell+7.);
+      float a=.65+.35*sin(time*(.67+mag)+h*410.);
+      float r=length(d);
+      float crosslight=max(0.,1.-abs(d.x*d.y)*740.)*max(0.,1.-r*4.3);
+      return a*(exp(-r*(28.+mag*58.))*2.7+crosslight*step(.88,mag));
+    }
+    void main(){
+      vec2 uv=vec2(st.x, mix(st.y,1.-st.y,mirror));
+      vec2 p=uv*vec2(aspect,1.);
+      float t=abs(uv.y-.43);
+      vec3 zenith=mix(vec3(.004,.013,.079),vec3(.079,.413,.72),day);
+      vec3 horizon=mix(vec3(.065,.216,.505),vec3(.81,.968,1.),day);
+      horizon=mix(horizon,vec3(1.,.532,.385),dusk);
+      zenith=mix(zenith,vec3(.245,.144,.388),dusk*.86);
+      vec3 c=mix(horizon,zenith,smoothstep(0.,.63,t+.08));
+      float billow=clouds(p*vec2(3.2,5.6)+vec2(.008*time,2.));
+      float bank=clouds(p*vec2(4.,11.)+billow*1.82+vec2(time*.011,0.));
+      float rim=clouds(p*vec2(10.,38.)+bank*1.5);
+      float belt=1.-smoothstep(.0,.39,abs(uv.y-.38-.23*(billow-.5)));
+      vec3 vapour=mix(vec3(.225,.37,.84),vec3(.965,.99,1.),day);
+      vapour=mix(vapour,vec3(1.,.73,.61),dusk);
+      c=mix(c,vapour,smoothstep(.31,.86,bank*.81+rim*.19)*(.17+.72*belt));
+      float ribbon=abs(uv.y-.19-uv.x*.62+.27*(billow-.5));
+      c+=vec3( .199,.099,.45)*exp(-ribbon*6.)*bank*(1.-day);
+      float veil=abs(uv.y-.54-.22*sin(uv.x*5.+billow*.83)-.22*bank);
+      c+=vec3(.016,.31,.34)*exp(-veil*14.)*bank*(1.-max(day,dusk));
+      vec2 dp=(uv-moon)*vec2(aspect,1.);
+      float d=length(dp),radius=.052*min(1.,aspect*1.33);
+      float u=d/radius;
+      vec3 lamp=mix(vec3(.68,.87,1.),vec3(1.,.861,.548),max(day,dusk));
+      c+=lamp*(.21*exp(-u*.54)+.48*exp(-abs(u-1.)*3.));
+      float pits=smoothstep(.47,.68,clouds(dp*57.));
+      c=mix(c,lamp*(1.27-.31*pits*(1.-day)),1.-smoothstep(.98,1.02,u));
+      c+=lamp*.08*exp(-abs(u-1.54)*108.);
+      float dust=stars(p,26.,.81)+stars(p+8.,75.,.89)*.75;
+      c+=vec3(.94,.92,1.)*dust*(1.-day)*(1.-belt*.56);
+      c=mix(c,c*.48+vec3(.076,.092,.158),storm*.85);
+      c=mix(c,c*vec3(1.,.16,.21)+vec3(.24,.015,.046)*bank,red);
+      float bite=length(dp/radius+vec2(.36*(1.-red),.04));
+      c=mix(c,vec3(.19,.013,.07),red*red*(1.-smoothstep(.82,.865,bite)));
+      c+=vec3(.94,.171,.039)*red*exp(-abs(u-.93)*19.);
+      c*=1.-.41*smoothstep(.24,.75,length(uv-.5));
+      gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/255.,1.);
+    }
+  `,{depthWrite:false,depthTest:false});
+  const surface=`
+    attribute vec3 tint;
+    attribute float lamp;
+    varying vec3 p,n,base;
+    varying float k;
+    void main(){
+      p=(modelMatrix*vec4(position,1.)).xyz;
+      n=mat3(modelMatrix)*normal; k=lamp; base=tint;
+      gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+    }
+  `;
+  const land=shader(surface,`
+    varying vec3 p,n,base;
+    varying float k;
+    uniform sampler2D shade;
+    uniform mat4 shadeVP;
+    float exposed(vec3 N){
+      vec4 l=shadeVP*vec4(p+.032*N,1.);
+      vec3 s=l.xyz*.5+.5;
+      float v=0.;
+      for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+        v+=step(s.z-.00072,texture2D(shade,s.xy+vec2(float(i),float(j))*.0008).x);
+      }
+      return v/9.;
+    }
+    void main(){
+      if(mirror>.5 && p.y<0.)discard;
+      vec3 N=normalize(n);
+      if(!gl_FrontFacing)N=-N;
+      float top=max(0.,N.y);
+      float sun=max(0.,dot(N,lightDir))*exposed(N);
+      float edge=pow(max(0.,1.-abs(dot(normalize(cameraPosition-p),N))),3.);
+      vec3 ambient=mix(vec3(.36,.39,.64),vec3(.70,.78,.88),day);
+      vec3 beam=mix(vec3(.41,.49,.78),vec3(.61,.53,.38),day);
+      beam=mix(beam,vec3(1.,.49,.23),dusk);
+      vec3 albedo=mix(base,vec3(.965,.983,1.),snow*smoothstep(.22,.74,N.y+noise(p.xz*9.)*.22));
+      float ao=smoothstep(-.48,.52,p.y);
+      vec3 col=albedo*(ambient*(.76+.19*top+.1*N.x)+beam*sun*(1.-.63*storm));
+      col+=vec3(.11,.205,.41)*edge*(.26+sun);
+      col*=.62+.38*ao;
+      if(k>0.)col=mix(vec3(.069,.113,.23)+.28*sun,base*1.24,on(k));
+      if(k<0.)col=base*(k< -1.5?.88:1.28);
+      if(k< -3.5)col=base*(1.36-.46*day);
+      gl_FragColor=vec4(air(col,p),1.);
+    }
+  `,{side:T.DoubleSide});
+  const lake=shader(surface,`
+    varying vec3 p;
+    uniform sampler2D reflection;
+    uniform vec2 resolution;
+    uniform vec4 taps[6];
+    uniform float rippleTime;
+    void main(){
+      vec2 q=p.xz*vec2(2.,6.4);
+      float w=noise(q+vec2(time*.41,time*.83))-.5;
+      float h=noise(2.26*q-vec2(time*1.13,.71*time))-.5;
+      float a=w+.55*h;
+      for(int i=0;i<6;i++){
+        float age=rippleTime-taps[i].z;
+        float r=length(p.xz-taps[i].xy)-age*1.69;
+        a+=sin(r*24.)*exp(-abs(r)*3.-age*.98)*taps[i].w;
+      }
+      if(storm>.5 && snow<.5){
+        vec2 cell=p.xz*1.65;
+        float age=fract(time*1.82+hash(floor(cell)));
+        float radius=length(fract(cell)-.5);
+        a+=.42*exp(-abs(radius-.49*age)*52.)*(1.-age);
+      }
+      a*=1.+storm*.78;
+      vec2 uv=gl_FragCoord.xy/resolution;
+      uv.y=1.-uv.y;
+      uv+=vec2(.004*h/aspect,.022*a)*min(2.,29./distance(cameraPosition,p));
+      vec3 reflected=texture2D(reflection,uv).rgb;
+      float f=pow(1.-abs(normalize(cameraPosition-p).y),2.);
+      float shore=length((p.xz-vec2(0.,1.))*vec2(.14,.158));
+      float light=.5+.5*cos(p.z*1.5+w*1.4);
+      vec3 c=mix(vec3(.008,.19,.315),vec3(.042,.49,.676),day);
+      c+=vec3(.012,.38,.339)*smoothstep(.58,1.14,shore)+.047*light;
+      c=mix(c,reflected,clamp(.39+.39*f+.26*reflected.r,.41,.94));
+      c+=smoothstep(.38,.63,a)*vec3(.34,.55,.62)*(.42+.49*light);
+      gl_FragColor=vec4(air(c,p),1.);
+    }
+  `,{side:T.DoubleSide});
+  const spark=shader(`
+    attribute vec3 tint;
+    attribute vec2 kind;
+    uniform float focal;
+    varying vec3 color;
+    void main(){
+      vec3 p=position;
+      float k=kind.y, a=on(k);
+      if(k<0.){
+        float u=position.x*215.;
+        p+=vec3(.38*sin(u+time),.26*cos(.79*time+u),.34*cos(time+2.*u));
+        a=(1.-day)*(.46+.44*sin(u+time*1.8));
+      }
+      vec4 mv=viewMatrix*vec4(p,1.);
+      gl_Position=projectionMatrix*mv;
+      gl_PointSize=clamp(kind.x*focal/-mv.z,1.,246.);
+      color=a*tint;
+    }
+  `,`
+    varying vec3 color;
+    void main(){
+      float d=2.*length(gl_PointCoord-.5);
+      float a=max(0.,1.-d);
+      gl_FragColor=vec4(color*(.48*a*a+1.22*pow(a,15.)),1.);
+    }
+  `,{transparent:true,depthWrite:false,blending:T.AdditiveBlending});
+  return {land,lake,sky,spark};
+}

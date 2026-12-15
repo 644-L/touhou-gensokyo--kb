@@ -131,7 +131,7 @@
 
 ### 第三站 · 今天想去哪儿？（行旅手册 & 山水绘卷）
 
-![幻想乡山水卷，同人构图，AI 生成](locations/atlas/landscape-v1.png)
+[![幻想乡山水卷 02（26 处全景横卷），同人构图，AI 生成](locations/atlas/landscape-v2.png)](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/landscape-v2.html)
 
 在 [行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/) 从人间之里起步，挑一张委托实际试走：
 

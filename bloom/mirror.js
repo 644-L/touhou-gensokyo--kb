@@ -109,7 +109,39 @@ function makeMirrors(){
     c.restore();
   }
 
-  // Draw each stroke once into a cached layer. Rebuild on edit, never on a timer.
+  // Keep ink age independent of the looping playhead and playback speed.
+  const fullLight=1, lifetime=4;
+  let clock=0, pinned=false, strength=0, paintedAt=0;
+  const opacity=age=>1-ease((age-fullLight)/(lifetime-fullLight));
+  function advance(seconds){
+    if(pinned || !strokes.length)return;
+    clock+=seconds;
+    // Trim the oldest samples, even while a long stroke is still in progress.
+    while(strokes.length){
+      const first=strokes[0];
+      let i=0;
+      while(i<first.length && clock-first[i][2]>=lifetime)i++;
+      if(i){first.splice(0,i);rebuild=true}
+      if(first.length || first===active)break;
+      strokes.shift();
+    }
+    if(!strokes.length){strength=0;return}
+    const first=strokes[0][0];
+    const last=strokes[strokes.length-1].at(-1);
+    strength=last ? opacity(clock-last[2]) : 0;
+    // Keep the raster cached until there is a visible fade gradient.
+    if(first && last && clock-first[2]>fullLight && last[2]-first[2]>.035 &&
+       clock-paintedAt>=1/24)rebuild=true;
+  }
+  function togglePin(){
+    pinned=!pinned;
+    const button=$('#pin');
+    button.setAttribute('aria-pressed',String(pinned));
+    button.lastChild.textContent=pinned?'常驻':'渐隐';
+    button.title=pinned?'切换为自动渐隐':'切换为常驻，保留光迹';
+    for(const stroke of strokes)for(const sample of stroke)sample[2]=clock;
+    rebuild=dirty=true;
+  }
   function stamp(path,colors){
     const [a,b,g]=colors;
     const c=ink;
@@ -125,21 +157,40 @@ function makeMirrors(){
     ink.translate(ink.canvas.width/2,ink.canvas.height/2);
     const scale=unit/400;
     ink.scale(scale,scale);
-    const pattern=new Path2D();
+    // Batch neighboring segments at similar brightness before mirroring.
+    const bands=new Map();
+    const latest=strokes[strokes.length-1]?.at(-1);
+    strength=latest ? opacity(clock-latest[2]) : 0;
     for(const stroke of strokes){
-      const path=new Path2D(), [x,y]=stroke[0];
-      path.moveTo(x,y);
-      if(stroke.length===1)path.lineTo(x+.01,y);
-      else for(const [u,v] of stroke)path.lineTo(u,v);
+      let lastBand=-1;
+      for(let i=stroke.length===1?0:1;i<stroke.length;i++){
+        const [x,y,born]=stroke[i];
+        const band=Math.round(24*opacity(clock-born)/strength);
+        if(!band)continue;
+        if(!bands.has(band))bands.set(band,new Path2D());
+        const path=bands.get(band);
+        if(band!==lastBand){
+          const [u,v]=stroke[Math.max(0,i-1)];
+          path.moveTo(u,v);
+        }
+        path.lineTo(i?x:x+.01,y);
+        lastBand=band;
+      }
+    }
+    for(const [band,path] of bands){
+      const pattern=new Path2D();
       for(let i=0;i<order;i++){
         const A=cos(i*tau/order), B=sin(i*tau/order);
         pattern.addPath(path,new DOMMatrix([A,B,-B,A,0,0]));
         pattern.addPath(path,new DOMMatrix([A,B,B,-A,0,0]));
       }
+      ink.globalAlpha=band/24;
+      stamp(pattern,colors);
     }
-    stamp(pattern,colors);
+    ink.globalAlpha=1;
+    paintedAt=clock;
     rebuild=false;
-    $('#undo').disabled=!strokes.length;
+    $('#undo').disabled=!latest;
   }
   function pen(x,y,start){
     if(!w)frame();
@@ -153,7 +204,7 @@ function makeMirrors(){
     const prev=active[active.length-1];
     if(prev && Math.hypot(u-prev[0],v-prev[1])<3)return;
     if(active.length>=800)active=strokes[strokes.length-1]=active.filter((_,i)=>i%2===0);
-    active.push([u,v]);
+    active.push([u,v,clock]);
     rebuild=dirty=true;
     if(typeof BloomAudio!=='undefined'){
       if(start)BloomAudio.pulse('rift',x/innerWidth,y/innerHeight);
@@ -161,7 +212,7 @@ function makeMirrors(){
     }
   }
   function finish(pinch=false){
-    if(pinch && active && active.length<=2){strokes.pop();rebuild=dirty=true}
+    if(active && (!active.length || (pinch && active.length<=2))){strokes.pop();rebuild=dirty=true}
     if(strokes.length>32){strokes.shift();rebuild=dirty=true}
     active=null;
   }
@@ -214,7 +265,7 @@ function makeMirrors(){
     }
     c.translate(cx,cy);c.scale(size,size);c.rotate(angle);
     c.globalCompositeOperation='lighter';
-    const dim=strokes.length ? .46 : 1;
+    const dim=1-.54*strength;
     // Repeated rotated copies recede toward the center, with a seamless zoom loop.
     const travel=(p/PI)%1;
     for(let i=0;i<6;i++){
@@ -239,7 +290,7 @@ function makeMirrors(){
       const half=ink.canvas.width*200/unit;
       for(let i=0;i<4;i++){
         c.save();c.scale(.42**i,.42**i);c.rotate(i*(.28+.3*sin(p)));
-        c.globalAlpha=i===0?1:.52;
+        c.globalAlpha=strength*(i===0?1:.52);
         c.drawImage(ink.canvas,-half,-half,2*half,2*half);
         c.restore();
       }
@@ -268,5 +319,5 @@ function makeMirrors(){
       c.restore();
     }
   }
-  return {frame,pen,finish,undo,clear,fold,label,save};
+  return {advance,togglePin,frame,pen,finish,undo,clear,fold,label,save};
 }

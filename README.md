@@ -98,7 +98,7 @@
 - **第三幕 · [引力坍缩](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=collapse)** — 拖动黑洞观察背景星河被引力透镜掰成内外双像，点击「引爆」释放冰蓝冲击波。
 - **第四幕 · [时间破碎](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=glass)** — 点击星钟从落点裂成玻璃碎片，每片独立进入停时、顺行、逆行或快进，倒拖时间轴可看碎镜重圆。
 - **第五幕 · [幽蝶千重](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=butterfly)** — 靠近巨蝶或点「惊蝶」，让 270 只小蝶绕指飞舞。长按聚蝶，松手看蝶群化作一树夜樱。
-- **第六幕 · [万镜迷宫](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=mirror)** — 按住拖动画一笔，切换 4、6、8、12 折镜面，看笔迹逐层映入镜心。可暂停作画，用「撤销」或 Ctrl+Z 退一笔。点时间轴旁的下载图标可保存纯画面 PNG。最近 32 笔仅留在当前页面，刷新即清空。
+- **第六幕 · [万镜迷宫](https://644-l.github.io/touhou-gensokyo--kb/bloom/index.html?scene=mirror)** — 按住拖动画一笔，切换 4、6、8、12 折镜面，看笔迹逐层映入镜心。播放中光迹先亮 1 秒，再逐渐淡去，4 秒后消失。点「渐隐」切到「常驻」可保留当前光迹，暂停也会暂停渐隐。用「撤销」或 Ctrl+Z 退一笔。点时间轴旁的下载图标可保存纯画面 PNG。最近 32 笔仅留在当前页面，刷新即清空。
 
 ### 第二站 · 雾之湖的五分钟谜题（众生星官图）
 

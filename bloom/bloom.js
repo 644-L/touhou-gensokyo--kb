@@ -403,6 +403,7 @@ function flower(w,h,unit,dot,cy,sy){
 }
 let last=0;
 function loop(now){
+  if(mirror && playing)maze.advance((now-last)/1000);
   const dt=Math.min(.06,(now-last)/1000);
   last=now;
   if(holdState.down && !holdState.active && now-holdState.startMs>260){
@@ -484,7 +485,7 @@ function scene(){
   butterfly=act==='butterfly';
   applyPalette(mirror?mirrorPalette:butterfly?butterflyPalette:previousPalette);
   if(mirror && !maze)maze=makeMirrors();
-  $('#mirrors').hidden=$('#undo').hidden=$('#save').hidden=!mirror;
+  $('#mirrors').hidden=$('#undo').hidden=$('#pin').hidden=$('#save').hidden=!mirror;
   document.body.classList.toggle('mirror',mirror);
   $('#reset').lastChild.textContent=mirror?'清空':'复位';
   if(butterfly && !butterflies)butterflies=makeButterfly();
@@ -498,7 +499,7 @@ function scene(){
   if(collapse && !horizon)horizon=makeHorizon();
   $('#acts').value=mirror?'mirror':butterfly?'butterfly':glass?'glass':collapse?'collapse':rift?'rift':'flower';
   document.body.classList.toggle('collapse',collapse);
-  $('p').textContent=mirror?'按住画光　·　点折数换镜面　·　滚轮或双指缩放　·　M 音效':butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
+  $('p').textContent=mirror?'按住画光　·　点「渐隐 / 常驻」切换留光方式　·　滚轮或双指缩放':butterfly?'靠近蝶翼惊飞群蝶　·　长按聚蝶，松手成樱　·　M 音效':glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
   lensX=0; lensY=.05;
   ripples.length=sparks.length=meteors.length=trail.length=0;
   if(typeof BloomAudio!=='undefined') BloomAudio.setAct($('#acts').value);
@@ -552,6 +553,7 @@ $('#hide').onclick=hide;
 $('#play').onclick=()=>play(!playing);
 $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
 $('#save').onclick=()=>maze.save();
+$('#pin').onclick=()=>maze.togglePin();
 $('#undo').onclick=()=>maze.undo();
 $('#reset').onclick=()=>{if(mirror)maze.clear();if(glass){clockwork.fracture(.5,.475);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
 function shatter(x,y){

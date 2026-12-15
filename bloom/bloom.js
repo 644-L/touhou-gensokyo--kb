@@ -45,8 +45,15 @@ for(let arm=0;arm<12;arm++){
   }
 }
 const stars=Array.from({length:960},()=>[random(),random(),random(),random()]);
-const buffer=new Float32Array((beads.length+stars.length+1)*6);
-let cursor=0;
+const buffer=new Float32Array((beads.length+stars.length+851+4200)*6);
+let cursor=0, lineCursor=0;
+const lines=new Float32Array(850*6*2*6);
+function streak(x,y,c,strength){
+  lines[lineCursor++]=x;
+  lines[lineCursor++]=y;
+  lines[lineCursor++]=1;
+  for(let k=0;k<3;k++)lines[lineCursor++]=c[k]*strength;
+}
 function point(x,y,size,c,intensity){
   buffer[cursor++]=x;
   buffer[cursor++]=y;
@@ -69,6 +76,13 @@ function renderer(){
     return ()=>{
       ctx.clearRect(0,0,canvas.width,canvas.height);
       ctx.globalCompositeOperation='lighter';
+      for(let i=0;i<lineCursor;i+=12){
+        ctx.strokeStyle='rgb('+[3,4,5].map(k=>Math.round(lines[i+k]*204)).join(',')+')';
+        ctx.beginPath();
+        ctx.moveTo((1+lines[i])*canvas.width/2,(1-lines[i+1])*canvas.height/2);
+        ctx.lineTo((1+lines[i+6])*canvas.width/2,(1-lines[i+7])*canvas.height/2);
+        ctx.stroke();
+      }
       for(let i=0;i<cursor;i+=6){
         const size=buffer[i+2]*.33;
         ctx.fillStyle=ink(i);
@@ -96,8 +110,10 @@ function renderer(){
     }`);
   shader(gl.FRAGMENT_SHADER,`
     precision mediump float;
+    uniform bool trails;
     varying lowp vec3 color;
     void main(){
+      if(trails){gl_FragColor=vec4(color,0.);return;}
       float d=length(gl_PointCoord-.5)*2.;
       float light=exp(-d*d*48.)+.13*exp(-d*d*4.);
       gl_FragColor=vec4(color*light,0.);
@@ -111,13 +127,20 @@ function renderer(){
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc,3,gl.FLOAT,false,24,12*i);
   });
+  const trails=gl.getUniformLocation(program,'trails');
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE);
   return ()=>{
     gl.viewport(0,0,canvas.width,canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.bufferData(gl.ARRAY_BUFFER,buffer.subarray(0,cursor),gl.DYNAMIC_DRAW);
+    gl.uniform1i(trails,0);
     gl.drawArrays(gl.POINTS,0,cursor/6);
+    if(lineCursor){
+      gl.uniform1i(trails,1);
+      gl.bufferData(gl.ARRAY_BUFFER,lines.subarray(0,lineCursor),gl.DYNAMIC_DRAW);
+      gl.drawArrays(gl.LINES,0,lineCursor/6);
+    }
   };
 }
 let draw=renderer();
@@ -135,14 +158,23 @@ addEventListener('resize',resize);
 canvas.addEventListener('webglcontextlost',e=>e.preventDefault());
 canvas.addEventListener('webglcontextrestored',()=>{draw=renderer();dirty=true});
 
+let rift=false;
 function frame(){
-  cursor=0;
+  cursor=lineCursor=0;
   const w=canvas.width,h=canvas.height, unit=Math.min(w*.32,h*.302);
   const dot=clamp(unit/227,.68,2.5);
   const cy=cos(pitch),sy=sin(pitch);
   for(const [x,y,z,f] of stars){
     point(x*2-1,y*2-1,(1+4*z*z)*dot,gold,.14+.38*f+.12*sin(t*tau/6+f*37));
   }
+  if(rift)riftFrame(w,h,unit,dot);
+  else flower(w,h,unit,dot,cy,sy);
+  draw();
+  track.value=t;
+  track.style.setProperty('--t',t/24*100+'%');
+  $('output').value='00:'+String(Math.floor(t)).padStart(2,'0');
+}
+function flower(w,h,unit,dot,cy,sy){
   const scatter=ease((t-17)/6.8);
   const fade=1-ease((t-20)/3.7);
   for(const b of beads){
@@ -162,10 +194,6 @@ function frame(){
       b.size*dot*Math.min(scale,5),b.color,bright);
   }
   point(0,.05,21*dot,gold,1.35);
-  draw();
-  track.value=t;
-  track.style.setProperty('--t',t/24*100+'%');
-  $('output').value='00:'+String(Math.floor(t)).padStart(2,'0');
 }
 let last=0;
 function loop(now){
@@ -205,13 +233,34 @@ function hide(){
   document.body.classList.toggle('clean');
   canvas.focus();
 }
-play(playing);
-tour(touring);
+function scene(){
+  rift=location.hash==='#rift';
+  document.body.classList.toggle('rift',rift);
+  const title=rift?'隙间星渡':'彼岸花开';
+  document.title=title+' · 弹幕万华镜 | 幻想乡万象录';
+  $('h1').textContent=title;
+  $('aside').textContent=rift?'第 二 幕':'第 一 幕';
+  $('small').textContent=rift?'星河逆旅':'曼珠沙华';
+  $('#switch').href=rift?'#flower':'#rift';
+  $('#switch').textContent=rift?'‹ 第一幕　彼岸花开':'第二幕　隙间星渡 ›';
+  $('#dive').lastChild.textContent=rift?'推近':'花心';
+  $('#replay').textContent=rift?'重渡':'重绽';
+  canvas.ariaLabel=title+'，方向键旋转，加减键缩放，空格暂停或播放';
+  track.ariaLabel=rift?'穿越进度':'花期进度';
+  const steps=rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
+  document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
+  t=rift?(reduced?5:0):8;
+  yaw=0; pitch=.91; zoom=target=1; dirty=true;
+  play(!reduced);
+  tour(!reduced);
+}
+addEventListener('hashchange',scene);
+scene();
 $('#hide').onclick=hide;
 $('#play').onclick=()=>play(!playing);
 $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
 $('#reset').onclick=()=>{yaw=0;pitch=.91;target=1;dirty=true};
-$('#dive').onclick=()=>{target=target>2?1:7};
+$('#dive').onclick=()=>{target=target>2?1:(rift?2.6:7)};
 $('#replay').onclick=()=>{t=0;play(true)};
 $('#speed').onclick=e=>{
   speed=({1:.5,.5:.25,.25:2,2:1})[speed];

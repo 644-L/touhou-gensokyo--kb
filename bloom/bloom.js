@@ -410,7 +410,8 @@ function loop(now){
     holdState.charge=clamp((now-holdState.startMs-260)/1050,0,1);
     dirty=true;
   }
-  if(playing && !(glass && holdState.active)){
+  const glassFrozen=glass && clockwork && clockwork.isFrozen && clockwork.isFrozen();
+  if(playing && !(glass && holdState.active) && !glassFrozen){
     const prevT=t;
     const boost=(rift && holdState.active)?(1+holdState.charge*1.8):1;
     t=(t+dt*speed*boost)%24;
@@ -429,7 +430,7 @@ function loop(now){
     if(screenShake<=.01){screenShake=0;canvas.style.transform=''}
   }
   if(stepFx(dt)) dirty=true;
-  if(glass && (pointer.active || holdState.active)) dirty=true;
+  if(glass && (pointer.active || holdState.active || glassFrozen)) dirty=true;
   if(target!==zoom){
     zoom+= (target-zoom)*(reduced?1:1-Math.exp(-dt*6));
     if(Math.abs(target-zoom)<.001) zoom=target;
@@ -527,9 +528,9 @@ $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
 $('#reset').onclick=()=>{if(glass){clockwork.fracture(.5,.475);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
 function shatter(x,y){
   clockwork.fracture(x,y,true);
-  t=1.45;
   play(true);
-  if(typeof BloomAudio!=='undefined') BloomAudio.pulse('shatter',x,y);
+  dirty=true;
+  if(typeof BloomAudio!=='undefined') BloomAudio.pulse('crack',x,y);
 }
 $('#dive').onclick=()=>{if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);triggerShake(.9);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
 $('#palette').onclick=()=>{

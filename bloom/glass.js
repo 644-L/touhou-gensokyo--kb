@@ -5,7 +5,7 @@ function makeGlass(){
   const layer=()=>document.createElement('canvas').getContext('2d');
   const face=layer(), clocks=Array.from({length:4},layer);
   let w,h,r,cx,cy, shards=[], hitX=.5, hitY=.475;
-  let flash=0, shake=0, freezeMs=0, lastFrameMs=performance.now();
+  let flash=0, shake=0, preFreeze=0, preFreezeTotal=.48, frozenTime=1.4, lastFrameMs=performance.now();
   const motes=[];
   const rings=[];
   const themes=[
@@ -178,11 +178,11 @@ function makeGlass(){
       if(X<-r||Y<-r||X>w+r||Y>h+r)return;
       const a=Math.atan2(Y-origin[1],X-origin[0]);
       shards.push({
-        X,Y,pts:[A,B,C],a,
-        delay:Math.min(0.45,dist/r*.22),
+        X,Y,pts:[A,B,C],a,dist,
+        delay:Math.min(0.09,dist/r*.045),
         clock:Math.floor(rand()*4),
-        spin:(rand()-.5)*1.45,
-        flip:(rand()-.5)*1.2,
+        spin:(rand()-.5)*1.75,
+        flip:(rand()-.5)*1.35,
         depth:rand()-.45,
         kickX:0, kickY:0, kickSpin:0
       });
@@ -200,10 +200,30 @@ function makeGlass(){
       inner=outer;
     }
     if(instant){
-      flash=1; shake=1; freezeMs=75;
-      rings.push({x:origin[0],y:origin[1],age:0,maxAge:1.05,maxR:r*2.2});
-      spawnMotes(origin[0],origin[1],56,1.15);
+      // 0.48s dramatic Time-Stop fracture web, then explosive full-screen shatter!
+      preFreeze=preFreezeTotal;
+      frozenTime=t;
+      flash=.55; shake=.28;
+      rings.push({x:origin[0],y:origin[1],age:0,maxAge:.48,maxR:r*1.1});
+      spawnMotes(origin[0],origin[1],20,.55);
     }
+  }
+
+  function erupt(){
+    const ox=hitX*w, oy=hitY*h;
+    flash=1.15; shake=1.45;
+    rings.push({x:ox,y:oy,age:0,maxAge:.95,maxR:r*2.6});
+    spawnMotes(ox,oy,84,1.65);
+    for(const s of shards){
+      const dx=s.X-ox, dy=s.Y-oy;
+      const d=Math.hypot(dx,dy)+8;
+      const push=r*(.18+.42*Math.random());
+      s.kickX=(dx/d)*push;
+      s.kickY=(dy/d)*push;
+      s.kickSpin=(Math.random()-.5)*2.2;
+    }
+    t=1.42;
+    if(typeof BloomAudio!=='undefined') BloomAudio.pulse('shatter',hitX,hitY);
   }
 
   // Secondary shockwave on already-shattered shards (or grand TimeStop release)
@@ -238,16 +258,56 @@ function makeGlass(){
       engrave();fracture(hitX,hitY,false);
     }
 
-    // Brief hit-stop freeze right at impact for snappy punch
+    // 0.48s dramatic Time-Stop crack spread before explosive shatter
     const holding=typeof holdState!=='undefined' && holdState.active;
     const holdPower=holding?holdState.charge:0;
-    if(freezeMs>0){
-      freezeMs-=realDt*1000;
+    if(preFreeze>0){
+      preFreeze-=realDt;
+      const p=clamp(1-preFreeze/preFreezeTotal,0,1);
+      dial(clocks[0],frozenTime);
+      ctx.save();
+      if(p>.65){
+        const vib=(p-.65)/.35*5;
+        ctx.translate((Math.random()-.5)*vib,(Math.random()-.5)*vib);
+      }
+      ctx.drawImage(clocks[0].canvas,0,0);
+      // Silver-blue TimeStop vignette wash
+      const vg=ctx.createRadialGradient(hitX*w,hitY*h,r*.08,hitX*w,hitY*h,Math.max(w,h)*.85);
+      vg.addColorStop(0,'#c6fbff33');
+      vg.addColorStop(.42,'#0c274d44');
+      vg.addColorStop(1,'#02041088');
+      ctx.fillStyle=vg;ctx.fillRect(0,0,w,h);
+      // Lightning-fast glowing crack web spreading from click origin
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      const reach=p*p*r*3.8+r*.25;
+      for(const s of shards){
+        if(s.dist>reach)continue;
+        const local=clamp((reach-s.dist)/(r*.45),0,1);
+        const [a,b,c]=s.pts;
+        ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();
+        ctx.strokeStyle=local>.75?'#ffffff':s.spin>0?frost:brass;
+        ctx.lineWidth=.8+local*2.2;
+        ctx.globalAlpha=local*(.55+.45*p);
+        ctx.stroke();
+      }
+      // Blinding impact star at origin
+      ctx.globalAlpha=.85;
+      star(ctx,hitX*w,hitY*h,14+p*38,'#ffffff');
+      star(ctx,hitX*w,hitY*h,24+p*55,frost);
+      ctx.restore();
+      drawOverlay(realDt,false,0);
+      ctx.restore();
+      if(preFreeze<=0){
+        preFreeze=0;
+        erupt();
+      }
+      return;
     }
 
-    // Tighter, punchier 24s curve:
-    // 0..1.4s intact clock -> 1.4s instant burst -> 1.4..15s fractured flight -> 15..21.5s rewind rebuild -> 21.5..24s intact
-    const burstIn=ease((t-1.4)/1.6);
+    // Snappy explosive curve: 0..1.4s intact -> 1.4s instant burst (0.36s snap!) -> 15.2..21s rewind -> intact
+    const burstU=clamp((t-1.4)/.42,0,1);
+    const burstIn=1-(1-burstU)*(1-burstU)*(1-burstU);
     const rewindOut=1-ease((t-15.2)/5.8);
     const spread=burstIn*rewindOut;
     const nowTime=holding?t:t-(t-1.4)*spread;
@@ -296,14 +356,16 @@ function makeGlass(){
     ctx.restore();
 
     for(const s of shards){
-      const age=t-1.35-s.delay;
-      s.crack=ease(age*6)*(1-ease((t-19.8)/1.4));
-      s.fly=ease(age/1.55)*(1-ease((t-15.2)/5.6));
+      const age=t-1.38-s.delay;
+      s.crack=ease(age*14)*(1-ease((t-19.8)/1.4));
+      const fu=clamp(age/.38,0,1);
+      const snapOut=1-(1-fu)*(1-fu)*(1-fu);
+      s.fly=snapOut*(1-ease((t-15.2)/5.6));
       s.z=s.fly*s.depth;
       if(!holding){
-        s.kickX*=Math.exp(-realDt*2.4);
-        s.kickY*=Math.exp(-realDt*2.4);
-        s.kickSpin*=Math.exp(-realDt*2.4);
+        s.kickX*=Math.exp(-realDt*2.6);
+        s.kickY*=Math.exp(-realDt*2.6);
+        s.kickSpin*=Math.exp(-realDt*2.6);
       }
     }
     shards.sort((a,b)=>a.z-b.z);
@@ -448,5 +510,6 @@ function makeGlass(){
     accent=themes[themeIdx].accent;
     if(w&&h)engrave();
   }
-  return {frame,fracture,shockwave,setTheme};
+  function isFrozen(){return preFreeze>0}
+  return {frame,fracture,shockwave,setTheme,isFrozen};
 }

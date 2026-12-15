@@ -260,18 +260,44 @@ const BloomAudio = (() => {
       src.start(now); src.stop(now + 1.05);
       chime(1046.5, 1.8, 0.11, 'sine');
       setTimeout(() => chime(1318.5, 1.6, 0.08, 'sine'), 70);
-    } else if (act === 'shatter') {
-      // Crisp crystalline glass shatter cluster
+    } else if (act === 'crack') {
+      // Sharp crystalline fracture snap + brief vacuum hush for 0.5s freeze
       const src = ctx.createBufferSource(); src.buffer = noiseBuf;
-      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2600;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3800;
       const ng = ctx.createGain();
-      ng.gain.setValueAtTime(0.26, now); ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+      ng.gain.setValueAtTime(0.32, now); ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
       src.connect(hp); hp.connect(ng); ng.connect(dry); ng.connect(rev);
-      src.start(now); src.stop(now + 0.28);
-      for (let i = 0; i < 6; i++) {
-        const delay = i * 26 + Math.random() * 18;
+      src.start(now); src.stop(now + 0.16);
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(58, now + 0.42);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.18, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.46);
+      o.connect(g); g.connect(dry);
+      o.start(now); o.stop(now + 0.48);
+      chime(1567.98, 0.48, 0.12, 'sine');
+      setTimeout(() => chime(2093.0, 0.35, 0.08, 'sine'), 70);
+    } else if (act === 'shatter') {
+      // Crisp crystalline glass shatter cluster + sub impact
+      const sub = ctx.createOscillator(), sg = ctx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(150, now); sub.frequency.exponentialRampToValueAtTime(36, now + 0.55);
+      sg.gain.setValueAtTime(0.0001, now);
+      sg.gain.linearRampToValueAtTime(0.3, now + 0.012);
+      sg.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+      sub.connect(sg); sg.connect(dry);
+      sub.start(now); sub.stop(now + 0.65);
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2400;
+      const ng = ctx.createGain();
+      ng.gain.setValueAtTime(0.32, now); ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+      src.connect(hp); hp.connect(ng); ng.connect(dry); ng.connect(rev);
+      src.start(now); src.stop(now + 0.32);
+      for (let i = 0; i < 8; i++) {
+        const delay = i * 18 + Math.random() * 14;
         const freq = CRYSTAL[(i + Math.floor(nx * 5)) % CRYSTAL.length] * (i % 2 ? 2 : 1.5);
-        setTimeout(() => chime(freq, 0.65 + Math.random() * 0.6, 0.095, 'sine', (Math.random() - 0.5) * 35), delay);
+        setTimeout(() => chime(freq, 0.7 + Math.random() * 0.65, 0.105, 'sine', (Math.random() - 0.5) * 40), delay);
       }
     } else if (act === 'timestop') {
       // Iconic time-stop pitch drop + metallic ring

@@ -67,11 +67,12 @@ function riftFrame(w,h,unit,dot){
   }
   const energy=warp+.75*ice;
   if(energy<.002)return;
-  const flight=15*cross+t*.34;
+  const boost=(typeof holdState!=='undefined' && holdState.active)?(1+holdState.charge*1.4):1;
+  const flight=15*cross+t*.34*boost;
   const segments=6;
   for(let i=0;i<850;i++){
     const [a,v,j,f]=stars[i];
-    const trail=(.09+.44*f*f)*(1+cross);
+    const trail=(.09+.44*f*f)*(1+cross)*boost;
     const color=j<.11?gold:j<.36?pearl:j<.72?violet:blue;
     const head=(v*18+flight)%18-14;
     const alpha=energy*ease((head+14)/2)*(.28+.72*j);

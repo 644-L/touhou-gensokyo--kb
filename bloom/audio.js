@@ -273,6 +273,32 @@ const BloomAudio = (() => {
         const freq = CRYSTAL[(i + Math.floor(nx * 5)) % CRYSTAL.length] * (i % 2 ? 2 : 1.5);
         setTimeout(() => chime(freq, 0.65 + Math.random() * 0.6, 0.095, 'sine', (Math.random() - 0.5) * 35), delay);
       }
+    } else if (act === 'timestop') {
+      // Iconic time-stop pitch drop + metallic ring
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sawtooth';
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(1600, now); lp.frequency.exponentialRampToValueAtTime(120, now + 0.55);
+      o.frequency.setValueAtTime(320, now); o.frequency.exponentialRampToValueAtTime(42, now + 0.55);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.24, now + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 0.72);
+      o.connect(lp); lp.connect(g); g.connect(dry); g.connect(rev);
+      o.start(now); o.stop(now + 0.78);
+      chime(1318.5, 0.9, 0.09, 'sine');
+    } else if (act === 'release') {
+      // Grand release burst: sub impact + shimmering cascade
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(180, now); o.frequency.exponentialRampToValueAtTime(38, now + 0.9);
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.linearRampToValueAtTime(0.32, now + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 1.05);
+      o.connect(g); g.connect(dry); g.connect(rev);
+      o.start(now); o.stop(now + 1.1);
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => chime(CRYSTAL[(i * 2) % CRYSTAL.length] * 1.5, 1.1, 0.085, 'sine'), i * 35);
+      }
     }
   }
 

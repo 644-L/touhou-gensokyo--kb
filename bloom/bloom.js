@@ -185,8 +185,14 @@ canvas.addEventListener('webglcontextrestored',()=>{draw=renderer();dirty=true})
 let glass=false, clockwork;
 let rift=false, collapse=false, horizon, lensX=0, lensY=.05;
 const pointer = { nx: 0, ny: 0, active: false, lastMove: 0 };
+const holdState = { down: false, active: false, startMs: 0, charge: 0, x: 0.5, y: 0.5 };
 const trail = [], ripples = [], sparks = [], meteors = [];
-let lastTapTime = 0, lastBoomCycle = -1;
+let lastTapTime = 0, screenShake = 0;
+
+function triggerShake(power = 0.8) {
+  if (reduced) return;
+  screenShake = Math.max(screenShake, power);
+}
 
 function spawnBurst(nx, ny, mode) {
   const fx = PALETTES[paletteIdx].fx;
@@ -355,7 +361,18 @@ function flower(w,h,unit,dot,cy,sy){
     let sx=2*x*unit*scale/w, sy2=.05+2*(y*cy-z*sy)*unit*scale/h;
     let bright=(.7+.35*sin(b.jitter*27+t*2)+.22*b.u)*grow*fade;
     let col=b.color;
-    if(pointer.active){
+    if(holdState.active){
+      const dx=(pointer.nx-sx)*aspect, dy=pointer.ny-sy2;
+      const d=Math.hypot(dx,dy)+.02;
+      if(d<.75){
+        const k=1-d/.75, pull=k*k*holdState.charge;
+        // Swirl petals inward toward charging cursor
+        sx+=(dx*.42-dy*.28)*pull/aspect;
+        sy2+=(dy*.42+dx*.28)*pull;
+        bright+=pull*1.1;
+        if(k>.48)col=gold;
+      }
+    }else if(pointer.active){
       const dx=(sx-pointer.nx)*aspect, dy=sy2-pointer.ny;
       const d=Math.hypot(dx,dy);
       if(d<.34){
@@ -369,22 +386,50 @@ function flower(w,h,unit,dot,cy,sy){
     }
     point(sx,sy2,b.size*dot*Math.min(scale,5),col,bright);
   }
-  point(0,.05,21*dot,gold,1.35);
+  // Dual counter-rotating spellcard halo around flower core
+  const haloScale=ease((t-.4)/2.2)*fade;
+  if(haloScale>.02){
+    for(let i=0;i<36;i++){
+      const a=tau*i/36+t*.55;
+      const rr=.22*haloScale*(1+.08*sin(6*a-t*2));
+      point(cos(a)*rr/aspect,.05+sin(a)*rr,1.8*dot,i%3?gold:coral,.42*haloScale);
+    }
+  }
+  point(0,.05,22*dot,gold,1.4);
 }
 let last=0;
 function loop(now){
   const dt=Math.min(.06,(now-last)/1000);
   last=now;
-  if(playing){
+  if(holdState.down && !holdState.active && now-holdState.startMs>260){
+    holdState.active=true;
+    if(glass && typeof BloomAudio!=='undefined') BloomAudio.pulse('timestop');
+    dirty=true;
+  }
+  if(holdState.active){
+    holdState.charge=clamp((now-holdState.startMs-260)/1050,0,1);
+    dirty=true;
+  }
+  if(playing && !(glass && holdState.active)){
     const prevT=t;
-    t=(t+dt*speed)%24;
+    const boost=(rift && holdState.active)?(1+holdState.charge*1.8):1;
+    t=(t+dt*speed*boost)%24;
     if(touring) yaw+=dt*speed*.143;
-    if(collapse && prevT<14 && t>=14 && typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
+    if(collapse && prevT<14 && t>=14){
+      triggerShake(.85);
+      if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
+    }
     if(typeof BloomAudio!=='undefined') BloomAudio.tick(t,playing,speed);
     dirty=true;
   }
+  if(screenShake>.01){
+    const s=screenShake*10;
+    canvas.style.transform=`translate(${((Math.random()-.5)*s).toFixed(1)}px,${((Math.random()-.5)*s).toFixed(1)}px)`;
+    screenShake*=Math.exp(-dt*9);
+    if(screenShake<=.01){screenShake=0;canvas.style.transform=''}
+  }
   if(stepFx(dt)) dirty=true;
-  if(glass && pointer.active) dirty=true;
+  if(glass && (pointer.active || holdState.active)) dirty=true;
   if(target!==zoom){
     zoom+= (target-zoom)*(reduced?1:1-Math.exp(-dt*6));
     if(Math.abs(target-zoom)<.001) zoom=target;
@@ -428,7 +473,7 @@ function scene(){
   if(collapse && !horizon)horizon=makeHorizon();
   $('#acts').value=glass?'glass':collapse?'collapse':rift?'rift':'flower';
   document.body.classList.toggle('collapse',collapse);
-  $('p').textContent=glass?'轻点任意位置击碎星钟　·　滑过碎片折射灵光　·　M 开关音效 / H 隐藏界面':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射隙间光环　·　拖动旋转　·　M 音效':'滑过拂动花瓣　·　轻点绽放符卡涟漪　·　拖动旋转　·　M 音效';
+  $('p').textContent=glass?'轻点秒碎 / 连点二次震飞　·　长按发动停时领域　·　滑过折射灵光　·　M 音效':collapse?'拖动黑洞弯折星河　·　轻点投放流星　·　双击或长按引爆冲击波　·　M 音效':rift?'滑过拨动星流　·　轻点发射光环　·　长按超跃加速　·　M 音效':'滑过拂动花瓣　·　轻点绽放涟漪　·　长按聚灵松手炸开花雨　·　M 音效';
   lensX=0; lensY=.05;
   ripples.length=sparks.length=meteors.length=trail.length=0;
   if(typeof BloomAudio!=='undefined') BloomAudio.setAct(glass?'glass':collapse?'collapse':rift?'rift':'flower');
@@ -456,7 +501,7 @@ function scene(){
   track.ariaLabel=glass?'破碎进度':collapse?'坍缩进度':rift?'穿越进度':'花期进度';
   const steps=glass?['星钟','碎裂','错时','复原']:collapse?['引力','吸积','爆发','重生']:rift?['入隙','星流','彼岸','归环']:['初生','绽放','盛极','归尘'];
   document.querySelectorAll('.track span').forEach((s,i)=>s.textContent=steps[i]);
-  t=glass?2:collapse?3:rift?5:8;
+  t=glass?.7:collapse?3:rift?5:8;
   yaw=0; pitch=.91; zoom=target=1; dirty=true;
   play(!reduced);
   tour(!reduced);
@@ -481,12 +526,12 @@ $('#play').onclick=()=>play(!playing);
 $('#tour').onclick=()=>{tour(!touring);if(touring)play(true)};
 $('#reset').onclick=()=>{if(glass){clockwork.fracture(.5,.475);t=0}lensX=0;lensY=.05;yaw=0;pitch=.91;target=1;dirty=true};
 function shatter(x,y){
-  clockwork.fracture(x,y);
-  t=3;
+  clockwork.fracture(x,y,true);
+  t=1.45;
   play(true);
   if(typeof BloomAudio!=='undefined') BloomAudio.pulse('shatter',x,y);
 }
-$('#dive').onclick=()=>{if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
+$('#dive').onclick=()=>{if(glass){shatter(.5,.475);return}if(collapse){t=13.5;play(true);triggerShake(.9);if(typeof BloomAudio!=='undefined')BloomAudio.pulse('boom');return}target=target>2?1:(rift?2.6:7)};
 $('#palette').onclick=()=>{
   applyPalette(paletteIdx+1);
   if(typeof BloomAudio!=='undefined') BloomAudio.chime(587.33 + paletteIdx * 110, 1.0, 0.1, 'sine');
@@ -504,7 +549,7 @@ $('#sound').onclick=toggleSound;
 applyPalette(0);
 $('#replay').onclick=()=>{t=0;play(true)};
 $('#speed').onclick=e=>{
-  speed=({1:.5,.5:.25,.25:2,2:1})[speed];
+  speed=({1:1.5,1.5:2,2:.5,.5:.25,.25:1})[speed];
   e.currentTarget.textContent=speed+'×';
 };
 track.oninput=()=>{play(false);t=Number(track.value);dirty=true};
@@ -536,6 +581,13 @@ canvas.onpointerdown=e=>{
   pointer.ny=1-e.y/innerHeight*2;
   pointer.active=true;
   pointer.lastMove=performance.now();
+  if(fingers.size===1 && !document.body.classList.contains('clean')){
+    holdState.down=true; holdState.active=false;
+    holdState.startMs=performance.now(); holdState.charge=0;
+    holdState.x=e.x/innerWidth; holdState.y=e.y/innerHeight;
+  }else{
+    holdState.down=false; holdState.active=false;
+  }
 };
 canvas.onpointermove=e=>{
   const nx=e.x/innerWidth*2-1, ny=1-e.y/innerHeight*2;
@@ -550,24 +602,57 @@ canvas.onpointermove=e=>{
   const prev=fingers.get(e.pointerId);
   const before=fingers.size===2?gap():0;
   fingers.set(e.pointerId,e);
-  if(before){magnify(gap()/before);return}
+  if(before){holdState.down=false;holdState.active=false;magnify(gap()/before);return}
   const dx=e.x-prev.x,dy=e.y-prev.y;
   travel+=Math.hypot(dx,dy);
+  if(travel>8 && !holdState.active){holdState.down=false}
   if(collapse && travel>5){moveLens(dx*2/innerWidth,-dy*2/innerHeight);return}
-  if(travel>5)rotate(-dx*.008,dy*.008);
+  if(travel>5 && !holdState.active)rotate(-dx*.008,dy*.008);
 };
-canvas.onpointerleave=()=>{pointer.active=false;dirty=true};
+canvas.onpointerleave=()=>{pointer.active=false;holdState.down=false;holdState.active=false;dirty=true};
 canvas.onpointerup=e=>{
   fingers.delete(e.pointerId);
-  if(travel>5)return;
-  if(document.body.classList.contains('clean')){hide();return}
+  const wasHolding=holdState.active, charge=holdState.charge;
+  holdState.down=false; holdState.active=false; holdState.charge=0;
   const u=e.x/innerWidth, v=e.y/innerHeight;
   const nx=u*2-1, ny=1-v*2;
-  if(glass){shatter(u,v);return}
+  if(wasHolding){
+    if(glass){
+      if(t<1.4 || t>=19.5){clockwork.fracture(u,v,true);t=1.45;play(true)}
+      clockwork.shockwave(u,v,1.25+charge*1.1);
+      if(typeof BloomAudio!=='undefined') BloomAudio.pulse('release',u,v);
+    }else if(collapse){
+      t=13.5; play(true); triggerShake(1);
+      if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
+    }else if(rift){
+      spawnBurst(nx,ny,'rift');
+      ripples.push({x:nx,y:ny,age:0,maxAge:1.9,petals:0,color:[.85,1,1]});
+      if(typeof BloomAudio!=='undefined') BloomAudio.pulse('release',u,v);
+    }else{
+      spawnBurst(nx,ny,'flower');
+      spawnBurst(nx,ny,'flower');
+      triggerShake(.45+charge*.35);
+      if(typeof BloomAudio!=='undefined') BloomAudio.pulse('release',u,v);
+    }
+    dirty=true;
+    return;
+  }
+  if(travel>5)return;
+  if(document.body.classList.contains('clean')){hide();return}
+  if(glass){
+    if(t>=1.4 && t<16){
+      clockwork.shockwave(u,v,1.0);
+      if(typeof BloomAudio!=='undefined') BloomAudio.pulse('shatter',u,v);
+      dirty=true;
+    }else{
+      shatter(u,v);
+    }
+    return;
+  }
   if(collapse){
     const now=performance.now();
     if(now-lastTapTime<340){
-      t=13.5; play(true);
+      t=13.5; play(true); triggerShake(.9);
       if(typeof BloomAudio!=='undefined') BloomAudio.pulse('boom');
       lastTapTime=0;
       return;

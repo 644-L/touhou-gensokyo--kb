@@ -1890,7 +1890,7 @@
 
     drTop.innerHTML = `
       <button class="dr-close" id="drCloseBtn" aria-label="关闭">${SVG.close}</button>
-      <button class="dr-sector" id="drSectorBtn" title="筛选该势力星域"><span class="dr-dot" style="background:${n.color}"></span>${esc(n.sectorName)} · ${esc(sec ? sec.realm : '')}</button>
+      <button class="dr-sector" id="drSectorBtn" title="按地点或故事主题筛选，不表示成员关系"><span class="dr-dot" style="background:${n.color}"></span>${esc(n.sectorName)} · ${esc(sec ? sec.realm : '')}</button>
       <div class="dr-name">${esc(n.id)}</div>
       <div class="dr-jp">${esc(n.jp || n.en)}</div>
       <div class="dr-meta">
@@ -1922,20 +1922,20 @@
     let html = '';
     html += `<div><div class="sec-title">核心能力 <small>原著档案</small></div><div class="prose">${esc(n.abilityFull)}</div></div>`;
 
-    if (n.voice) {
-      html += `<div>
-        <div class="sec-title">原著语态与仪态 <small>200/200 已考证</small></div>
-        <div class="voice-box">
-          <div class="voice-row"><b>自称：</b>${esc(n.voice.pronoun)} · <b>器物：</b>${esc(n.voice.items)}</div>
-          <div class="voice-row"><b>语气：</b>${esc(n.voice.tone)}</div>
-          <div style="margin-top:5px">${esc(n.voice.style)}</div>
-        </div>
-      </div>`;
+    const speech = n.voice;
+    if (speech && (speech.出处 || speech.查阅作品.length)) {
+      const detail = speech.出处
+        ? `<div class="voice-row">此处自称「${esc(speech.自称)}」</div>
+           <a class="tag click" target="_blank" rel="noopener noreferrer" href="${esc(speech.链接)}">${esc(speech.出处)} ↗</a>`
+        : `<div class="voice-row">${speech.查阅作品.map(title => '《'+esc(title)+'》').join(' ')}</div>
+           <small>${speech.检索词 ? '待核检索词「'+esc(speech.检索词)+'」 · 尚未定位到具体台词' : '尚未收录可定位的自称例句'}</small>`;
+      html += `<div><div class="sec-title">言行线索 <small>${speech.出处 ? '场景例证' : '查阅书目'}</small></div>
+        <div class="voice-box">${detail}</div></div>`;
     }
 
     html += `<div class="dr-meta"><a class="tag click loc-link" href="../people/index.html#${encodeURIComponent(n.id)}"><span>翻阅人物图鉴</span>${SVG.arrowUpRight}</a></div>`;
     if (n.locs.length) {
-      html += `<div><div class="sec-title">常驻地点 <small>直达行旅手册</small></div><div class="dr-meta">${n.locs
+      html += `<div><div class="sec-title">关联地点 <small>直达行旅手册</small></div><div class="dr-meta">${n.locs
         .map(
           (l) =>
             `<a class="tag click loc-link" href="../locations/network/index.html?to=${encodeURIComponent(l.id)}" title="在离线行旅手册中查看 ${esc(l.name)}">${SVG.pin}<span>${esc(l.name)}</span>${SVG.arrowUpRight}</a>`
@@ -2342,7 +2342,7 @@
     }
     const hits = graph.searchCharacters(q, 15);
     if (!hits.length) {
-      searchHits.innerHTML = '<div class="hit-row"><span>未找到匹配角色，可试别名或势力</span></div>';
+      searchHits.innerHTML = '<div class="hit-row"><span>未找到匹配角色，可试别名或星域</span></div>';
     } else {
       searchHits.innerHTML = hits
         .map(

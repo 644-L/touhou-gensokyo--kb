@@ -9,7 +9,7 @@ const net = JSON.parse(fs.readFileSync(path.join(dir, '..', 'locations', 'networ
 const { createGraph } = require('./graph.js');
 
 // 1. Structural integrity
-assert.equal(data.schema, 1);
+assert.equal(data.schema, 2);
 assert.ok(data.nodes.length >= 175, `expected >=175 stars, got ${data.nodes.length}`);
 assert.ok(data.edges.length >= 180, `expected >=180 edges, got ${data.edges.length}`);
 assert.equal(data.incidents.length, 33, 'expected 33 official incidents');
@@ -133,3 +133,15 @@ const flags = read('检索索引.json').角色.filter(r => read(r.文件).待核
 const notes = read('待核实复核.json');
 assert.deepEqual(Object.keys(notes).sort(),flags.sort());
 assert.ok(Object.values(notes).every(x => x.trim().length));
+
+// Thematic layout cannot establish membership. Speech examples need a specific scene.
+const themes = require('./sectors.json');
+const cues = read('言行线索.json');
+for (const n of data.nodes) {
+  assert.equal(n.sectorName, themes[n.sector].主题);
+  assert.deepEqual(n.voice, cues[n.id]);
+  if (n.voice.自称) assert.ok(n.voice.出处 && n.voice.链接);
+  assert.ok(!('style' in n.voice));
+}
+assert.equal(cues['冴月麟'].自称, undefined);
+assert.ok(cues['博丽灵梦'].出处.includes('二面'));

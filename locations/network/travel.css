@@ -43,3 +43,7 @@ main{display:block;height:auto}#art{height:56dvh}.bar{gap:4px}.bar button{paddin
 .pin{width:12px;height:12px}.pin.current:after{font-size:12px}
 }
 #hits small{display:block;padding:8px 12px;line-height:1.6}
+
+#lookup{display:flex;align-items:center;gap:8px}
+#search{flex:1;min-width:0}
+#limit{display:inline-flex;align-items:center;gap:3px;cursor:pointer;color:var(--gold)}

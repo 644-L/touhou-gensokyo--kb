@@ -59,6 +59,13 @@ $('reset').onclick=()=>{
 function entry(body,info=''){return '<div class="entry">'+body+(info?'<small>'+info+'</small>':'')+'</div>'}
 const block=(title,body)=>body?'<h3>'+title+'</h3><p>'+body+'</p>':'';
 const fold=(label,rows)=>rows.length?'<details><summary>'+label+'　'+rows.length+'</summary>'+rows.join('')+'</details>':'';
+function speechBlock(s){
+ if(!s)return '';
+ if(s.出处)return block('言行 · 场景例证','此处自称「'+esc(s.自称)+'」　<a target="_blank" rel="noopener noreferrer" href="'+esc(s.链接)+'">'+esc(s.出处)+' ↗</a>');
+ if(!s.查阅作品.length)return '';
+ const cue=s.检索词?'待核检索词「'+esc(s.检索词)+'」 · 尚未定位到具体台词':'尚未收录可定位的自称例句';
+ return block('言行 · 查阅书目',s.查阅作品.map(title=>'《'+esc(title)+'》').join(' ')+'<br><small>'+cue+'</small>');
+}
 function openRecord(x){
  current=x;
  const links=[];
@@ -77,7 +84,7 @@ function openRecord(x){
  $('sheet').innerHTML='<aside>'+photo+'</aside><section><small>'+info+'</small><h2>'+esc(x.name)+'</h2>'+
   '<small>'+join(x.aliases)+'</small><div class="links">'+links.join('')+'</div>'+
   block('初登场',esc(x.debut))+block('能力',esc(x.ability))+
-  block(x.kind==='考据补录'?'考据摘要':'语态与仪态',esc(x.voice))+
+  (x.kind==='考据补录' ? block('考据摘要',esc(x.voice)) : speechBlock(x.speech))+
   block('成员',members.join('　'))+block('原页目录',join(x.sections||[]))+
   fold('人物关系与依据',rels)+fold('登场记录',roles)+fold('符卡',spells)+
   block('档案复核',esc(x.review))+block('原档提示（采集时）',join(x.notes||[]))+block('原作线索',esc(x.source))+

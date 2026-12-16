@@ -57,12 +57,12 @@ function visit(id,key){
   size(zoom);
  }
  $('heading').textContent=p.name;
- $('action').textContent=p.action;
+ $('action').textContent=p.books ? '查阅作品 · '+p.books.join(' / ') : '画面细节与人物去向只供游览参考。';
  const crumb=$('crumb');crumb.replaceChildren();
  const parents=[];
  for(let up=p.parent;up;up=nodes[up].parent)parents.unshift(up);
  for(const up of parents)crumb.append(nodes[up].pins.length?linkTo(up):name(up),' › ');
- crumb.append(p.kind+'　'+(p.loc.join(' ')||'扩展地点'));
+ crumb.append(p.kind+'　'+(p.loc.join(' ')||p.scope));
  $('risk').textContent=p.risk.length?'独行风险 · '+p.risk.join(' / '):'';
  const reading=$('reading');
  reading.open=false;
@@ -91,12 +91,12 @@ function plan(){
  const enabled=['步行','拜访'];
  for(const c of document.querySelectorAll('#modes input:checked'))enabled.push(...(c.value==='交通'?['渡船','索道','升降梯']:[c.value]));
  const route=planner.route(start,dest,enabled,$('storm').checked),s=$('steps'),near=$('near');
- s.replaceChildren();near.replaceChildren();$('copy').textContent='复制草稿';
+ s.replaceChildren();near.replaceChildren();$('copy').textContent='复制手记';
  for(const edge of edges.filter(e=>[e.start,e.end].includes(dest))){
   const row=el('div'),out=edge.start===dest;
   row.append(edge.both?'↔ ':out?'→ ':'← ',linkTo(out?edge.end:edge.start),caption(edge));near.append(row);
  }
- const intro=nodes[dest].action;
+ const intro=nodes[dest].scope;
  let draft;
  if(!route){
   const possible=planner.route(start,dest,edges.filter(e=>e.routable).map(e=>e.mode));
@@ -105,7 +105,7 @@ function plan(){
   $('related').open=!possible;
   draft='我想先在'+name(start)+'打听一下，有没有办法去'+name(dest)+'，需要满足什么条件？';
  }else if(!route.length){
-  s.append(el('p','起点与目的地相同。'));draft='我想在'+name(dest)+'附近看看，'+intro+'。';
+  s.append(el('p','起点与目的地相同。'));draft=name(dest)+' · '+intro;
  }else{
   s.append(el('strong',route.length+' 段 · '+name(start)+' → '+name(dest)));
   const steps=el('ol');
@@ -125,7 +125,7 @@ $('copy').onclick=async()=>{
  try{await navigator.clipboard.writeText($('draft').value);$('copy').textContent='已复制'}
  catch{$('draft').select();$('copy').textContent='已选中，请手动复制'}
 };
-$('draft').oninput=()=>{drafts.set(draftKey,$('draft').value);$('copy').textContent='复制草稿'};
+$('draft').oninput=()=>{drafts.set(draftKey,$('draft').value);$('copy').textContent='复制手记'};
 const norm=s=>s.normalize('NFKC').toLowerCase().trim();
 function lookup(text){
  $('search').value=text;
@@ -135,24 +135,26 @@ function lookup(text){
  if(match)hits.append(el('small','同名需辨认 · '+data.ambiguous[match].join('、')+'。下方只列图中已收录的关联地点。'));
  const found=[];
  for(const id of ids){
+  if($('mainOnly').checked&&!nodes[id].loc.length)continue;
   const p=nodes[id],who=p.people.filter(w=>[w,...(data.aliases[w]||[])].some(s=>norm(s).includes(q)));
   const terms=[p.name,...p.aliases,...p.loc];
   const score=terms.some(s=>norm(s)===q)?0:terms.some(s=>norm(s).includes(q))?1:who.length?2:
-   [p.action,...p.pins.map(([k])=>volumes[k].title),p.parent?name(p.parent):''].some(s=>norm(s).includes(q))?3:4;
+   [...(p.books||[]),...p.pins.map(([k])=>volumes[k].title),p.parent?name(p.parent):''].some(s=>norm(s).includes(q))?3:4;
   if(score<4)found.push({id,score,who});
  }
  for(const {id,who} of found.sort((a,b)=>a.score-b.score||(a.score===2?nodes[a.id].people.length-nodes[b.id].people.length:0))){
-  hits.append(button(name(id)+'　·　'+(who.join('、')||nodes[id].kind),()=>{
+  hits.append(button(name(id)+'　·　'+(who.join('、')||nodes[id].scope),()=>{
     hits.hidden=true;$('search').value='';visit(id);if(!markers)$('dots').click();
     window.scrollTo(0,0);
   }));
  }
  if(!found.length)hits.append(el('button','暂无对应地点，试试简称'));
 }
+$('mainOnly').onchange=()=>lookup($('search').value);
 $('search').oninput=e=>lookup(e.target.value);
 $('search').onkeydown=e=>{if(e.key==='Enter'&&!$('hits').hidden&&!$('hits').querySelector('small'))$('hits').querySelector('button')?.click()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('hits').hidden=true});
-document.addEventListener('click',e=>{if(!e.target.closest('#lookup,#who'))$('hits').hidden=true});
+document.addEventListener('click',e=>{if(!e.target.closest('#lookup,#who,#limit'))$('hits').hidden=true});
 const query=new URLSearchParams(location.search);
 if(ids.includes(query.get('from')))$('start').value=query.get('from');
 if(ids.includes(query.get('to')))visit(query.get('to'));else visit(dest,vol);

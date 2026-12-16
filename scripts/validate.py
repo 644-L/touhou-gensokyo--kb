@@ -8,7 +8,7 @@ Phase 1 (structure):
    (SillyTavern, MVU, 世界书, 角色卡, Codex, chatgpt.com/space, etc.).
 
 Phase 2 (data integrity, added 2026-12):
-4. Faction TSV structure and documented benefit codes.
+4. Speech references and archive coverage.
 5. Wiki footnotes, placeholders and character reference integrity.
 
 All Phase-2 failures are reported; Phase 2 never crashes the whole run on
@@ -111,36 +111,13 @@ def _load(path: Path):
 
 def run_phase2() -> list[str]:
     errors: list[str] = []
-    # ---- 4. TSV integrity + MD↔TSV codes ----
-    tsv = ROOT / "factions" / "势力权益目录_v1.0.tsv"
-    if tsv.exists():
-        codes = set()
-        for i, line in enumerate(tsv.read_text(encoding="utf-8").splitlines(), 1):
-            if not line.strip():
-                continue
-            cells = line.split("\t")
-            if i == 1:
-                if len(cells) != 7:
-                    errors.append(f"[TSV] 表头列数 {len(cells)} != 7")
-                continue
-            if len(cells) != 7:
-                errors.append(f"[TSV] 第{i}行列数 {len(cells)} != 7")
-            if any(not c.strip() for c in cells):
-                errors.append(f"[TSV] 第{i}行存在空单元格")
-            code = cells[0].strip()
-            if code:
-                if code in codes:
-                    errors.append(f"[TSV] 编号重复: {code}")
-                codes.add(code)
-        md_codes = set()
-        design = ROOT / "factions" / "势力具体设计"
-        if design.is_dir():
-            pat = re.compile(r"\b([A-Z]\d{2}-[A-Z]{2,4}-\d{2,3})\b")
-            for f in sorted(design.glob("*.md")):
-                md_codes |= set(pat.findall(f.read_text(encoding="utf-8")))
-        missing = md_codes - codes
-        if missing:
-            errors.append(f"[TSV] 设计文档引用了 TSV 中不存在的权益编码: {sorted(missing)[:8]}")
+    # Validate scene-level references separately from unverified search terms.
+    speech = _load(ROOT / "characters/言行线索.json") or {}
+    if set(speech) != {x["名称"] for x in (_load(ROOT / "characters/检索索引.json") or {}).get("角色", [])}:
+        errors.append("[SOURCE] 言行线索与档案名不一致")
+    for name, row in speech.items():
+        if "自称" in row and not (row.get("出处") and row.get("链接", "").startswith("https://thwiki.cc/游戏对话:")):
+            errors.append(f"[SOURCE] {name} 自称缺少可定位出处")
 
     # ---- 5. footnote / placeholder residue ----
     people = ROOT / "characters" / "人物"

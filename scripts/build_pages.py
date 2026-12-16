@@ -60,6 +60,9 @@ for path in [root / "constellation/index.html", root / "locations/network/index.
     page = path.read_text(encoding="utf-8")
     if dest.parent == network:
         page = page.replace('href="README.md"', 'href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/locations/network/README.md"')
+        for relative in ("../atlas/SOURCES.md", "../../makai/02_魔界地理与地图关系.md"):
+            repo_path = (path.parent / relative).resolve().relative_to(root).as_posix()
+            page = page.replace(relative, "https://github.com/644-L/touhou-gensokyo--kb/blob/main/" + repo_path)
     if path.name in ("gallery.html", "makai.html"):
         page = re.sub(r'(<img\b[^>]*\bsrc="[^"]+)\.png"', r'\1.webp"', page)
     elif path.parent == atlas and (name := path.with_suffix(".png").name) in full_images:

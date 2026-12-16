@@ -18,7 +18,7 @@ extra = {"有顶天":["云顶天","桃林"],"梦世界":["第四槐安通道","�
 persons = {"爱丽丝·玛格特洛依德":["爱丽丝·玛格特罗依德"],"红美铃":["美铃"],"蕾米莉亚·斯卡蕾特":["大小姐"],"芙兰朵露·斯卡蕾特":["二小姐"],"小野塚小町":["小野冢小町"],"娜兹玲":["纳兹琳"],"射命丸文":["文文"]}
 nodes = {}
 names = {}
-for code,name,parent,kind,action,*members in lines("sites.txt"):
+for code,name,parent,kind,*members in lines("sites.txt"):
     assert code not in nodes and name not in names
     src=refs[name]["sources"]
     loc=[k for k in src if k in kb]
@@ -33,13 +33,16 @@ for code,name,parent,kind,action,*members in lines("sites.txt"):
     names[name]=code
     records=[kb[k].get("sites",{}).get(name,kb[k]) for k in loc]
     nodes[code]=dict(name=name,parent=None if parent=="-" else ("R01" if parent=="魔界" else parent),
-                     risk=[record["danger_level"] for record in records],kind=kind,action=action,people=members,aliases=aliases,loc=loc,pins=[])
+                     risk=[record["danger_level"] for record in records],kind=kind,people=members,aliases=aliases,loc=loc,pins=[])
+    nodes[code]["scope"]=refs[name]["scope"]
+    if loc:
+        nodes[code]["books"]=list(dict.fromkeys(ref for key in loc for ref in kb[key]["references"]))
     if len(loc)==1:
         entry=kb[loc[0]]
         notes=entry.get("sites",{}).get(name,entry)
         if entry.get("reading") and (notes is not entry or name in entry["name"]):
             nodes[code]["reading"]={"text":notes["description"],"sources":entry["references"]}
-nodes["R01"]=dict(name="魔界",parent=None,kind="分区",action="查阅各段门路",people=[],aliases=[],loc=[],pins=[])
+nodes["R01"]=dict(name="魔界",parent=None,kind="分区",people=[],aliases=[],loc=[],pins=[])
 volumes={}
 for title,stem,w,h,places in load("../atlas/scrolls.json"):
     volumes[stem]=dict(title=title,width=w,height=h)
@@ -83,7 +86,7 @@ for mode,source,note,*paths in lines("paths.txt"):
             if both:
                 seen.add((v,u,mode))
             edges.append(dict(start=u,end=v,both=both,mode=mode,source=source,note=note,
-                              evidence="同人推演" if source=="设想" else "原作线索",
+                              evidence="同人推演" if source=="设想" else "背景资料",
                               routable=mode not in ("史迹","线索")))
 for edge in edges:
     edge["constraints"]=[]
@@ -97,7 +100,7 @@ for edge in edges:
         edge["constraints"].append("夜间")
 assert {x for e in edges for x in (e["start"],e["end"])}==set(names.values())
 sources={k:v if v.startswith(".") else "https://thwiki.cc/"+v for k,v in sources.items()}
-data=dict(schema=1,nodes=nodes,edges=edges,volumes=volumes,sources=sources,
+data=dict(schema=2,nodes=nodes,edges=edges,volumes=volumes,sources=sources,
           ambiguous=index["歧义别名"],
           aliases={k:sorted(set(v)) for k,v in sorted(persons.items()) if k in used})
 (root/"network.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")

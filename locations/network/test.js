@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
 const d=require('./network.json'),p=require('./route.js')(d);
+assert.equal(d.schema,2);
 const modes=[...new Set(d.edges.map(e=>e.mode))];
 const trip=(a,b,m=modes)=>p.route(a,b,m)?.map(e=>e.end)??null;
 assert.deepEqual(trip('V01','S02'),['S01','S02']);
@@ -38,3 +39,14 @@ for(const a of active)for(const b of active){
  assert.equal(here,b);
 }
 console.log(active.length**2,'ordered pairs verified;',sets.get('V01').size,'destinations including origin');
+
+const atlas = require('../atlas/atlas.json').places;
+assert.deepEqual(new Set(atlas.map(x=>x.name)),new Set(Object.values(d.nodes).filter(n=>n.pins.length).map(n=>n.name)));
+for(const place of atlas) {
+  const ids=Object.keys(place.sources);
+  assert.ok(ids.every(id=>/^LOC-\d+$/.test(id)));
+  const node=Object.values(d.nodes).find(n=>n.name===place.name);
+  assert.deepEqual(node.loc,ids);
+  assert.ok(ids.length ? node.books.length : node.scope.includes('补景'));
+  assert.ok(!('action' in node));
+}

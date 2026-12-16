@@ -26,7 +26,7 @@ def build():
             aliases=list(dict.fromkeys(x["别名"] + star.get("aliases", []))),
             race=x["种族"], job=info.get("职业"), ability=info.get("能力"),
             debut=x["初登场作品"], works=x["登场作品"], sector=star.get("sectorName"),
-            locs=star.get("locs", []), voice=star.get("voice", {}).get("style"),
+            locs=star.get("locs", []), speech=star.get("voice"),
             roles=d.get("登场") or [], relations=d.get("人际关系") or [],
             spells=d.get("符卡") or {}, url=d["url"], file=x["文件"],
             members=members, notes=list(dict.fromkeys(d.get("待核实") or [])), review=reviews.get(name), subtype=x["类型"],

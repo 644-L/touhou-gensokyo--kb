@@ -11,8 +11,8 @@ places = json.loads(read("atlas.json"))["places"]
 known = {p["name"] for p in places}
 scrolls = json.loads(read("scrolls.json"))
 mapped = {name for *_, points in scrolls for name in points}
-required = {p["name"] for p in places if "浮生" in p["sources"] or any(k.startswith("LOC-") for k in p["sources"])}
-assert required <= mapped, required - mapped
+core = {p["name"] for p in places if p["sources"]}
+assert known == mapped
 assert len(set(row[1] for row in scrolls)) == len(scrolls)
 aliases = {p["name"]: list(p["sources"].values()) for p in places}
 aliases["有顶天"] += ["云顶天","比那名居天子","桃林","要石"]
@@ -29,6 +29,7 @@ for title, stem, width, height, points in scrolls:
         assert 0<x<width and 0<y<height
     html = read("scroll.template").replace("@title@",title).replace("@image@",stem+".png")
     html = html.replace("@points@", json.dumps(points,ensure_ascii=False))
+    html = html.replace("@core@", json.dumps(sorted(core.intersection(points)), ensure_ascii=False))
     (root/(stem+".html")).write_text(html, encoding="utf-8")
     print(stem,len(points))
 
@@ -54,7 +55,7 @@ article{border-bottom:1px solid #ad975377;padding-bottom:12px}img{width:100%;asp
 h2{font-size:21px;margin:5px 0}div a{float:right;color:#ffe8b8}
 input{box-sizing:border-box;width:min(100%,32em);padding:12px;background:#203d36;color:inherit;border:1px solid #a78853;border-radius:6px;font:inherit}input::placeholder{color:#decba5}
 output{display:block;margin:10px 0;color:#eac68e}article span a{display:inline-block;margin:4px;padding:2px 7px;border:1px solid #967a4f;border-radius:4px}
-</style><h1>幻想乡行旅图</h1><p>点画面打开行旅图　／　点「看原画」欣赏无字全卷　／　<a href="../network/index.html">规划路线 ↗</a>　／　<a href="index.html">初稿与地名索引 ↗</a></p>
+</style><h1>幻想乡行旅图</h1><p>同人构图 · 点击地名可辨主库与补景　／　点「看原画」欣赏无字全卷　／　<a href="../network/index.html">规划路线 ↗</a>　／　<a href="index.html">初稿与地名索引 ↗</a></p>
 <input type="search" aria-label="检索绘卷" placeholder="搜地点、别称或卷名"><output aria-live="polite"></output>
 <script>
 addEventListener('DOMContentLoaded',()=>{

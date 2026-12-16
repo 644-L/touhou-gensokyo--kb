@@ -37,7 +37,7 @@ function init(){
   a.className='dot';a.title=name;a.setAttribute('aria-label',name);b.textContent=name;
   a.style.left=x/img.naturalWidth*100+'%';a.style.top=y/img.naturalHeight*100+'%';
   a.onclick=b.onclick=()=>{
-   selected=name;get('strong').textContent=name;dots(true);
+   selected=name;get('strong').textContent=name+(["冥界", "白玉楼"].includes(name)?' · 地点主库':' · 绘卷补景');dots(true);
    for(const c of document.querySelectorAll('nav button,.dot'))c.setAttribute('aria-pressed',c.title===name||c.textContent===name);
    if(innerWidth<700&&z<2.5)zoom(2.5);else center()
   };

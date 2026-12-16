@@ -12,9 +12,8 @@ w, h = data['size']
 assert struct.unpack('>II', (root / data['image']).read_bytes()[16:24]) == (w, h)
 ids = {j['id'] for j in load('../locations.json')['locations']}
 assert ids == {k for p in places.values() for k in p['sources'] if k.startswith('LOC-')}
-for key, expected in [('浮生',122),('ERA',104),('隙间星图',105),('隙间实景',60)]:
-    original = [p['sources'][key] for p in places.values() if key in p['sources']]
-    assert len(original) == len(set(original)) == expected
+assert all(set(p['sources']) <= ids for p in places.values())
+assert set(places) == {n for *_, points in load('scrolls.json') for n in points}
 for p in places.values():
     if 'xy' in p:
         x, y = p['xy']

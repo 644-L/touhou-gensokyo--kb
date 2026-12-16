@@ -2,8 +2,8 @@
 """Compile the offline Touhou Gensokyo Constellation (众生星官图) from KB truth sources.
 
 Reads:
-  - characters/检索索引.json, characters/别名映射.json, characters/人物语态与仪态.json, characters/人物/*.json
-  - factions/正式势力名录_v1.0.md
+  - characters/检索索引.json, characters/别名映射.json, characters/言行线索.json, characters/人物/*.json
+  - sectors.json
   - incidents/incidents.json
   - locations/network/network.json
   - aliases.json (additional name variants)
@@ -22,132 +22,38 @@ ROOT = Path(__file__).resolve().parent
 KB = ROOT.parent
 
 # 4 concentric celestial rings for Astrolabe mode (inner -> outer)
-# (sector_id, display_name, ring_idx, angle_deg, accent_hex, realm_name)
+# (sector_id, ring_idx, angle_deg, accent_hex, realm_name)
 SECTORS = [
     # Ring 0: 幻想乡腹地
-    ("F01", "博丽神社", 0, 270, "#e86a58", "幻想乡腹地"),
-    ("F10", "人间之里", 0, 150, "#4ecdc4", "幻想乡腹地"),
-    ("M_FOREST", "魔法森林", 0, 30, "#d4a656", "幻想乡腹地"),
+    ("F01", 0, 270, "#e86a58", "幻想乡腹地"),
+    ("F10", 0, 150, "#4ecdc4", "幻想乡腹地"),
+    ("M_FOREST", 0, 30, "#d4a656", "幻想乡腹地"),
     # Ring 1: 山林古社与名邸
-    ("F17", "红魔馆", 1, 20, "#df4862", "山林与名邸"),
-    ("F18", "永远亭", 1, 75, "#42b883", "山林与名邸"),
-    ("F03", "命莲寺", 1, 130, "#e6b85c", "山林与名邸"),
-    ("F04", "神灵庙一方", 1, 170, "#b084f5", "山林与名邸"),
-    ("F15", "佐渡狸群体", 1, 200, "#7bc96f", "山林与名邸"),
-    ("F02", "守矢神社", 1, 240, "#56c6b8", "山林与名邸"),
-    ("F11", "天狗社会", 1, 278, "#f0c24b", "山林与名邸"),
-    ("F12", "河童社会", 1, 312, "#5fa8e8", "山林与名邸"),
-    ("F13", "山童群体", 1, 342, "#d883b7", "山林与名邸"),
+    ("F17", 1, 20, "#df4862", "山林与名邸"),
+    ("F18", 1, 75, "#42b883", "山林与名邸"),
+    ("F03", 1, 130, "#e6b85c", "山林与名邸"),
+    ("F04", 1, 170, "#b084f5", "山林与名邸"),
+    ("F15", 1, 200, "#7bc96f", "山林与名邸"),
+    ("F02", 1, 240, "#56c6b8", "山林与名邸"),
+    ("F11", 1, 278, "#f0c24b", "山林与名邸"),
+    ("F12", 1, 312, "#5fa8e8", "山林与名邸"),
+    ("F13", 1, 342, "#d883b7", "山林与名邸"),
     # Ring 2: 幽冥地底与畜生界
-    ("F20", "白玉楼", 2, 105, "#ea7d97", "幽冥与地底"),
-    ("F05", "是非曲直厅", 2, 150, "#5eb8e6", "幽冥与地底"),
-    ("F19", "地灵殿", 2, 205, "#9c7ae8", "幽冥与地底"),
-    ("F14", "旧都鬼族社会", 2, 245, "#838cf0", "幽冥与地底"),
-    ("F06", "鬼杰组", 2, 285, "#e8707e", "幽冥与地底"),
-    ("F07", "劲牙组", 2, 318, "#4ec98c", "幽冥与地底"),
-    ("F08", "刚欲同盟", 2, 348, "#eb8b42", "幽冥与地底"),
-    ("F09", "袿姬一方", 2, 35, "#c586ec", "幽冥与地底"),
+    ("F20", 2, 105, "#ea7d97", "幽冥与地底"),
+    ("F05", 2, 150, "#5eb8e6", "幽冥与地底"),
+    ("F19", 2, 205, "#9c7ae8", "幽冥与地底"),
+    ("F14", 2, 245, "#838cf0", "幽冥与地底"),
+    ("F06", 2, 285, "#e8707e", "幽冥与地底"),
+    ("F07", 2, 318, "#4ec98c", "幽冥与地底"),
+    ("F08", 2, 348, "#eb8b42", "幽冥与地底"),
+    ("F09", 2, 35, "#c586ec", "幽冥与地底"),
     # Ring 3: 异界与星海
-    ("F16", "月之民", 3, 68, "#f0cf7b", "异界与星海"),
-    ("M_HEAVEN", "天界与云海", 3, 255, "#78bce8", "异界与星海"),
-    ("M_MAKAI", "魔界", 3, 330, "#c278d8", "异界与星海"),
-    ("M_OUTER", "散人与奇境", 3, 165, "#94a9b3", "异界与星海"),
+    ("F16", 3, 68, "#f0cf7b", "异界与星海"),
+    ("M_HEAVEN", 3, 255, "#78bce8", "异界与星海"),
+    ("M_MAKAI", 3, 330, "#c278d8", "异界与星海"),
+    ("M_OUTER", 3, 165, "#94a9b3", "异界与星海"),
 ]
 SECTOR_BY_ID = {s[0]: s for s in SECTORS}
-
-# Manual sector anchors for major characters outside the 20 formal factions table
-EXTRA_FACTION_HINTS = {
-    "雾雨魔理沙": "M_FOREST",
-    "爱丽丝·玛格特洛依德": "M_FOREST",
-    "森近霖之助": "M_FOREST",
-    "矢田寺成美": "M_FOREST",
-    "风见幽香": "M_FOREST",
-    "梅蒂欣·梅兰可莉": "M_FOREST",
-    "上海人形": "M_FOREST",
-    "露米娅": "M_FOREST",
-    "琪露诺": "M_FOREST",
-    "大妖精": "M_FOREST",
-    "若鹭姬": "M_FOREST",
-    "莉格露·奈特巴格": "M_FOREST",
-    "米斯蒂娅·萝蕾拉": "M_FOREST",
-    "比那名居天子": "M_HEAVEN",
-    "永江衣玖": "M_HEAVEN",
-    "神绮": "M_MAKAI",
-    "梦子": "M_MAKAI",
-    "萨拉": "M_MAKAI",
-    "路易丝": "M_MAKAI",
-    "雪": "M_MAKAI",
-    "舞": "M_MAKAI",
-    "依莉斯": "M_MAKAI",
-    "八云紫": "F01",
-    "八云蓝": "F01",
-    "橙": "F01",
-    "高丽野阿吽": "F01",
-    "茨木华扇": "F01",
-    "少名针妙丸": "F01",
-    "鬼人正邪": "F01",
-    "藤原妹红": "F18",
-    "今泉影狼": "F18",
-    "本居小铃": "F10",
-    "奥野田美宵": "F10",
-    "赤蛮奇": "F10",
-    "清兰": "F16",
-    "铃瑚": "F16",
-    "纯狐": "F16",
-    "赫卡提亚·拉碧斯拉祖利": "F16",
-    "克劳恩皮丝": "F16",
-    "嫦娥": "F16",
-    "Reisen": "F16",
-    "哆来咪·苏伊特": "F16",
-    "水桥帕露西": "F14",
-    "黑谷山女": "F14",
-    "琪斯美": "F14",
-    "多多良小伞": "F03",
-    "云山": "F03",
-    "秦心": "F04",
-    "姬海棠果": "F11",
-    "菅牧典": "F11",
-    "天弓千亦": "F11",
-    "姬虫百百世": "F11",
-    "玉造魅须丸": "F11",
-    "驹草山如": "F11",
-    "键山雏": "F12",
-    "秋静叶": "F13",
-    "秋穰子": "F13",
-    "庭渡久侘歌": "F05",
-    "戎璎花": "F05",
-    "牛崎润美": "F05",
-    "日白残无": "F06",
-}
-
-SECTOR_FALLBACK_NOTES = {
-    "M_FOREST": "魔法森林及雾之湖、太阳花田等周边自然地带的居民、魔法使与妖精群落。",
-    "M_HEAVEN": "悬于妖怪之山顶上方的有顶天与云海天界，天人与龙宫使栖居之所。",
-    "M_MAKAI": "由神绮所创造的独立异世界，与幻想乡存在特殊通道往来（含旧作与现代考据线索）。",
-    "M_OUTER": "独立隐居者、异界来客、秘封与外界人物、以及暂未归属单一势力的星辰。",
-}
-
-
-def parse_factions_md(md_path: Path) -> dict[str, dict]:
-    text = md_path.read_text(encoding="utf-8")
-    factions: dict[str, dict] = {}
-    for line in text.splitlines():
-        m = re.match(
-            r"^\|\s*(F\d{2})\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|",
-            line,
-        )
-        if not m:
-            continue
-        fid, name, core, related, note = [x.strip() for x in m.groups()]
-        factions[fid] = {
-            "id": fid,
-            "name": name,
-            "core": core,
-            "related": related,
-            "note": note.replace("**", ""),
-        }
-    return factions
-
 
 def clean_citation(text: str) -> str:
     return re.sub(r"「出典:[^」]+」", "", text or "").strip()
@@ -166,11 +72,11 @@ def extract_citations(text: str, extra: list[str] | None = None) -> list[str]:
 def build_data() -> dict:
     search_idx = json.loads((KB / "characters/检索索引.json").read_text(encoding="utf-8"))
     alias_data = json.loads((KB / "characters/别名映射.json").read_text(encoding="utf-8"))
-    voice_data = json.loads((KB / "characters/人物语态与仪态.json").read_text(encoding="utf-8"))["角色语态"]
+    voice_data = json.loads((KB / "characters/言行线索.json").read_text(encoding="utf-8"))
     incidents_data = json.loads((KB / "incidents/incidents.json").read_text(encoding="utf-8"))["incidents"]
     network_data = json.loads((KB / "locations/network/network.json").read_text(encoding="utf-8"))
     extra_aliases = json.loads((ROOT / "aliases.json").read_text(encoding="utf-8"))
-    factions_md = parse_factions_md(KB / "factions/正式势力名录_v1.0.md")
+    themes = json.loads((ROOT / "sectors.json").read_text(encoding="utf-8"))
 
     # Individual characters only; exclude group/aggregate wiki index pages
     skip_types = {"其他角色页", "群体角色", "碎片角色合集", "群落角色合集"}
@@ -231,22 +137,18 @@ def build_data() -> dict:
             name_lookup[k] = v
             char_aliases[v].add(k)
 
-    # Primary faction sector mapping
-    char_faction: dict[str, str] = {}
-    for fid, fobj in factions_md.items():
-        blob = fobj["core"] + " " + fobj["related"]
-        for cname in idx_by_name:
-            short = cname.split("·")[0]
-            if cname in blob or (len(short) >= 2 and short in blob):
-                char_faction.setdefault(cname, fid)
-    for cname, fid in EXTRA_FACTION_HINTS.items():
-        if cname in idx_by_name:
-            char_faction.setdefault(cname, fid)
+    # A star has one display position. This is never evidence of membership.
+    assert set(themes) == set(SECTOR_BY_ID)
+    display_sector = {}
+    for code, theme in themes.items():
+        for person in theme["索引"]:
+            assert person in idx_by_name and person not in display_sector, person
+            display_sector[person] = code
 
     # Character -> locations in offline travel manual (locations/network/network.json)
     char_locs: dict[str, list[dict]] = {}
     for loc_id, loc in network_data["nodes"].items():
-        if not loc.get("pins"):
+        if not loc.get("pins") or not loc.get("loc"):
             continue
         for person in loc.get("people", []):
             resolved = name_lookup.get(person)
@@ -279,7 +181,7 @@ def build_data() -> dict:
         cpath = KB / "characters" / row["文件"]
         cjson = json.loads(cpath.read_text(encoding="utf-8"))
         info = cjson.get("基本信息") or {}
-        voice = voice_data.get(cname) or voice_data.get(cname.split("·")[0]) or {}
+        voice = voice_data.get(cname)
 
         # Representative spellcards (up to 8)
         spells: list[str] = []
@@ -296,7 +198,7 @@ def build_data() -> dict:
                 if len(spells) >= 8:
                     break
 
-        sector_id = char_faction.get(cname, "M_OUTER")
+        sector_id = display_sector.get(cname, "M_OUTER")
         if sector_id not in SECTOR_BY_ID:
             sector_id = "M_OUTER"
         sec = SECTOR_BY_ID[sector_id]
@@ -385,19 +287,12 @@ def build_data() -> dict:
                 "worksCount": row.get("登场作品数", 0),
                 "old": bool(row.get("旧作")),
                 "sector": sector_id,
-                "sectorName": sec[1],
-                "ring": sec[2],
-                "color": sec[4],
+                "sectorName": themes[sector_id]["主题"],
+                "ring": sec[1],
+                "color": sec[3],
                 "locs": char_locs.get(cname, [])[:5],
                 "spells": spells,
-                "voice": {
-                    "pronoun": voice.get("第一人称", ""),
-                    "tone": voice.get("口癖与语气", ""),
-                    "items": voice.get("标志性器物与举止", ""),
-                    "style": voice.get("说话与仪态", ""),
-                }
-                if voice
-                else None,
+                "voice": voice,
                 "rels": char_rels,
             }
         )
@@ -447,19 +342,18 @@ def build_data() -> dict:
     sectors_out = [
         {
             "id": sid,
-            "name": sname,
+            "name": themes[sid]["主题"],
             "ring": ring,
             "angle": angle,
             "color": color,
             "realm": realm,
-            "note": factions_md[sid]["note"] if sid in factions_md else SECTOR_FALLBACK_NOTES.get(sid, ""),
-            "core": factions_md[sid]["core"] if sid in factions_md else "",
+            "note": "按地点或故事主题排列。人物归属请查具体条目。",
         }
-        for sid, sname, ring, angle, color, realm in SECTORS
+        for sid, ring, angle, color, realm in SECTORS
     ]
 
     return {
-        "schema": 1,
+        "schema": 2,
         "meta": {
             "characters": len(nodes),
             "relations": sum(1 for e in edges if e["kind"] == "relation"),

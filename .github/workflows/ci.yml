@@ -28,6 +28,16 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Verify independent offline builds
+        run: |
+          python scripts/build_search_index.py
+          python locations/atlas/build.py
+          python locations/atlas/scrolls.py
+          python locations/network/build.py
+          python constellation/build.py
+          python scripts/build_people.py
+          git diff --exit-code --stat -- characters constellation locations people/data.js
+
       - name: Run KB validation
         run: python scripts/validate.py
 

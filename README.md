@@ -2,19 +2,21 @@
 
 **[在线逛逛](https://644-l.github.io/touhou-gensokyo--kb/)**　·　[查资料](CATALOG.md)　·　[下载完整离线包](https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip)　·　[游览手册](GUIDE.md)
 
+这里以东方 Project 原作为主。可先读[四季里的幻想乡](calendar/README.md)，或查[组织、家屋与人物身份](factions/README.md)。星域按主题排列，图上位置只为方便浏览。
+
 从雾之湖的琪露诺出发，沿着人物关系走几步，才能遇见八云紫？
 
 [![众生星官图，点图打开琪露诺到八云紫的星轨](docs/screenshots/sky.jpg)](https://644-l.github.io/touhou-gensokyo--kb/constellation/?from=琪露诺&to=八云紫)
 
 **[在星图上揭晓答案](https://644-l.github.io/touhou-gensokyo--kb/constellation/?from=琪露诺&to=八云紫)**。点两人之间的「A 原作」或「B 汇编」，就能读到这一段关系的记录和已有出处。想只看原作线索，打开「仅A原作」即可。连线也可能来自单方面提及，不能据此断定两人见过面。
 
-## 湖上入夜以后
+## 同人展馆 · 湖上入夜以后
 
 [![点图进入雾之湖，转动小岛，拨动昼夜](world/preview.webp)](https://644-l.github.io/touhou-gensokyo--kb/world/)
 
 在[掌中世界](https://644-l.github.io/touhou-gensokyo--kb/world/)转动湖岛，找找栈桥边的浮冰。再去[七曜工坊](https://644-l.github.io/touhou-gensokyo--kb/workshop/)试试水与火能合成什么，或打开[弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)看一场彼岸花开。
 
-想自己选条路走？翻开[行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)，在[山水绘卷](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/gallery.html)上认认路，或到[夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)看一眼人间之里。
+想自己选条路走？翻开[行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)，在[山水绘卷](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/gallery.html)上认认路，或到独立同人展品[夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)看一眼人间之里。
 
 在线可直接打开。离线包解压后按[展馆导览](GUIDE.md#展馆导览)打开对应 HTML。湖岛、工坊和万华镜有声音，可手动静音。
 
@@ -32,6 +34,6 @@
 
 [读完这几句话](GUIDE.md#想跟大家说几句) · [建设规划](docs/ROADMAP.md) · [提交纠错](CONTRIBUTING.md)
 
-非官方同人作品，含剧透。资料整理、配图和代码大量使用 AI。声望与路线含同人推演。引用或转载前请读[资料边界与声明](GUIDE.md#资料边界与声明)及[来源与许可](NOTICE.md)。
+非官方同人作品，含剧透。资料整理、配图和代码大量使用 AI。绘卷补景和路线均含同人想象。引用或转载前请读[资料边界与声明](GUIDE.md#资料边界与声明)及[来源与许可](NOTICE.md)。
 
 *Unofficial Chinese Touhou Project fan reference · [Explore online](https://644-l.github.io/touhou-gensokyo--kb/)*

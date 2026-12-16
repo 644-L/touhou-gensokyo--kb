@@ -20,7 +20,7 @@
   </div>
   <div class="search-wrap">
     <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-    <input id="searchInput" class="search-input" type="search" placeholder="搜角色、别名、势力或能力（按 / ）" aria-label="搜索角色、别名、势力或能力" autocomplete="off">
+    <input id="searchInput" class="search-input" type="search" placeholder="搜角色、别名、主题或能力（按 / ）" aria-label="搜索角色、别名、主题或能力" autocomplete="off">
     <div id="searchHits" class="search-hits" role="listbox" hidden></div>
   </div>
 </header>
@@ -39,7 +39,7 @@
 </nav>
 
 <div class="hud-right" aria-label="筛选与功能工具栏">
-  <select id="sectorSelect" class="pill" aria-label="按势力星域筛选">
+  <select id="sectorSelect" class="pill" aria-label="按主题星域筛选">
     <option value="ALL">全部星域</option>
   </select>
   <button id="canonBtn" class="pill" aria-pressed="false" title="只保留有原作出处的人物关系">仅A原作</button>

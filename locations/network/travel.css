@@ -42,3 +42,4 @@ header{flex-wrap:wrap;gap:8px;padding:9px 4%}header a{margin-left:auto}h1{font-s
 main{display:block;height:auto}#art{height:56dvh}.bar{gap:4px}.bar button{padding:5px 7px}#local{max-height:11vh;padding:6px}aside{padding:18px}#local button{font-size:13px}
 .pin{width:12px;height:12px}.pin.current:after{font-size:12px}
 }
+#hits small{display:block;padding:8px 12px;line-height:1.6}

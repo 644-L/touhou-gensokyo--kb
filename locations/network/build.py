@@ -31,8 +31,14 @@ for code,name,parent,kind,action,*members in lines("sites.txt"):
         assert who in people,who
     aliases=sorted(set(list(src.values())+extra.get(name,[]))-{name})
     names[name]=code
+    records=[kb[k].get("sites",{}).get(name,kb[k]) for k in loc]
     nodes[code]=dict(name=name,parent=None if parent=="-" else ("R01" if parent=="魔界" else parent),
-                     risk=[kb[k]["danger_level"] for k in loc],kind=kind,action=action,people=members,aliases=aliases,loc=loc,pins=[])
+                     risk=[record["danger_level"] for record in records],kind=kind,action=action,people=members,aliases=aliases,loc=loc,pins=[])
+    if len(loc)==1:
+        entry=kb[loc[0]]
+        notes=entry.get("sites",{}).get(name,entry)
+        if entry.get("reading") and (notes is not entry or name in entry["name"]):
+            nodes[code]["reading"]={"text":notes["description"],"sources":entry["references"]}
 nodes["R01"]=dict(name="魔界",parent=None,kind="分区",action="查阅各段门路",people=[],aliases=[],loc=[],pins=[])
 volumes={}
 for title,stem,w,h,places in load("../atlas/scrolls.json"):
@@ -47,7 +53,8 @@ for code,p in nodes.items():
         chain.add(p["parent"])
         p=nodes[p["parent"]]
 used={who for p in nodes.values() for who in p["people"]}
-for alias,targets in load("../../characters/别名映射.json")["映射"].items():
+index=load("../../characters/别名映射.json")
+for alias,targets in index["映射"].items():
     for who in targets:
         if who in used:
             persons.setdefault(who,[]).append(alias)
@@ -91,9 +98,10 @@ for edge in edges:
 assert {x for e in edges for x in (e["start"],e["end"])}==set(names.values())
 sources={k:v if v.startswith(".") else "https://thwiki.cc/"+v for k,v in sources.items()}
 data=dict(schema=1,nodes=nodes,edges=edges,volumes=volumes,sources=sources,
+          ambiguous=index["歧义别名"],
           aliases={k:sorted(set(v)) for k,v in sorted(persons.items()) if k in used})
-(root/"network.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
+(root/"network.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf8",newline="\n")
 print(len(names),"sites",len(used),"people",len(edges),"connections",sum(e["routable"] for e in edges),"routable")
 template=root/"page.template"
 if template.exists():
-    (root/"index.html").write_text(template.read_text(encoding="utf8").replace("/*DATA*/",json.dumps(data,ensure_ascii=False).replace("<",r"\u003c")),encoding="utf8")
+    (root/"index.html").write_text(template.read_text(encoding="utf8").replace("/*DATA*/",json.dumps(data,ensure_ascii=False).replace("<",r"\u003c")),encoding="utf8",newline="\n")

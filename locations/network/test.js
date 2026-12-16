@@ -14,6 +14,15 @@ assert.equal(p.route('V01','H03',modes,true),null);
 assert.ok(p.route('V01','Y14',modes,true));
 assert.deepEqual(trip('V01','H03').slice(-3),['H01','H02','H03']);
 assert.deepEqual(trip('V01','V01'),[]);
+assert.match(d.nodes.N01.risk[0],/^高/);
+assert.match(d.nodes.N03.risk[0],/^低/);
+assert.match(d.nodes.N01.reading.text,/无缘塚/);
+assert.match(d.nodes.N03.reading.text,/三途河/);
+assert.match(d.nodes.L01.reading.text,/白天/);
+assert.ok(d.aliases['因幡帝'].includes('因幡天为'));
+for(const key of ['Reisen','レイセン'])assert.deepEqual(d.ambiguous[key],['Reisen','铃仙·优昙华院·因幡']);
+assert.ok(d.aliases['雾雨魔理沙'].includes('Kirisame Marisa'));
+for(const n of Object.values(d.nodes))if(n.reading)assert.ok(n.reading.text && n.reading.sources.length);
 const active=Object.keys(d.nodes).filter(k=>d.nodes[k].pins.length);
 const sets=new Map(active.map(k=>[k,new Set([k])]));
 for(const e of d.edges.filter(e=>e.routable)){

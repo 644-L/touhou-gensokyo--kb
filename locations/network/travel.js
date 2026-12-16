@@ -64,6 +64,11 @@ function visit(id,key){
  for(const up of parents)crumb.append(nodes[up].pins.length?linkTo(up):name(up),' › ');
  crumb.append(p.kind+'　'+(p.loc.join(' ')||'扩展地点'));
  $('risk').textContent=p.risk.length?'独行风险 · '+p.risk.join(' / '):'';
+ const reading=$('reading');
+ reading.open=false;
+ reading.hidden=!p.reading;
+ reading.querySelector('p').textContent=p.reading?.text||'';
+ reading.querySelector('small').textContent=p.reading?.sources.join(' · ')||'';
  $('who').replaceChildren();
  if(p.people.length){
   $('who').append('相关人物');
@@ -126,6 +131,8 @@ function lookup(text){
  $('search').value=text;
  const q=norm(text),hits=$('hits');hits.replaceChildren();hits.hidden=!q;
  if(!q)return;
+ const match=Object.keys(data.ambiguous||{}).find(key=>norm(key)===q);
+ if(match)hits.append(el('small','同名需辨认 · '+data.ambiguous[match].join('、')+'。下方只列图中已收录的关联地点。'));
  const found=[];
  for(const id of ids){
   const p=nodes[id],who=p.people.filter(w=>[w,...(data.aliases[w]||[])].some(s=>norm(s).includes(q)));
@@ -143,7 +150,7 @@ function lookup(text){
  if(!found.length)hits.append(el('button','暂无对应地点，试试简称'));
 }
 $('search').oninput=e=>lookup(e.target.value);
-$('search').onkeydown=e=>{if(e.key==='Enter'&&!$('hits').hidden)$('hits').firstChild?.click()};
+$('search').onkeydown=e=>{if(e.key==='Enter'&&!$('hits').hidden&&!$('hits').querySelector('small'))$('hits').querySelector('button')?.click()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('hits').hidden=true});
 document.addEventListener('click',e=>{if(!e.target.closest('#lookup,#who'))$('hits').hidden=true});
 const query=new URLSearchParams(location.search);

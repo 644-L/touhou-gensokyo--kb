@@ -11,6 +11,7 @@
 <aside>
 <div class="crumb" id="crumb"></div><h2 id="heading"></h2>
 <p id="action"></p><div id="risk" class="small"></div><div id="who"></div><div id="more"></div>
+<details id="reading" hidden><summary>翻阅出处</summary><p></p><small></small></details>
 <section class="trip">
 <div class="row"><h3>规划路线</h3><button id="set">从这里出发</button></div>
 <div id="origin"><label>从 <select id="start" aria-label="出发地"></select></label><button id="swap" title="交换起终点">⇄ 返程</button></div>

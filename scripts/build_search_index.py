@@ -27,6 +27,11 @@ OUT_ALIAS = ROOT / "characters" / "别名映射.json"
 # Fields that carry name variants in 基本信息, in the order the existing
 # characters/索引.json already uses.
 NAME_FIELDS = ["英文名", "日文名", "其他译名", "别名"]
+# 检索补充，不写回抓取档案。译名与同名月兔的出处见 characters/README.md。
+SEARCH_NAMES = {
+    "因幡帝": ("因幡天為", "因幡てゐ"),
+    "铃仙·优昙华院·因幡": ("铃仙", "レイセン", "Reisen"),
+}
 
 # Splitters for the packed string fields (其他译名 / 英文名 use several).
 SPLIT_RE = re.compile(r"[、，,／/｜|]+")
@@ -135,6 +140,10 @@ def build() -> tuple[list[dict], dict[str, list[str]]]:
                 if variant != name and variant not in variants:
                     variants.append(variant)
 
+        # 原档「人物名」可能另有译名，也可能只差空格、或省略了旧作消歧后缀。
+        for variant in split_variants(info.get("人物名")) + list(SEARCH_NAMES.get(name, ())):
+            if variant.replace(" ", "") != name.split("（")[0].replace(" ", "") and variant not in variants:
+                variants.append(variant)
         for variant in variants:
             alias_to_names.setdefault(variant, set()).add(name)
 
@@ -180,6 +189,10 @@ def build() -> tuple[list[dict], dict[str, list[str]]]:
         })
 
     rows.sort(key=lambda r: r["名称"])
+    # 异名也可能恰好是另一人的档案名，例如 Reisen，须同时返回两人。
+    for row in rows:
+        if row["名称"] in alias_to_names:
+            alias_to_names[row["名称"]].add(row["名称"])
     alias_out = {k: sorted(v) for k, v in sorted(alias_to_names.items())}
     return rows, alias_out
 
@@ -217,7 +230,7 @@ def main() -> int:
             "扁平化检索索引 · 由 scripts/build_search_index.py 自动生成 · "
             "源数据为 characters/人物/*.json（只读，未改动）。"
             "每行一个角色，可按 名称/别名/种族/初登场作品/类型 直接筛选，无需解析嵌套结构。"
-            "「别名」含英文名、日文名、其他译名与别名，已去除假名注音。"
+            "「别名」含人物异译、英文名、日文名和补充检索词，已去除假名注音。"
             "「种族」已去除出处注记，原文保留在「种族原文」。"
             "「人际关系_原作级」为标注 A原作 的条目数，"
             "「人际关系_汇编级」为 Wiki 汇编条目数，"
@@ -230,7 +243,7 @@ def main() -> int:
     alias_doc = {
         "说明": (
             "别名映射 · 由 scripts/build_search_index.py 自动生成。"
-            "键为别名（英文名/日文名/其他译名/别名，已去除假名注音），"
+            "键为别名或补充检索词（含人物异译，已去除假名注音），"
             "值为指向的角色名称列表。"
             "长度为 1 的为无歧义别名；长度大于 1 的为歧义别名"
             "（同一别名指向多个角色，如新旧作同名角色），"
@@ -247,10 +260,10 @@ def main() -> int:
     }
 
     OUT_INDEX.write_text(
-        json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     OUT_ALIAS.write_text(
-        json.dumps(alias_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(alias_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
 
     print("=== 检索索引生成完成 ===")

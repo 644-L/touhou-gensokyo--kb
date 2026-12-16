@@ -13,6 +13,8 @@
 | [`glossary/`](glossary/README.md) | 幻想乡基础常识、种族与术语词典（18 词条） | [`glossary/glossary.json`](glossary/glossary.json)、[`glossary/glossary.md`](glossary/glossary.md) |
 | [`makai/`](makai/README.md) | 【专题考据 + 扩展】魔界世界观、地理拓扑、新旧作衔接与 C 方案生活扩展 | [`makai/README.md`](makai/README.md)、`makai/01~12`、`makai/extensions/` |
 | [`constellation/`](constellation/README.md) | 【离线可视化】幻想乡众生星官图（三套画风、星盘/星云双形态、异变星象、羁绊寻路与行旅联动） | [`constellation/index.html`](constellation/index.html)、[`constellation/constellation.json`](constellation/constellation.json)、[`constellation/build.py`](constellation/build.py) |
+| [`workshop/`](workshop/index.html) | 帕秋莉的魔法工坊 · 七曜连锁 | [粒子沙盒](https://644-l.github.io/touhou-gensokyo--kb/workshop/)、[残页之谜](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)、[玩法手记](docs/character-play/001-patchouli.md) |
+| [`world/`](world/index.html) | 掌中世界 · 雾之湖入夜 | [湖岛全景](https://644-l.github.io/touhou-gensokyo--kb/world/)、[正午浮冰](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=ice)、[雨夜钟楼](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=watch) |
 | `scripts/` | 仓库自动化校验与索引生成工具 | [`scripts/validate.py`](scripts/validate.py)、[`scripts/build_search_index.py`](scripts/build_search_index.py) |
 
 ## 根文件说明

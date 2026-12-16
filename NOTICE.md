@@ -15,6 +15,8 @@
 
 - **[掌中世界](world/index.html)** 的建筑、地貌、昼夜与红雾特效采用程序化同人设计，场景比例和方位不作原作地理依据。声音由浏览器合成，预览图为实机截图。[Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) 随页提供，版权归 three.js authors，适用独立的 [MIT 许可](world/three-LICENSE.txt)。
 
+- **[帕秋莉的魔法工坊](workshop/index.html)** 的七曜粒子、连锁配方、残页故事与实验影像均为同人设计，不能用作原作设定依据。符卡题名和关卡记录见 [THBWiki《东方红魔乡》四面](https://thbwiki.cc/东方红魔乡/Stage_4) 与 [《东方文花帖》Level 5](https://thbwiki.cc/东方文花帖/Level_5)。预览为实机截图，声音由浏览器合成。工坊复用掌中世界的 [Three.js 与 MIT 许可](world/three-LICENSE.txt)。配方和发现记录保存在浏览器本地。
+
 ## 引用示例
 
 > 资料整理自 644-L《东方幻想乡知识库》及 [THBWiki「博丽灵梦」页面贡献者](https://thwiki.cc/博丽灵梦)。整理者原创部分采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，Wiki 文本依页面标注。此次使用节选了登场记录，并按作品重新排序。

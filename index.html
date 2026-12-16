@@ -75,10 +75,22 @@ footer{padding-block:18px}
 @media(max-width:500px){.people{font-size:14px;margin-left:15px}}
 .fusheng.bloom{background:linear-gradient(90deg,#0a0615 5%,#0a0615ed 30%,transparent 60%,#0a0615da 86%),url("bloom/preview.png") 64% 48%/min(56vw,770px) auto no-repeat,#0a0615}
 @media(max-width:720px){.fusheng.bloom{background:linear-gradient(90deg,#0a0615fa,#0a0615aa 55%,transparent),url("bloom/preview.png") right center/auto 115% no-repeat,#0a0615}}
-.fusheng.world{background:linear-gradient(90deg,#0b1129 4%,#0b1129dd 29%,transparent 52%,#0b112942 71%,#0b1129 96%),url("world/preview.webp") 64% 46%/min(45vw,650px) auto no-repeat,#0b1129}
-.fusheng.world a{background:#101d43de}
-.fusheng.world a:hover{background:#293774}
-@media(max-width:720px){.fusheng.world{background:linear-gradient(90deg,#0b1129fa,#0b1129b0 48%,transparent),url("world/preview.webp") 98% 50%/auto 102% no-repeat,#0b1129}.world p{max-width:54%}}
+.experiments{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #b38e64;background:#040819}
+.experiments article{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:end;min-height:clamp(365px,31vw,640px);padding:32px 4vw;background:#050613}
+.experiments article+article{border-left:1px solid #a68760}
+.experiments img,.experiments article:after{position:absolute;inset:0;height:100%;width:100%;z-index:-1}
+.experiments img{object-fit:cover;object-position:50% 50%}
+.experiments article:after{content:"";background:linear-gradient(0deg,#050617 0%,#050617cf 19%,#0506171c 56%,transparent 72%)}
+.experiments h2{font-size:clamp(25px,2.1vw,40px);font-weight:500;letter-spacing:.08em;margin:0;text-shadow:0 1px 8px #030411}
+.experiments h2 a:hover{color:var(--gold)}
+.experiments p{margin:3px 0 15px;color:#f4e6db;text-shadow:0 2px 6px #000}
+.experiments .acts{align-items:center;gap:10px 20px}
+.experiments .acts a{font-size:15px;color:#ffe0a9;border-bottom:1px solid #d3b88d80}
+.experiments .acts a:first-child{background:#12132ebd;padding:7px 17px;border:1px solid #ddbc81}
+.experiments .acts a:hover{color:#fff;border-color:#fff}
+@media(max-width:960px){.experiments article{padding:22px 3vw}.experiments .acts{gap:8px 13px}.experiments .acts a{font-size:14px}.experiments p{font-size:15px}}
+@media(max-width:760px){.experiments{grid-template-columns:1fr}.experiments article{min-height:clamp(320px,72vw,435px);padding:24px 6vw}.experiments article+article{border-left:0;border-top:1px solid #a68760}}
+@media(max-width:380px){.experiments .acts a:first-child{padding:6px 9px}.experiments .acts{gap:10px}.experiments h2{font-size:22px}}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 </style>
 </head>
@@ -100,9 +112,19 @@ footer{padding-block:18px}
 <a href="locations/atlas/gallery.html"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="6" y="6" width="6" height="44" rx="3"/><rect x="44" y="6" width="6" height="44" rx="3"/><path d="M12 11H44M12 45H44M12 34L20 27L25 31L34 21L44 34M17 38H38M27 41H31"/><circle cx="22" cy="20" r="4"/></svg><span><strong>幻想乡绘卷</strong><small>翻阅山水，细看风物</small></span></a>
 <a href="locations/atlas/makai.html"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M28 3L48 18L42 39L28 53L14 39L8 18ZM28 3L22 18L28 53L34 18ZM8 18H48L28 53ZM14 39H42M2 29H10M46 29H54"/></svg><span><strong>魔界七卷</strong><small>越过界门，探异界奇景</small></span></a>
 </section>
-<section class="fusheng world">
-<div><h2>掌中世界 · 雾之湖入夜</h2><p>正午寻浮冰，雨夜拨时针。到雾之湖找找藏在时光里的访客。</p></div>
-<a href="world/index.html?v=6">转动湖岛</a>
+<section class="experiments" aria-label="互动展馆">
+<article>
+<img src="workshop/preview.webp" alt="星空中的水火粒子相撞，蓝色雾灵里亮起六角霜晶" loading="lazy">
+<h2><a href="workshop/index.html?v=1">魔法工坊 · 七曜连锁</a></h2>
+<p>水火生雾。再添一缕月光，雾里会结出什么？</p>
+<div class="acts"><a href="workshop/index.html?v=1">让七曜相遇</a><a href="workshop/index.html?photo=1">残页之谜</a></div>
+</article>
+<article>
+<img src="world/preview.webp" alt="雾之湖入夜，红魔馆钟庭的灯火映入水中" loading="lazy">
+<h2><a href="world/index.html?v=6">掌中世界 · 雾之湖入夜</a></h2>
+<p>正午追一片逆流的冰，雨夜向钟楼借一秒。</p>
+<div class="acts"><a href="world/index.html?v=6">转动湖岛</a><a href="world/index.html?visit=ice">正午浮冰</a><a href="world/index.html?visit=watch">雨夜钟楼</a></div>
+</article>
 </section>
 <section class="fusheng bloom">
 <div><h2>弹幕万华镜</h2><p>看花开，渡星河，弯折星光，敲碎时间，唤醒樱树下的蝶群，在万镜之间画光。</p></div>

@@ -51,6 +51,9 @@ for asset in ("index.html", "world.css", "world.js", "scene.js", "island.js", "l
               "manor.js", "clockwork.js", "watch.js", "ice.js",
               "three.min.js", "three-LICENSE.txt", "preview.webp"):
     shutil.copyfile(root / "world" / asset, target / "world" / asset)
+(target / "workshop").mkdir()
+for asset in ("index.html", "workshop.css", "workshop.js", "preview.webp"):
+    shutil.copyfile(root / "workshop" / asset, target / "workshop" / asset)
 (target / "bloom").mkdir()
 for asset in ("index.html", "bloom.css", "audio.js", "nocturne.js", "score.js", "arrange.js", "passage.js", "record.js", "music.js", "bloom.js", "rift.js", "collapse.js", "glass.js", "butterfly.js", "mirror.js", "preview.png"):
     shutil.copyfile(root / "bloom" / asset, target / "bloom" / asset)

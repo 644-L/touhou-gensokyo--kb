@@ -6,7 +6,7 @@
 
 *山川有迹，众生有名。从雾之湖的琪露诺出发，沿着人物关系走几步，才能遇见八云紫？*
 
-**[🌐 在线进入《幻想乡万象录》](https://644-l.github.io/touhou-gensokyo--kb/)** · **[🌏 掌中世界](https://644-l.github.io/touhou-gensokyo--kb/world/)** · **[✨ 弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)** · **[🌌 3D 众生星官图](https://644-l.github.io/touhou-gensokyo--kb/constellation/)** · **[🎴 人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)** · **[🗺️ 行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)** · **[🌸 夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)**
+**[🌐 在线进入《幻想乡万象录》](https://644-l.github.io/touhou-gensokyo--kb/)** · **[🔮 七曜连锁](https://644-l.github.io/touhou-gensokyo--kb/workshop/)** · **[🌏 掌中世界](https://644-l.github.io/touhou-gensokyo--kb/world/)** · **[✨ 弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)** · **[🌌 3D 众生星官图](https://644-l.github.io/touhou-gensokyo--kb/constellation/)** · **[🎴 人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)** · **[🗺️ 行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)** · **[🌸 夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)**
 
 [下载完整离线包](https://github.com/644-L/touhou-gensokyo--kb/archive/refs/heads/main.zip) · [建设规划](docs/ROADMAP.md) · [资料总目](CATALOG.md) · [来源与许可](NOTICE.md) · [提交纠错](CONTRIBUTING.md)
 
@@ -17,6 +17,22 @@
 > 战力数值、声望和地图路线均含同人推演。引用、转载或参加讨论前，请先读下方免责与边界声明。
 
 <table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://644-l.github.io/touhou-gensokyo--kb/workshop/">
+        <img src="workshop/preview.webp" alt="七曜连锁实机截图，水火粒子在星空相撞，雾灵遇月凝成六角霜晶" />
+      </a><br />
+      <strong>🔮 帕秋莉的魔法工坊 · 七曜连锁</strong><br />
+      <sub>给雾灵添一缕月光，或翻开一张会燃烧的雨夜照片。<br /><a href="https://644-l.github.io/touhou-gensokyo--kb/workshop/">七曜粒子沙盒</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1">残页之谜</a></sub>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://644-l.github.io/touhou-gensokyo--kb/world/">
+        <img src="world/preview.webp" alt="掌中世界实机截图，月光下的红魔馆、钟庭与栈桥倒映在湖中" />
+      </a><br />
+      <strong>🌏 掌中世界 · 雾之湖入夜</strong><br />
+      <sub>同一座湖岛，正午与雨夜各藏着一位访客。<br /><a href="https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=ice">正午浮冰</a> · <a href="https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=watch">雨夜钟楼</a></sub>
+    </td>
+  </tr>
   <tr>
     <td width="50%" align="center">
       <a href="https://644-l.github.io/touhou-gensokyo--kb/bloom/">
@@ -61,7 +77,7 @@
 
 5. **剧透与版本差异**　搜索结果、关系线和异变条目都可能提前揭示人物身份、结局或作品间的联系。旧作与新作、不同路线及不同译本可能存在差异。引用时请写明作品、路线、章节和原句语境。
 6. **证据与推论**　A、B、C 是本库的整理标记。星图连线可能来自单向提及、事件交集或机制对抗。最短路径只描述当前数据中的连接，不能据此认定双方见过面、互有好感或属于某个阵营。查不到记录也不能证明某事从未发生。
-7. **AI 与图像**　资料提取、归类、文字整理和编程使用了 AI 辅助，可能出现误读、同名混淆或引用错位。绘卷与立绘使用 AI 辅助生成，建筑、方位、外观与距离含艺术想象。首页星图与弹幕万华镜示意图取自实际运行的离线程序。
+7. **AI 与图像**　资料提取、归类、文字整理和编程使用了 AI 辅助，可能出现误读、同名混淆或引用错位。绘卷与立绘使用 AI 辅助生成，建筑、方位、外观与距离含艺术想象。七曜连锁、掌中世界、弹幕万华镜与星图的预览均取自实际运行的程序。
 8. **转载与衍生使用**　[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 仅覆盖本项目有权许可的原创部分。THBWiki 文本、原作引文、译文及其他第三方内容各有适用条件。请按[来源与使用范围](NOTICE.md)逐项核对，保留出处、许可与修改说明。请勿暗示官方、原作者或本项目为衍生作品背书。
 9. **模型与自动检索**　用于知识库问答、训练、批量转载或产品集成前，请自行核对相应材料的使用权限。建议让检索结果保留来源和分级，发布前逐项复核。模型生成的回答不代表维护者意见。
 10. **纠错与权利反馈**　发现误引、署名遗漏或希望移除相关材料，可用[反馈入口](https://github.com/644-L/touhou-gensokyo--kb/issues/new/choose)，选择考据纠错，注明文件、段落、公开出处和希望如何处理。维护者会据此核对，按情况更正、补署名或移除。Issue 对所有人可见，请勿贴出证件、联系方式、私人聊天或未公开原稿。
@@ -76,7 +92,8 @@
 
 | 展馆 | 在线直达 | 离线入口 | 亮点与玩法 |
 |---|---|---|---|
-| **🌏 掌中世界** | [雾之湖入夜](https://644-l.github.io/touhou-gensokyo--kb/world/) | `world/index.html` | 转动湖岛，拨动昼夜，在钟楼与栈桥之间看细雨、落雪与红雾。 |
+| **🔮 魔法工坊** | [七曜连锁](https://644-l.github.io/touhou-gensokyo--kb/workshop/) | `workshop/index.html` | 七曜碰撞生成 32 种新粒子，沿 93 条配方探索四阶连锁，也能翻阅[残页之谜](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)。 |
+| **🌏 掌中世界** | [雾之湖入夜](https://644-l.github.io/touhou-gensokyo--kb/world/) | `world/index.html` | 转动湖岛，拨动昼夜，在栈桥旁寻找浮冰，让钟楼前的雨珠停在半空。 |
 | **✨ 弹幕万华镜** | [进入演武场](https://644-l.github.io/touhou-gensokyo--kb/bloom/) | `bloom/index.html` | 六幕光影：花开、星流隧道、黑洞引力透镜、碎裂星钟、幽蝶化樱、万镜绘光，全支持拖拽与时间轴倒放。 |
 | **🌌 众生星官图** | [打开星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/) | `constellation/index.html` | 179 颗人物星、三界立体星盘/星云、三套画风、关系最短路径寻路、33 场异变点亮。 |
 | **🎴 人物图鉴** | [翻阅图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/) | `people/index.html` | 200 份人物与组合档案 + 165 张立绘，按能力/符卡/作品/种族叠加检索，直通星图与行旅。 |
@@ -88,17 +105,28 @@
 
 ---
 
-## 🧭 推门先逛四站
+## 🧭 先试一场魔法，再去湖畔寻访
+
+### [🔮 七曜连锁 · 帕秋莉的魔法工坊](https://644-l.github.io/touhou-gensokyo--kb/workshop/)
+
+水火相遇，雾灵升起。点「续入 月」看雾里长出霜晶，再试着续入日和金。换个顺序，还能走到同一个终点吗？点「反应谱」回看最近的合成路径，也可以取样重试。
+
+- 拖动旋转，滚轮或双指缩放。点「＋」多选元素，长按后拖动，一笔画出几股流。把「交融」切成「互斥」，看看它们在哪里分开。
+- [残页之谜](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)里有一张受潮的照片。点亮水火两环，逐帧查看雨滴接触纸面的瞬间。翻到背面，试着找回题名。
+- 照片谜题与粒子反应均属同人设计。浏览器需要 WebGL 2。离线请保留解压后的目录结构，工坊和掌中世界共用 Three.js。详见[玩法手记](docs/character-play/001-patchouli.md)。
 
 ### [🌏 掌中世界 · 雾之湖入夜](https://644-l.github.io/touhou-gensokyo--kb/world/)
 
-[![雾之湖入夜实机截图，薄雾中的红魔馆亮起窗灯，栈桥伸向倒影](world/preview.webp)](https://644-l.github.io/touhou-gensokyo--kb/world/)
+- [正午浮冰](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=ice)　栈桥边的落叶顺流漂走，唯独一片蓝冰逆流而来。点它或旁边的雪花，看冰纹沿湖面展开。
+- [雨夜钟楼](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=watch)　沿钟面外圈拖动指针，趁天还没亮松手。绕到雨珠背后，再点怀表让时间继续。
 
 先点「黄昏」，再按时间旁的播放键。等窗灯映进湖里，点一下水面，看看倒影怎样散开。左下角的天气菜单里藏着[红雾异变](https://644-l.github.io/touhou-gensokyo--kb/world/?sky=red)。
 
 - 拖动旋转，滚轮或双指缩放。点「巡游」绕岛，选「钟楼」和「栈桥」看近景，点「全景」归位。
 - 点铃铛开启环境声，昼夜自动流转时整点鸣钟。点空白处或按 H 隐藏与恢复界面。设备发热时可点叠层图标切到省电画质。
 - 微缩景观、钟楼造型和异变效果为同人演绎。解压后保留整个 `world/` 目录即可离线游览。需要 WebGL，无法启用时显示实机静态图。
+
+## 🧭 再逛四站
 
 ### 第一站 · 弹幕万华镜（六幕光影演武）
 

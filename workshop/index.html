@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>七曜连锁 · 帕秋莉的魔法工坊 | 幻想乡万象录</title>
+
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23150e30'/%3E%3Cpath d='M16 1L19 13L31 16L19 19L16 31L13 19L1 16L13 13Z' fill='%23ffdb91'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="workshop.css?v=1">
+<body>
+<div id="fallback">
+  <img src="preview.webp" alt="水火相撞，雾灵遇月凝成霜晶">
+  <p>七曜连锁需要 JavaScript 和 WebGL 2，请开启浏览器图形加速后重试。</p>
+  <a href="../index.html">返回万象录</a>
+</div>
+<canvas id="scene" aria-label="立体七曜粒子场，拖动旋转，按住施法"></canvas>
+<header><div class="titlegroup"><a href="../index.html" class="brand" title="返回万象录"><svg viewBox="-26 -26 52 52"><circle r="24"/><circle r="19"/><path d="M0-23 10 21-18-14 22 5-22 5 18-14-10 21Z"/><circle r="4"/></svg>七曜连锁</a><button id="story">残页之谜</button></div>
+<div class="fields"><button id="before" title="上一个场景">‹</button><select id="preset" aria-label="场景"><option>双流交锋</option><option>七曜星涡</option><option>双螺旋</option><option>自由绘流</option></select><button id="after" title="下一个场景">›</button></div>
+<div class="tools" id="top"></div></header>
+<aside><div class="title">✧　对撞实验　✧</div><div class="pair"><button class="socket" id="left" title="左侧元素"></button><button id="exchange" aria-label="交换左右元素">⇄</button><button class="socket" id="right" title="右侧元素"></button></div>
+<select id="law" aria-label="两种元素相遇时"></select>
+<button id="strike">双流对撞</button><button id="toggleChain">连锁 开</button><button id="custom">全部组合 ↗</button></aside>
+<nav id="views" aria-label="操作粒子"></nav>
+<div id="live"><b id="population"></b>　粒子<br><span id="encounter"></span></div>
+<footer><div id="info" role="status"></div><div class="row"><button class="circle" id="undo" title="撤销（Z）" disabled>↶</button><div id="elements"></div><button class="circle" id="multi" title="多选元素" aria-label="多选元素">＋</button><button class="circle" id="clear" title="清空并停止发射"></button></div></footer>
+<button id="restore" aria-label="恢复界面">✧</button>
+<dialog id="book"><h2>怎样玩转七曜</h2>
+<div class="row"><a href="../index.html">回到万象录</a> · <a href="../people/index.html#帕秋莉·诺蕾姬">帕秋莉档案</a> · <a href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/NOTICE.md" target="_blank" rel="noreferrer">来源与许可</a></div>
+<p><b>接力实验。</b>相遇时，两颗原料可以转成两颗独立产物。试试水与火，等雾灵出现后点「续入 月」。也可以亲手把月粒子画进雾里。产物有各自的运动与寿命，互斥、穿透会阻止相应的初阶反应。显影可调暗原料。</p><p><b>先看两股流。</b>点左、右两个字换元素。把「交融」改成「互斥」，观察交界怎么分开。点「双流对撞」追加一轮，所有场景都可用。</p>
+<p><b>七曜的手感。</b>水微沉，火向上翻涌，木随流摆动，金惯性大，土最沉，日发散，月缓慢漂移。点「反应谱」里的「调整 21 组规则」可随时改写 21 对规则。</p>
+<p><b>混合笔。</b>点七曜旁边的「＋」开启多选。再点几个元素，就能一笔画出多股流。每种粒子继续按自己的规则运动。</p>
+<p><b>自己画。</b>下方七曜是你的笔。轻点放出一团，按住约 0.3 秒再拖动持续绘制。电脑也可按 Shift 拖动。想只留下自己的笔迹就选「自由绘流」。粒子会逐渐消散。</p>
+<p><b>改变它们。</b>选牵引、推开、旋涡或消散，点一下局部施力，长按拖动可一路搅动。设置里可以调节施法深度。</p>
+<p><b>环绕看。</b>直接拖动旋转，滚轮或双指缩放。暂停时仍可改变视角，单步观察碰撞。切到残页之谜时保留这里的实验。</p>
+<p>1–7 选元素 · 空格暂停 · Z 撤销 · H 隐藏 · R 复位镜头 · F 全场震荡。粒子规律是同人设计。</p></dialog>
+<dialog id="rules"><h2>七曜相遇</h2><p>每一对都有自己的规则。改动即时生效。</p><div id="grid"></div><p id="meaning"></p><div class="row"><button id="resetRules">还原规则</button><button id="randomRules">随机组合</button><button onclick="this.closest('dialog').close()">回到实验</button></div></dialog>
+<dialog id="chooser"><h2>选择元素</h2><div class="row" id="choices"></div></dialog>
+<dialog id="options"><h2>实验调节</h2>
+<label>时间速度<input id="speed" type="range" min=".1" max="1.5" step=".1" value="1"><output></output></label>
+<label>作用强度<input id="strength" type="range" min=".2" max="2" step=".1" value="1"><output></output></label>
+<label>笔刷大小<input id="width" type="range" min=".4" max="2" step=".1" value="1"><output></output></label>
+<label>施法深度<input id="zplane" type="range" min="-3" max="3" step=".1" value="0"><output></output></label>
+<div class="row"><button id="trails">拖尾</button><button id="eco">省电</button><button id="saveMix">记住配方</button><button id="readMix">载入配方</button><button id="camera">画面存图</button></div>
+<p>配方保存在这个浏览器，包含场景、两侧元素、21 组规则与调节参数。不会保存飞行中的位置。</p></dialog>
+
+<section id="mistcase" aria-label="帕秋莉的照片实验">
+<div id="paperTitle">雨为什么会燃烧？ <small>帕秋莉的手记 · 同人实验</small></div>
+<button id="return">回到工坊</button>
+<div id="clue"><select id="source" aria-label="查阅书目"><option value="4">红魔乡 · 四面 Normal</option><option value="5">文花帖 · Level 5</option></select><p id="finding" aria-live="polite"></p></div>
+<div id="track">
+<div id="phase"></div>
+<div class="row"><button id="prev" title="上一帧">‹</button><button id="motion">暂停</button><input aria-label="照片时间" type="range" id="moment" min="0" max="179" step="1" value="0"><button id="next" title="下一帧">›</button><output id="stamp"></output></div>
+<div class="row"><button id="blue">水 · 外环</button><button id="red">火 · 内环</button><button id="turn">翻到背面</button><button id="wipe" hidden>擦去水渍</button><button id="snap">拍照</button></div>
+</div></section>
+<dialog id="still"><b>我的实验　·　同人演绎</b><img id="image" alt="实验照片"><p id="caption"></p><a id="save" download="我的七曜实验.png">保存照片</a><button onclick="document.getElementById('still').close()">继续实验</button></dialog>
+
+<section id="chainBar" aria-label="连锁反应">
+<button id="trace" title="查看当前粒子的反应谱"></button>
+<div id="feedMore">
+<button id="addA" class="addMore"></button><button id="addB" class="addMore"></button>
+<button id="solo" aria-label="突出产物">显影</button><button id="catalog">反应谱</button>
+</div>
+</section>
+<dialog id="atlas">
+<h2>七曜反应谱　<small id="totalFound"></small></h2>
+<small>同人实验 · 亮起的名字是你已经合成的粒子，虚线是还没遇见的。</small>
+<div id="tabs"></div><div id="species"></div>
+<div id="facts"><strong id="itemTitle"></strong>　<small id="tierInfo"></small>
+<p id="trait"></p><p id="from"></p><p id="lineage"></p>
+<div id="links"></div></div>
+<div class="flags"><button id="startPair">试这组对撞</button><button id="release">取样注入</button><button id="switchRule">调整 21 组规则</button><button id="returnSky">回到星空</button></div>
+<small>取样只能放出已合成的粒子。发现记录保存在本浏览器，配方与记录分开保存。四阶是终点。</small>
+</dialog>
+
+<script src="../world/three.min.js"></script>
+<script src="workshop.js?v=1"></script>
+</body></html>

@@ -62,6 +62,9 @@ const fold=(label,rows)=>rows.length?'<details><summary>'+label+'　'+rows.lengt
 function openRecord(x){
  current=x;
  const links=[];
+ if(x.name==='帕秋莉·诺蕾姬')links.push('<a href="../workshop/index.html?photo=1">试试她的本领 · 残页之谜</a>');
+ if(x.name==='琪露诺')links.push('<a href="../world/index.html?visit=ice">掌中世界 · 正午浮冰</a>');
+ if(x.name==='十六夜咲夜')links.push('<a href="../world/index.html?visit=watch">掌中世界 · 雨夜钟楼</a>');
  if(x.kind==='人物')links.push('<a href="../constellation/index.html?char='+encodeURIComponent(x.name)+'">在星图中定位</a>');
  for(const loc of x.locs||[])links.push('<a href="../locations/network/index.html?to='+encodeURIComponent(loc.id)+'">前往'+esc(loc.name)+'</a>');
  const photo=x.pic?'<button id="enlarge" aria-label="放大立绘"><img src="art/'+x.pic+'.webp" alt="'+esc(x.name)+'"></button><small>浮生 · AI 同人立绘　点击放大</small>':'<div class="art">'+art(x)+'</div>';

@@ -30,19 +30,44 @@ network.mkdir(parents=True)
 for asset in ("travel.css", "route.js", "travel.js"):
     shutil.copyfile(root / "locations/network" / asset, network / asset)
 
+# Generate full-size lossless copies only in the Pages staging directory.
+# Keep PNG links for downloads and older browsers. Never replace the originals.
+full_images = {}
+atlas_target = target / "locations/atlas"
+atlas_target.mkdir(parents=True)
+for original in sorted(atlas.glob("*.png")):
+    dest = atlas_target / original.name
+    shutil.copyfile(original, dest)
+    preview(original, dest.with_suffix(".webp"), 540, 76)
+    # WebP cannot preserve 16-bit samples. Only convert 8-bit truecolor PNGs.
+    with original.open("rb") as stream:
+        rgb8 = stream.read(26)[24:26] == bytes((8, 2))
+    if not original.with_suffix(".html").exists() or not rgb8:
+        continue
+    full = dest.with_suffix(".full.webp")
+    subprocess.run([ffmpeg, "-loglevel", "error", "-i", str(original),
+                    "-pix_fmt", "bgra", "-c:v", "libwebp", "-lossless", "1",
+                    "-compression_level", "3", str(full)], check=True)
+    if full.stat().st_size < original.stat().st_size:
+        full_images[original.name] = full.name
+    else:
+        full.unlink()
+
 for path in [root / "constellation/index.html", root / "locations/network/index.html",
-             *atlas.glob("*.html"), *atlas.glob("*.png")]:
+             *atlas.glob("*.html")]:
     dest = target / path.relative_to(root)
     dest.parent.mkdir(parents=True, exist_ok=True)
-    if path.suffix == ".png":
-        shutil.copyfile(path, dest)
-        preview(path, dest.with_suffix(".webp"), 540, 76)
-        continue
     page = path.read_text(encoding="utf-8")
     if dest.parent == network:
         page = page.replace('href="README.md"', 'href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/locations/network/README.md"')
     if path.name in ("gallery.html", "makai.html"):
         page = re.sub(r'(<img\b[^>]*\bsrc="[^"]+)\.png"', r'\1.webp"', page)
+    elif path.parent == atlas and (name := path.with_suffix(".png").name) in full_images:
+        source = f'<source type="image/webp" srcset="{full_images[name]}">'
+        page, count = re.subn(r'<img src="' + re.escape(name) + r'"[^>]*>',
+                              lambda m: f"<picture>{source}{m[0]}</picture>", page)
+        if count != 1:
+            raise ValueError(f"Expected one full-size painting in {path.name}")
     dest.write_text(page, encoding="utf-8")
 
 build_demo(root / "fusheng", target / "fusheng")

@@ -68,6 +68,20 @@ const p2 = g.shortestPath('大小姐', '蓬莱山辉夜', { onlyCanon: false, sh
 assert.ok(p2.ok && p2.nodes[0] === '蕾米莉亚·斯卡蕾特' && p2.nodes.at(-1) === '蓬莱山辉夜', 'alias BFS path failed');
 assert.equal(p2.edgeIndices.length, p2.nodes.length - 1);
 
+// A route chip must open the evidence for its own hop in either direction.
+assert.equal(g.resolveName('因幡天为'), '因幡帝');
+for (const [from, to] of [['琪露诺','八云紫'], ['八云紫','琪露诺'], ['因幡天为','博丽灵梦']]) {
+  const trail = g.shortestPath(from, to, { onlyCanon: true, showMatchup: false });
+  assert.ok(trail.ok);
+  assert.equal(trail.edgeIndices.length, trail.nodes.length - 1);
+  trail.edgeIndices.forEach((idx, i) => {
+    const e = data.edges[idx];
+    assert.equal(e.kind, 'relation');
+    assert.equal(e.level, 'A');
+    assert.deepEqual([e.source, e.target].sort(), trail.nodes.slice(i, i + 2).sort());
+  });
+}
+
 const same = g.shortestPath('博丽灵梦', '博丽灵梦');
 assert.ok(same.ok && same.nodes.length === 1 && same.edgeIndices.length === 0);
 

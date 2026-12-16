@@ -2095,7 +2095,10 @@
     document.body.classList.add('drawer-open');
   }
 
+  let trailTrigger = null;
   function closeDrawer() {
+    if (trailTrigger?.isConnected) trailTrigger.focus({ preventScroll: true });
+    trailTrigger = null;
     selectedNode = null;
     selectedEdge = null;
     drawer.classList.remove('open');
@@ -2107,9 +2110,7 @@
     filterSector = sectorId;
     sectorSelect.value = sectorId;
     activeIncident = null;
-    pathNodes = null;
-    pathEdges = null;
-    pathOrderList = null;
+    clearPath();
     const banner = document.getElementById('sectorBanner');
     if (sectorId === 'ALL') {
       banner.hidden = true;
@@ -2146,9 +2147,7 @@
     activeIncident = inc;
     selectedNode = null;
     selectedEdge = null;
-    pathNodes = null;
-    pathEdges = null;
-    pathOrderList = null;
+    clearPath();
     document.getElementById('sectorBanner').hidden = true;
     filterSector = 'ALL';
     sectorSelect.value = 'ALL';
@@ -2193,16 +2192,55 @@
     setTimelineOpen(false);
   };
 
-  // Shortest Path BFS with cascading burst effect
+  // Account for wrapped controls and non-default text sizes.
+  const hud = document.querySelector('.top-hud');
+  if (window.ResizeObserver) new ResizeObserver(() => {
+    const top = hud.getBoundingClientRect().bottom + 8;
+    document.getElementById('pathBar').style.setProperty('--trail-top', top + 'px');
+  }).observe(hud);
+
+  function clearPath() {
+    pathNodes = null;
+    pathEdges = null;
+    pathOrderList = null;
+    document.getElementById('pathResult').replaceChildren();
+  }
+
+  // Use the exact edge chosen by BFS, including when the route runs in reverse.
+  function renderPath(out, res) {
+    const hint = document.createElement('span');
+    hint.className = 'trail-hint';
+    hint.textContent = res.edgeIndices.length + ' 跳 · 点连线看依据';
+    out.append(hint);
+    const chain = document.createElement('span');
+    chain.className = 'trail';
+    chain.append(res.nodes[0]);
+    res.edgeIndices.forEach((idx, i) => {
+      const edge = DATA.edges[idx];
+      const kind = edge.kind === 'matchup' ? '同人对抗' : edge.level === 'A' ? 'A 原作' : 'B 汇编';
+      const step = document.createElement('span');
+      const link = document.createElement('button');
+      link.className = 'trail-link';
+      link.textContent = kind;
+      link.setAttribute('aria-label', res.nodes[i] + '与' + res.nodes[i + 1] + ' · ' + kind + '依据');
+      link.onclick = () => {
+        trailTrigger = link;
+        openEdgeDrawer(edges.find(e => e.idx === idx));
+        document.getElementById('drCloseBtn').focus({ preventScroll: true });
+      };
+      step.append(link, res.nodes[i + 1]);
+      chain.append(step);
+    });
+    out.append(chain);
+  }
+
   function runPathFinder(nameA, nameB) {
+    clearPath();
     const out = document.getElementById('pathResult');
     const res = graph.shortestPath(nameA, nameB, { onlyCanon, showMatchup });
     if (!res.ok) {
       out.textContent =
         res.reason === 'not_found' ? '未识别该角色名或别名，请从下拉建议选取' : '当前筛选条件下暂无连通星轨';
-      pathNodes = null;
-      pathEdges = null;
-      pathOrderList = null;
       return;
     }
     if (res.nodes.length === 1) {
@@ -2216,13 +2254,14 @@
     pathOrderList = res.nodes;
     activeIncident = null;
     document.getElementById('sectorBanner').hidden = true;
-    out.textContent = `${res.nodes.length - 1} 跳连星：${res.nodes.join(' → ')}`;
+    renderPath(out, res);
 
     // Cascading spellcard bursts along the discovered star path!
     res.nodes.forEach((id, idx) => {
       const nd = nodeMap.get(id);
       if (nd) {
         setTimeout(() => {
+          if (pathOrderList !== res.nodes) return;
           bursts.push({ x: nd.x, y: nd.y, z: nd.z, age: 0, color: nd.color });
         }, idx * 140);
       }
@@ -2281,11 +2320,13 @@
     onlyCanon = !onlyCanon;
     e.currentTarget.classList.toggle('active', onlyCanon);
     e.currentTarget.setAttribute('aria-pressed', String(onlyCanon));
+    if (pathOrderList) runPathFinder(pathOrderList[0], pathOrderList.at(-1));
   };
   document.getElementById('matchupBtn').onclick = (e) => {
     showMatchup = !showMatchup;
     e.currentTarget.classList.toggle('active', showMatchup);
     e.currentTarget.setAttribute('aria-pressed', String(showMatchup));
+    if (pathOrderList) runPathFinder(pathOrderList[0], pathOrderList.at(-1));
   };
   document.getElementById('timelineBtn').onclick = () => {
     setTimelineOpen(document.getElementById('timelineDock').hidden);
@@ -2300,10 +2341,7 @@
   document.getElementById('pathGo').onclick = () =>
     runPathFinder(document.getElementById('pathA').value, document.getElementById('pathB').value);
   document.getElementById('pathClear').onclick = () => {
-    pathNodes = null;
-    pathEdges = null;
-    pathOrderList = null;
-    document.getElementById('pathResult').textContent = '';
+    clearPath();
   };
   ['pathA', 'pathB'].forEach((id) => {
     document.getElementById(id).addEventListener('keydown', (e) => {
@@ -2320,10 +2358,7 @@
   document.getElementById('resetView').onclick = () => {
     closeDrawer();
     activeIncident = null;
-    pathNodes = null;
-    pathEdges = null;
-    pathOrderList = null;
-    document.getElementById('pathResult').textContent = '';
+    clearPath();
     document.getElementById('sectorBanner').hidden = true;
     filterSector = 'ALL';
     sectorSelect.value = 'ALL';
@@ -2385,10 +2420,11 @@
       else if (!document.getElementById('pathBar').hidden) {
         document.getElementById('pathBar').hidden = true;
         document.getElementById('pathBtn').classList.remove('active');
+        document.getElementById('pathBtn').setAttribute('aria-pressed', 'false');
       }
       return;
     }
-    if (typing) return;
+    if (typing || (tag === 'BUTTON' && ev.key === ' ')) return;
     if (ev.key === '/') {
       ev.preventDefault();
       searchInput.focus();
@@ -2451,6 +2487,7 @@
   if (qFrom && qTo) {
     document.getElementById('pathBar').hidden = false;
     document.getElementById('pathBtn').classList.add('active');
+    document.getElementById('pathBtn').setAttribute('aria-pressed', 'true');
     document.getElementById('pathA').value = qFrom;
     document.getElementById('pathB').value = qTo;
     runPathFinder(qFrom, qTo);

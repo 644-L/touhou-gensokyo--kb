@@ -2,8 +2,8 @@
   "schema": 1,
   "meta": {
     "characters": 179,
-    "relations": 192,
-    "canonRelations": 164,
+    "relations": 193,
+    "canonRelations": 165,
     "matchups": 14,
     "incidents": 33,
     "sectors": 24
@@ -2246,7 +2246,7 @@
       ],
       "canonRelCount": 5,
       "wikiRelCount": 1,
-      "degree": 19
+      "degree": 20
     },
     {
       "id": "博丽灵梦（旧作角色）",
@@ -2819,6 +2819,8 @@
       "en": "Inaba Tewi，Inaba Tei",
       "aliases": [
         "因幡てゐ",
+        "因幡天为",
+        "因幡天為",
         "因幡 てゐ",
         "Inaba Tei",
         "Inaba Tewi"
@@ -2879,7 +2881,7 @@
       ],
       "canonRelCount": 1,
       "wikiRelCount": 1,
-      "degree": 2
+      "degree": 3
     },
     {
       "id": "圣白莲",
@@ -10919,6 +10921,8 @@
       "en": "Reisen Udongein Inaba",
       "aliases": [
         "铃仙",
+        "レイセン",
+        "Reisen",
         "铃仙·优昙华院·稻叶",
         "鈴仙・優曇華院・イナバ",
         "Reisen Udongein Inaba"
@@ -13839,6 +13843,18 @@
       "level": "A",
       "snippets": [
         {
+          "from": "八意永琳",
+          "to": "因幡帝",
+          "level": "A",
+          "text": "她是月夜见亲族中值得其信赖之人，比月夜见活得更久。她与月夜见一起移居到月球，月夜见建立月之都时最依靠的就是永琳。 她将智慧传授给兔子们，换取因幡天为对人类不靠近永远亭的保证。 嫦娥喝下的不老不死之药也是永琳制作的。 她见到十六夜咲夜的时候表现得很惊讶，其原因被ZUN本人写在了一段最后未能实装的游戏内容中，因此两人的关系也不得而知。",
+          "cites": [
+            "东方儚月抄 ～ Cage in Lunatic Runagate./第三话/中日对照",
+            "东方儚月抄 ～ Cage in Lunatic Runagate./第一话/中日对照",
+            "东方儚月抄 ～ Silent Sinner in Blue./第二话",
+            "附带文档:东方永夜抄/角色设定"
+          ]
+        },
+        {
           "from": "因幡帝",
           "to": "八意永琳",
           "level": "A",
@@ -14013,6 +14029,24 @@
           "cites": [
             "ZUN/邮件答复的备份",
             "附带文档:东方永夜抄/Manual"
+          ]
+        }
+      ]
+    },
+    {
+      "source": "博丽灵梦",
+      "target": "因幡帝",
+      "kind": "relation",
+      "level": "A",
+      "snippets": [
+        {
+          "from": "博丽灵梦",
+          "to": "因幡帝",
+          "level": "A",
+          "text": "作为维持幻想乡秩序的巫女，灵梦也经常前往人类村落执行任务或维持治安。 人类村落中的居民十分尊敬博丽巫女，并且也会配合她的工作。甚至因幡天为还能冒充神社工作人员骗到钱。",
+          "cites": [
+            "东方铃奈庵",
+            "东方文花帖（书籍）/因幡天为"
           ]
         }
       ]

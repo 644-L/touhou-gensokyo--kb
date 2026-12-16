@@ -44,7 +44,7 @@
   </select>
   <button id="canonBtn" class="pill" aria-pressed="false" title="仅保留 A原作 实锤关系星轨">仅A原作</button>
   <button id="matchupBtn" class="pill active" aria-pressed="true" title="显示 14 组对抗机制考据星轨">对抗轨</button>
-  <button id="pathBtn" class="pill" aria-pressed="false" title="测算任意两位角色之间的最短原著关系路径">
+  <button id="pathBtn" class="pill" aria-pressed="false" title="按当前筛选寻找最短连线，点每段可查依据">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 16.5C11 13 13 11 17 7.5"/></svg>
     <span>寻路</span>
   </button>

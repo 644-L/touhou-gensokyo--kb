@@ -80,7 +80,7 @@ function openRecord(x){
   block(x.kind==='考据补录'?'考据摘要':'语态与仪态',esc(x.voice))+
   block('成员',members.join('　'))+block('原页目录',join(x.sections||[]))+
   fold('人物关系与依据',rels)+fold('登场记录',roles)+fold('符卡',spells)+
-  block('待核实',join(x.notes||[]))+block('原作线索',esc(x.source))+
+  block('档案复核',esc(x.review))+block('原档提示（采集时）',join(x.notes||[]))+block('原作线索',esc(x.source))+
   block('出处',(x.url?'<a href="'+esc(x.url)+'">THBWiki 原页</a>　':'')+
     '<a href="'+source+encodeURI(x.file)+'">查看资料原文</a>')+'</section>';
  if(x.pic)$('enlarge').onclick=()=>{$('big').src='art/'+x.pic+'.webp';zoom.showModal()};

@@ -12,6 +12,7 @@ def read(path):
 def build():
     art = read("people/portraits.json")
     stars = {x["id"]: x for x in read("constellation/constellation.json")["nodes"]}
+    reviews = read("characters/待核实复核.json")
     records = []
     for x in read("characters/检索索引.json")["角色"]:
         name = x["名称"]
@@ -28,7 +29,7 @@ def build():
             locs=star.get("locs", []), voice=star.get("voice", {}).get("style"),
             roles=d.get("登场") or [], relations=d.get("人际关系") or [],
             spells=d.get("符卡") or {}, url=d["url"], file=x["文件"],
-            members=members, notes=d.get("待核实") or [], subtype=x["类型"],
+            members=members, notes=list(dict.fromkeys(d.get("待核实") or [])), review=reviews.get(name), subtype=x["类型"],
             sections=d.get("原页小节目录") if not star and not members else []))
     for x in read("characters/人物与符卡考据补录.json")["人物"]:
         records.append(dict(name=x["名称"], kind="考据补录", subtype=x["类别"],

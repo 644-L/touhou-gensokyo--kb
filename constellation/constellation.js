@@ -78,6 +78,7 @@
   let vPitch = 0;
 
   let onlyCanon = false;
+  let hideEncounters = false;
   let showMatchup = true;
   let filterSector = 'ALL';
   let selectedNode = null;
@@ -549,7 +550,7 @@
   });
 
   function isEdgeVisible(e) {
-    return graph.isEdgeAllowed(e, { onlyCanon, showMatchup });
+    return graph.isEdgeAllowed(e, { onlyCanon, showMatchup, hideEncounters });
   }
 
   function getFocusState() {
@@ -1775,9 +1776,9 @@
         hoveredEdge.kind === 'matchup'
           ? '对抗机制考据星轨'
           : hoveredEdge.level === 'A'
-            ? 'A原作实锤关系'
+            ? 'A原作线索'
             : 'B Wiki汇编参考';
-      tip.innerHTML = `<strong>${esc(hoveredEdge.source)} × ${esc(hoveredEdge.target)}</strong><span>${label} · 点击查看出典原文</span>`;
+      tip.innerHTML = `<strong>${esc(hoveredEdge.source)} × ${esc(hoveredEdge.target)}</strong><span>${label} · 点击查看记录与依据</span>`;
     } else {
       tip.hidden = true;
     }
@@ -1867,6 +1868,8 @@
       url.searchParams.set('layout', layout);
     }
     if (onlyCanon) url.searchParams.set('canon', '1');
+    if (!showMatchup) url.searchParams.set('matchups', '0');
+    if (hideEncounters) url.searchParams.set('encounters', '0');
     Object.entries(extraParams || {}).forEach(([k, v]) => {
       if (v) url.searchParams.set(k, v);
     });
@@ -1895,10 +1898,10 @@
 
     const sec = sectorMap.get(n.sector);
     const charIncs = DATA.incidents.filter((inc) => inc.chars.includes(n.id));
-    const matchups = edges.filter((e) => e.kind === 'matchup' && (e.source === n.id || e.target === n.id));
+    const matchups = edges.filter((e) => showMatchup && e.kind === 'matchup' && (e.source === n.id || e.target === n.id));
     const neighborEdges = adj
       .get(n.id)
-      .filter((x) => x.edge.kind === 'relation')
+      .filter((x) => x.edge.kind === 'relation' && isEdgeVisible(x.edge))
       .sort((a, b) => (a.edge.level === 'A' ? 0 : 1) - (b.edge.level === 'A' ? 0 : 1));
 
     drTop.innerHTML = `
@@ -1909,7 +1912,7 @@
       <div class="dr-meta">
         <span class="tag">${esc(n.race)}</span>
         ${n.debut ? `<span class="tag">初登场：${esc(n.debut)}</span>` : ''}
-        <span class="tag canon">原作关系 ${n.canonRelCount}</span>
+        <span class="tag canon">原作线索 ${n.canonRelCount}</span>
         ${n.power ? `<span class="tag" title="同人数值建模参考，非官方战力排名">${esc(n.power.tier)}（同人建模）</span>` : ''}
       </div>
       <div class="dr-actions">
@@ -1989,11 +1992,11 @@
 
     if (neighborEdges.length) {
       const renderRelCard = ({ to, edge }) => {
-        const snip = edge.snippets.find((s) => s.from === n.id) || edge.snippets[0];
+        const snip = edge.snippets[0];
         return `<div class="rel-card">
           <div class="rel-head">
             <button class="rel-link" data-jump-node="${esc(to)}">${esc(to)}</button>
-            <span class="rel-badge ${edge.level === 'A' ? 'a' : ''}">${edge.level === 'A' ? 'A原作实锤' : 'B Wiki汇编'}</span>
+            <span class="rel-badge ${edge.level === 'A' ? 'a' : ''}">${edge.encounter ? 'A 路线交锋' : edge.level === 'A' ? 'A原作线索' : 'B Wiki汇编'}</span>
           </div>
           <div class="prose" style="font-size:12px">${esc(snip ? snip.text : '')}</div>
           ${snip && snip.cites.length ? `<div class="rel-cite">出典：${esc(snip.cites.join(' / '))}</div>` : ''}
@@ -2012,7 +2015,7 @@
       </div>`;
     }
 
-    html += `<div class="dr-disclaimer">数据自动编译自仓库真源：A原作实锤与 B Wiki汇编严格分轨；战力与对抗说明仅为同人系统建模参考，不代表官方战力排名。</div>`;
+    html += `<div class="dr-disclaimer">数据自动编译自仓库真源：A 为原作线索，B 为资料汇编；战力与对抗说明仅为同人系统建模参考，不代表官方战力排名。</div>`;
 
     drBody.innerHTML = html;
     drBody.scrollTop = 0;
@@ -2049,7 +2052,7 @@
     const isMatch = e.kind === 'matchup';
     drTop.innerHTML = `
       <button class="dr-close" id="drCloseBtn" aria-label="关闭">${SVG.close}</button>
-      <div class="dr-sector" style="cursor:default">${isMatch ? SVG.swords : SVG.spark}<span>${isMatch ? '机制对抗考据（同人建模 · 非战力排行）' : e.level === 'A' ? 'A原作实锤星轨' : 'B Wiki汇编参考'}</span></div>
+      <div class="dr-sector" style="cursor:default">${isMatch ? SVG.swords : SVG.spark}<span>${isMatch ? '机制对抗考据（同人建模 · 非战力排行）' : e.encounter ? '路线交锋 · 不推定私交' : e.level === 'A' ? 'A原作线索' : 'B Wiki汇编参考'}</span></div>
       <div class="edge-card-title">${esc(e.source)} × ${esc(e.target)}</div>
       <div class="dr-meta" style="margin-top:10px">
         <button class="tag click" data-jump-node="${esc(e.source)}">查看 ${esc(e.source)} ›</button>
@@ -2067,13 +2070,13 @@
       `;
     } else {
       drBody.innerHTML =
-        e.snippets
+        e.snippets.filter(s => !onlyCanon || s.level === "A")
           .map(
             (s) => `
           <div class="rel-card">
             <div class="rel-head">
               <strong style="color:var(--gold)">${esc(s.from)} → ${esc(s.to)}</strong>
-              <span class="rel-badge ${s.level === 'A' ? 'a' : ''}">${s.level === 'A' ? 'A原作' : 'B汇编'}</span>
+              <span class="rel-badge ${s.level === 'A' ? 'a' : ''}">${s.encounter ? 'A 路线交锋' : s.level === 'A' ? 'A原作' : 'B汇编'}</span>
             </div>
             <div class="prose" style="font-size:12.5px">${esc(s.text)}</div>
             ${s.cites.length ? `<div class="rel-cite">出典：${esc(s.cites.join(' / '))}</div>` : ''}
@@ -2081,7 +2084,7 @@
         `
           )
           .join('') +
-        `<div class="dr-disclaimer">若发现原著出典遗漏或错误，欢迎附带原作作品名与对话出处在仓库提交指正。</div>`;
+        `<div class="dr-disclaimer">连线也包括单向提及和特定路线交锋。出处供回查，不代表整段推论均获证实。</div>`;
     }
 
     drBody.scrollTop = 0;
@@ -2199,7 +2202,9 @@
     document.getElementById('pathBar').style.setProperty('--trail-top', top + 'px');
   }).observe(hud);
 
+  let lastEndpoints = null;
   function clearPath() {
+    lastEndpoints = null;
     pathNodes = null;
     pathEdges = null;
     pathOrderList = null;
@@ -2217,7 +2222,7 @@
     chain.append(res.nodes[0]);
     res.edgeIndices.forEach((idx, i) => {
       const edge = DATA.edges[idx];
-      const kind = edge.kind === 'matchup' ? '同人对抗' : edge.level === 'A' ? 'A 原作' : 'B 汇编';
+      const kind = edge.kind === 'matchup' ? '同人对抗' : edge.encounter ? 'A 交锋' : edge.level === 'A' ? 'A 原作' : 'B 汇编';
       const step = document.createElement('span');
       const link = document.createElement('button');
       link.className = 'trail-link';
@@ -2237,7 +2242,8 @@
   function runPathFinder(nameA, nameB) {
     clearPath();
     const out = document.getElementById('pathResult');
-    const res = graph.shortestPath(nameA, nameB, { onlyCanon, showMatchup });
+    const res = graph.shortestPath(nameA, nameB, { onlyCanon, showMatchup, hideEncounters });
+    if (res.reason !== 'not_found') lastEndpoints = [nameA, nameB];
     if (!res.ok) {
       out.textContent =
         res.reason === 'not_found' ? '未识别该角色名或别名，请从下拉建议选取' : '当前筛选条件下暂无连通星轨';
@@ -2318,15 +2324,24 @@
 
   document.getElementById('canonBtn').onclick = (e) => {
     onlyCanon = !onlyCanon;
+    if (drawer.classList.contains("open")) closeDrawer();
     e.currentTarget.classList.toggle('active', onlyCanon);
     e.currentTarget.setAttribute('aria-pressed', String(onlyCanon));
-    if (pathOrderList) runPathFinder(pathOrderList[0], pathOrderList.at(-1));
+    if (lastEndpoints) runPathFinder(...lastEndpoints);
+  };
+  document.getElementById('encounterBtn').onclick = (e) => {
+    hideEncounters = !hideEncounters;
+    e.currentTarget.classList.toggle('active', !hideEncounters);
+    e.currentTarget.setAttribute('aria-pressed', String(!hideEncounters));
+    closeDrawer();
+    if (lastEndpoints) runPathFinder(...lastEndpoints);
   };
   document.getElementById('matchupBtn').onclick = (e) => {
     showMatchup = !showMatchup;
+    if (drawer.classList.contains('open')) closeDrawer();
     e.currentTarget.classList.toggle('active', showMatchup);
     e.currentTarget.setAttribute('aria-pressed', String(showMatchup));
-    if (pathOrderList) runPathFinder(pathOrderList[0], pathOrderList.at(-1));
+    if (lastEndpoints) runPathFinder(...lastEndpoints);
   };
   document.getElementById('timelineBtn').onclick = () => {
     setTimelineOpen(document.getElementById('timelineDock').hidden);
@@ -2473,6 +2488,8 @@
     document.getElementById('canonBtn').classList.add('active');
     document.getElementById('canonBtn').setAttribute('aria-pressed', 'true');
   }
+  if (params.get('matchups') === '0') document.getElementById('matchupBtn').click();
+  if (params.get('encounters') === '0') document.getElementById('encounterBtn').click();
   const qSector = params.get('sector');
   if (qSector && sectorMap.has(qSector)) {
     setSectorFilter(qSector);

@@ -100,3 +100,37 @@ console.log(
   `constellation test OK: ${data.nodes.length} stars, ${data.edges.length} edges, ` +
     `${data.meta.canonRelations} canon relations, ${data.meta.matchups} matchups, ${data.incidents.length} incidents`
 );
+
+// Route encounters, editorial exclusions and archive review coverage.
+const links = data.edges.filter(e => e.kind === 'relation');
+const between = (a,b) => links.find(e => [e.source,e.target].includes(a) && [e.source,e.target].includes(b));
+for (const e of links) {
+  assert.equal(e.encounter, e.snippets.every(s => s.encounter));
+  assert.equal(e.level, e.snippets[0].level);
+  for (const s of e.snippets) {
+    assert.deepEqual([s.from,s.to].sort(),[e.source,e.target].sort());
+    assert.ok(['A','B'].includes(s.level));
+    if (s.level === 'A') assert.ok(s.cites.length && s.cites.every(Boolean));
+  }
+}
+for (const n of data.nodes) {
+  const near = links.filter(e => e.source === n.id || e.target === n.id);
+  assert.equal(near.length, n.canonRelCount + n.wikiRelCount);
+  assert.equal(n.canonRelCount, near.filter(e => e.level === 'A').length);
+}
+for (const [a,b] of [['神绮','爱丽丝（旧作角色）'],['神绮','爱丽丝·玛格特洛依德'],
+  ['八云紫','玛艾露贝莉·赫恩'],['梦子','幻月'],['宇佐见堇子','宇佐见莲子'],
+  ['博丽灵梦','幽幻魔眼'],['冴月麟','博丽灵梦']]) assert.ok(!between(a,b),a+b);
+assert.ok(between('博丽灵梦（旧作角色）','幽幻魔眼').encounter);
+assert.equal(between('博丽灵梦','露米娅').level,'A');
+assert.ok(!g.isEdgeAllowed(between('博丽灵梦','露米娅'),{hideEncounters:true}));
+assert.ok(g.isEdgeAllowed(between('八云紫','八云蓝'),{hideEncounters:true}));
+const strict = {onlyCanon:true,showMatchup:false,hideEncounters:true};
+const filtered = g.shortestPath('琪露诺','八云紫',strict);
+assert.ok(filtered.ok && filtered.edgeIndices.every(i => g.isEdgeAllowed(data.edges[i], strict)));
+const chars = path.join(dir,'..','characters');
+const read = p => JSON.parse(fs.readFileSync(path.join(chars,p),'utf8'));
+const flags = read('检索索引.json').角色.filter(r => read(r.文件).待核实?.length).map(r => r.名称);
+const notes = read('待核实复核.json');
+assert.deepEqual(Object.keys(notes).sort(),flags.sort());
+assert.ok(Object.values(notes).every(x => x.trim().length));

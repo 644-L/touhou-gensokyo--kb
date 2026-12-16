@@ -64,6 +64,7 @@
       const onlyCanon = !!(opts && opts.onlyCanon);
       const showMatchup = opts && opts.showMatchup !== undefined ? !!opts.showMatchup : true;
       if (e.kind === 'matchup') return showMatchup;
+      if (opts && opts.hideEncounters && e.encounter) return false;
       if (onlyCanon && e.level !== 'A') return false;
       return true;
     }

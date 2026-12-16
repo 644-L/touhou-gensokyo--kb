@@ -277,22 +277,17 @@ def build_data() -> dict:
                 "summary": prow.get("summary", ""),
             }
 
-    # Prepare substring matcher for relation target resolution
-    stop_tokens = {
-        "人类", "妖怪", "鬼", "天狗", "河童", "神明", "仙人", "月兔", "小兔",
-        "二童子", "其他", "白莲花", "巫女", "女仆", "吸血鬼", "亡灵", "妖精",
-    }
-    match_tokens = sorted(
-        [
-            (tok, target)
-            for tok, target in name_lookup.items()
-            if len(tok) >= 2
-            and tok not in stop_tokens
-            and not tok.isascii()
-            and re.search(r"[\u4e00-\u9fff]{2,}", tok)
-        ],
-        key=lambda x: -len(x[0]),
-    )
+    # Ambiguous subjects require an explicit, source-anchored editorial decision.
+    evidence = json.loads((ROOT / "evidence.json").read_text(encoding="utf-8"))
+    extra = {}
+    for record in evidence["补录"]:
+        a, b = record["人物"], record["对象"]
+        if a not in idx_by_name or b not in idx_by_name or a == b or not record["依据"]:
+            raise ValueError(record)
+        extra.setdefault(a, []).append(dict(record, 来源级别="A原作"))
+    overrides = evidence["指定对象"]
+    if not overrides.keys() <= idx_by_name.keys():
+        raise ValueError("星轨指定对象缺少档案")
 
     nodes: list[dict] = []
     edge_map: dict[tuple[str, str, str], dict] = {}
@@ -325,7 +320,14 @@ def build_data() -> dict:
 
         # Extract relations & build undirected graph edges with directional evidence snippets
         char_rels: list[dict] = []
-        for rel in cjson.get("人际关系") or []:
+        records = cjson.get("人际关系") or []
+        targets = overrides.get(cname, {})
+        for key, link in targets.items():
+            if not key.isdecimal() or not records[int(key)]["陈述"].startswith(link["核对原文"]):
+                raise ValueError(f"请重新核对 {cname} 第 {key} 条关系")
+        # Put narrowly cited evidence before longer compilations.
+        supplements = extra.get(cname, [])
+        for i, rel in enumerate(supplements + records, -len(supplements)):
             obj_raw = (rel.get("对象") or "").strip()
             stmt = (rel.get("陈述") or "").strip()
             lvl = (rel.get("来源级别") or "B Wiki汇编").strip()
@@ -337,25 +339,22 @@ def build_data() -> dict:
                 {
                     "target": obj_raw,
                     "text": clean_stmt[:280] + ("…" if len(clean_stmt) > 280 else ""),
-                    "level": "A" if is_a else "B",
+                    "level": lvl[0],
                     "levelLabel": lvl,
                     "cites": cites,
                 }
             )
 
-            targets_found: set[str] = set()
-            if obj_raw in name_lookup and name_lookup[obj_raw] != cname:
-                targets_found.add(name_lookup[obj_raw])
+            if not lvl.startswith(("A", "B")) or (is_a and not cites):
+                continue
+            if str(i) in targets:
+                targets_found = targets[str(i)]["目标"]
+            elif obj_raw in idx_by_name and obj_raw != cname:
+                targets_found = [obj_raw]
             else:
-                for tok, tgt in match_tokens:
-                    if tgt != cname and tok in obj_raw:
-                        targets_found.add(tgt)
-            if not targets_found:
-                for tok, tgt in match_tokens:
-                    if tgt != cname and tok in clean_stmt:
-                        targets_found.add(tgt)
-                        if len(targets_found) >= 3:
-                            break
+                continue
+            if any(t not in idx_by_name or t == cname for t in targets_found):
+                raise ValueError((cname, targets_found))
 
             for tgt in sorted(targets_found):
                 a, b = sorted([cname, tgt])
@@ -372,15 +371,16 @@ def build_data() -> dict:
                     edge_map[ekey]["level"] = "A"
 
                 snips = edge_map[ekey]["snippets"]
-                snippet_text = clean_stmt[:240] + ("…" if len(clean_stmt) > 240 else "")
-                if len(snips) < 4 and not any(s["from"] == cname and s["text"] == snippet_text for s in snips):
+                snippet_text = clean_stmt
+                if not any(s["from"] == cname and s["text"] == snippet_text for s in snips):
                     snips.append(
                         {
                             "from": cname,
                             "to": tgt,
                             "level": "A" if is_a else "B",
                             "text": snippet_text,
-                            "cites": cites[:4],
+                            "encounter": bool(rel.get("路线交锋") or targets.get(str(i), {}).get("路线交锋")),
+                            "cites": cites,
                         }
                     )
 
@@ -417,15 +417,14 @@ def build_data() -> dict:
                 else None,
                 "power": power_by_name.get(cname),
                 "rels": char_rels,
-                "canonRelCount": row.get("人际关系_原作级", 0),
-                "wikiRelCount": row.get("人际关系_汇编级", 0),
             }
         )
 
     # Sort snippets inside each relation edge so A-level canon citations appear first
     for e in edge_map.values():
         if e["kind"] == "relation":
-            e["snippets"].sort(key=lambda s: (0 if s["level"] == "A" else 1, s["from"]))
+            e["encounter"] = all(s["encounter"] for s in e["snippets"])
+            e["snippets"].sort(key=lambda s: (s["level"], s["encounter"], len(s["text"]), s["from"]))
 
     # Add matchup edges from power-system/05_角色对抗关系
     matchup_count = 0
@@ -448,14 +447,20 @@ def build_data() -> dict:
             }
             matchup_count += 1
 
-    # Compute degrees
+    # Count undirected links once at each endpoint, independently of snippet count.
     deg: dict[str, int] = {n["id"]: 0 for n in nodes}
+    counts = {key: {"A": 0, "B": 0} for key in deg}
     edges = sorted(edge_map.values(), key=lambda e: (e["kind"], e["source"], e["target"]))
     for e in edges:
+        if e["kind"] == "relation":
+            for endpoint in (e["source"], e["target"]):
+                counts[endpoint][e["level"]] += 1
         deg[e["source"]] = deg.get(e["source"], 0) + 1
         deg[e["target"]] = deg.get(e["target"], 0) + 1
     for n in nodes:
         n["degree"] = deg.get(n["id"], 0)
+        n["canonRelCount"] = counts[n["id"]]["A"]
+        n["wikiRelCount"] = counts[n["id"]]["B"]
 
     # Map incidents to valid character nodes
     incidents_out = []

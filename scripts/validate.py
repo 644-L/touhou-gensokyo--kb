@@ -8,14 +8,8 @@ Phase 1 (structure):
    (SillyTavern, MVU, 世界书, 角色卡, Codex, chatgpt.com/space, etc.).
 
 Phase 2 (data integrity, added 2026-12):
-4. power-system JSON Schema validation for 01-05 (requires `jsonschema`;
-   skipped with a notice when the dependency is absent).
-5. Cross-file foreign keys:
-   - 02/03/04/05 record character ids must exist in 01 (fallback 06);
-   - 战力阶梯表 anchor ids must exist and match 06 tier_level;
-   - 04/05 `source_ids` must exist in 07.
-6. factions TSV column integrity + MD↔TSV benefit-code bidirectional check.
-7. Wiki footnote digit residue in 基本信息 and 「含 N 条」 placeholders.
+4. Faction TSV structure and documented benefit codes.
+5. Wiki footnotes, placeholders and character reference integrity.
 
 All Phase-2 failures are reported; Phase 2 never crashes the whole run on
 missing optional files — it reports what it could not check instead.
@@ -117,120 +111,7 @@ def _load(path: Path):
 
 def run_phase2() -> list[str]:
     errors: list[str] = []
-    ps = ROOT / "power-system"
-
-    # ---- 4. schema validation ----
-    try:
-        import jsonschema  # type: ignore
-
-        have_jsonschema = True
-    except Exception:
-        have_jsonschema = False
-        print("  [notice] jsonschema 未安装，跳过 Schema 校验（CI 中已安装并强制执行）")
-
-    schema_map = {
-        "01_角色基础索引.json": "character.schema.json",
-        "02_角色战斗能力": "combat_profile.schema.json",
-        "03_特殊能力与机制": "ability.schema.json",
-        "04_实战表现与战绩": "battle_record.schema.json",
-        "05_角色对抗关系": "matchup.schema.json",
-    }
-    if have_jsonschema:
-        schemas = {}
-        schema_dir = ps / "schema"
-        for name in set(schema_map.values()):
-            p = schema_dir / name
-            if p.exists():
-                schemas[name] = json.loads(p.read_text(encoding="utf-8"))
-
-        def validate_one(rel: str, obj, schema_name: str):
-            sch = schemas.get(schema_name)
-            if not sch:
-                return
-            try:
-                jsonschema.validate(obj, sch)
-            except Exception as exc:
-                msg = str(exc).splitlines()[0][:160]
-                errors.append(f"[SCHEMA] {rel}: {msg}")
-
-        p = ps / "01_角色基础索引.json"
-        arr = _load(p)
-        if isinstance(arr, list):
-            for i, row in enumerate(arr):
-                validate_one(f"01[{i}]", row, "character.schema.json")
-        for sub, sch_name in list(schema_map.items())[1:]:
-            d = ps / sub
-            if d.is_dir():
-                for f in sorted(d.glob("*.json")):
-                    obj = _load(f)
-                    if obj is not None:
-                        validate_one(f"{sub}/{f.name}", obj, sch_name)
-
-    # ---- 5. foreign keys ----
-    ids_01 = set()
-    p01 = ps / "01_角色基础索引.json"
-    arr01 = _load(p01)
-    if isinstance(arr01, list):
-        for row in arr01:
-            if isinstance(row, dict) and row.get("character_id"):
-                ids_01.add(row["character_id"])
-
-    full = _load(ps / "06_战力标定与等级参照" / "全量角色战力定位表.json")
-    tier_06 = {}
-    if isinstance(full, dict):
-        for c in full.get("characters", []):
-            if isinstance(c, dict) and c.get("character_id"):
-                tier_06[c["character_id"]] = c.get("tier_level")
-    known = ids_01 | set(tier_06)
-
-    def check_ids(rel: str, ids):
-        for cid in ids:
-            if cid and cid not in known:
-                errors.append(f"[FK] {rel}: 未知角色ID {cid!r}")
-
-    for sub in ("02_角色战斗能力", "03_特殊能力与机制", "04_实战表现与战绩", "05_角色对抗关系"):
-        d = ps / sub
-        if not d.is_dir():
-            continue
-        for f in sorted(d.glob("*.json")):
-            obj = _load(f)
-            if not isinstance(obj, dict):
-                continue
-            rel = f"{sub}/{f.name}"
-            ids = set()
-            if obj.get("character_id"):
-                ids.add(obj["character_id"])
-            for part in obj.get("participants") or []:
-                if isinstance(part, dict) and part.get("character_id"):
-                    ids.add(part["character_id"])
-            for key in ("character_a", "character_b"):
-                if obj.get(key):
-                    ids.add(obj[key])
-            check_ids(rel, ids)
-            # source_ids -> 07
-            sid_set = set()
-            src07 = _load(ps / "07_原作资料来源索引.json")
-            if isinstance(src07, dict):
-                for grp in src07.get("sources", {}).values():
-                    for it in grp:
-                        sid_set.add(it.get("id"))
-            for sid in obj.get("source_ids") or []:
-                if sid not in sid_set:
-                    errors.append(f"[FK] {rel}: 未知来源ID {sid!r}")
-
-    ladder = _load(ps / "06_战力标定与等级参照" / "战力阶梯表.json")
-    if isinstance(ladder, dict):
-        for t in ladder.get("tiers", []):
-            tname = t.get("tier_name")
-            for a in t.get("anchor_characters") or []:
-                aid = a.get("character_id") if isinstance(a, dict) else a
-                if aid and aid not in known:
-                    errors.append(f"[FK] 战力阶梯表: 悬空锚点 {aid!r}")
-                lt = tier_06.get(aid)
-                if lt and lt != tname:
-                    errors.append(f"[TIER] 战力阶梯表: {aid} 阶梯={tname} 与 06 全量表={lt} 不一致")
-
-    # ---- 6. TSV integrity + MD↔TSV codes ----
+    # ---- 4. TSV integrity + MD↔TSV codes ----
     tsv = ROOT / "factions" / "势力权益目录_v1.0.tsv"
     if tsv.exists():
         codes = set()
@@ -261,7 +142,7 @@ def run_phase2() -> list[str]:
         if missing:
             errors.append(f"[TSV] 设计文档引用了 TSV 中不存在的权益编码: {sorted(missing)[:8]}")
 
-    # ---- 7. footnote / placeholder residue ----
+    # ---- 5. footnote / placeholder residue ----
     people = ROOT / "characters" / "人物"
     if people.is_dir():
         foot = re.compile(r"[一-鿿]\s?\d$")
@@ -277,6 +158,25 @@ def run_phase2() -> list[str]:
             for x in obj.get("待核实") or []:
                 if isinstance(x, str) and "含 N 条" in x:
                     errors.append(f"[PLACEHOLDER] 人物/{f.name}: 待核实 仍含「含 N 条」")
+
+    index = _load(ROOT / "characters/检索索引.json") or {}
+    names = {row["名称"] for row in index.get("角色", [])}
+    for path in ("characters/初登场作品.json", "characters/能力出处.json", "constellation/aliases.json"):
+        data = _load(ROOT / path)
+        if not isinstance(data, dict) or not data:
+            errors.append(f"[INDEX] Missing or invalid {path}")
+            continue
+        for key, value in data.items():
+            target = value if path.endswith("aliases.json") else key
+            if not isinstance(target, str) or target not in names or not value:
+                errors.append(f"[INDEX] {path}: invalid reference {key}")
+            if path.endswith("能力出处.json") and not (
+                isinstance(value, dict) and value.get("能力") and value.get("资料摘记")
+                and value.get("出处线索") and all(
+                    isinstance(s, dict) and s.get("作品") and s.get("位置") for s in value["出处线索"]
+                )
+            ):
+                errors.append(f"[SOURCE] {path}: incomplete entry {key}")
 
     return errors
 

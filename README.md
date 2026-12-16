@@ -6,7 +6,7 @@
 
 [![众生星官图，点图打开琪露诺到八云紫的星轨](docs/screenshots/sky.jpg)](https://644-l.github.io/touhou-gensokyo--kb/constellation/?from=琪露诺&to=八云紫)
 
-**[在星图上揭晓答案](https://644-l.github.io/touhou-gensokyo--kb/constellation/?from=琪露诺&to=八云紫)**。点两人之间的「A 原作」或「B 汇编」，就能读到这一段关系的记录和已有出处。想只看原作线索，打开「仅A原作」并关闭「对抗轨」。连线也可能来自单方面提及，不能据此断定两人见过面。
+**[在星图上揭晓答案](https://644-l.github.io/touhou-gensokyo--kb/constellation/?from=琪露诺&to=八云紫)**。点两人之间的「A 原作」或「B 汇编」，就能读到这一段关系的记录和已有出处。想只看原作线索，打开「仅A原作」即可。连线也可能来自单方面提及，不能据此断定两人见过面。
 
 ## 湖上入夜以后
 
@@ -22,7 +22,7 @@
 
 从[人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)挑一个人，或打开[博丽灵梦的档案](characters/人物/博丽灵梦.json)，在「人际关系」下找「依据」，再沿[来源表](characters/SOURCES.md)查回原文。
 
-[人物](characters/README.md) · [地点](locations/README.md) · [势力](factions/README.md) · [异变](incidents/incidents.md) · [术语](glossary/glossary.md) · [岁时](calendar/README.md) · [魔界](makai/README.md) · [能力与战力](power-system/README.md)
+[人物](characters/README.md) · [地点](locations/README.md) · [势力](factions/README.md) · [异变](incidents/incidents.md) · [术语](glossary/glossary.md) · [岁时](calendar/README.md) · [魔界](makai/README.md) · [能力出处](characters/能力出处.json)
 
 ## 想跟大家说几句
 
@@ -32,6 +32,6 @@
 
 [读完这几句话](GUIDE.md#想跟大家说几句) · [建设规划](docs/ROADMAP.md) · [提交纠错](CONTRIBUTING.md)
 
-非官方同人作品，含剧透。资料整理、配图和代码大量使用 AI。战力、声望与路线含同人推演。引用或转载前请读[资料边界与声明](GUIDE.md#资料边界与声明)及[来源与许可](NOTICE.md)。
+非官方同人作品，含剧透。资料整理、配图和代码大量使用 AI。声望与路线含同人推演。引用或转载前请读[资料边界与声明](GUIDE.md#资料边界与声明)及[来源与许可](NOTICE.md)。
 
 *Unofficial Chinese Touhou Project fan reference · [Explore online](https://644-l.github.io/touhou-gensokyo--kb/)*

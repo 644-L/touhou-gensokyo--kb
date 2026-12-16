@@ -62,8 +62,6 @@
 
     function isEdgeAllowed(e, opts) {
       const onlyCanon = !!(opts && opts.onlyCanon);
-      const showMatchup = opts && opts.showMatchup !== undefined ? !!opts.showMatchup : true;
-      if (e.kind === 'matchup') return showMatchup;
       if (opts && opts.hideEncounters && e.encounter) return false;
       if (onlyCanon && e.level !== 'A') return false;
       return true;
@@ -83,8 +81,8 @@
         const neighbors = adj.get(cur.id) || [];
         // Prefer A-level canon edges first when lengths tie
         const sorted = [...neighbors].sort((a, b) => {
-          const wa = a.edge.level === 'A' ? 0 : a.edge.kind === 'matchup' ? 1 : 2;
-          const wb = b.edge.level === 'A' ? 0 : b.edge.kind === 'matchup' ? 1 : 2;
+          const wa = a.edge.level === 'A' ? 0 : 1;
+          const wb = b.edge.level === 'A' ? 0 : 1;
           return wa - wb;
         });
 

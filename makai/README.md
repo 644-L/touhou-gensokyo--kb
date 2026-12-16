@@ -48,4 +48,3 @@
 - **人物档案**：[`characters/人物/`](../characters/人物/)（神绮、梦子、萨拉、露易兹、雪、舞、爱丽丝（旧作角色）、萨丽爱尔、依莉斯、幽幻魔眼、圣白莲、村纱水蜜等）
 - **地点条目**：[`locations/locations.json`](../locations/locations.json)（`LOC-46` ~ `LOC-55`）
 - **历史事件**：[`incidents/incidents.json`](../incidents/incidents.json)（`INC-10`、`INC-31`、`INC-32`）
-- **战力档案**：[`power-system/02_角色战斗能力/`](../power-system/02_角色战斗能力/) 与 [`全量角色战力定位表.json`](../power-system/06_战力标定与等级参照/全量角色战力定位表.json)

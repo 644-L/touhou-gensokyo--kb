@@ -16,7 +16,6 @@
   --seal-bg: rgba(200, 84, 66, 0.2);
   --canon: #e8c67e;
   --wiki: #8fa6ad;
-  --matchup: #e85f66;
   --focus-ring: #f2cf84;
   --shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -36,7 +35,6 @@ body[data-theme="nebula"] {
   --seal-bg: rgba(223, 99, 128, 0.22);
   --canon: #f2cf88;
   --wiki: #8a9bc9;
-  --matchup: #f0657d;
   --focus-ring: #f5d796;
 }
 
@@ -54,7 +52,6 @@ body[data-theme="parchment"] {
   --seal-bg: rgba(168, 56, 40, 0.13);
   --canon: #1d4a64;
   --wiki: #647472;
-  --matchup: #b83227;
   --focus-ring: #a83828;
   --shadow: 0 14px 36px rgba(48, 36, 18, 0.16);
 }
@@ -295,7 +292,6 @@ select.pill option { background: var(--surface-solid); color: var(--ink); }
 .leg-line { display: inline-block; width: 18px; height: 2px; border-radius: 2px; }
 .leg-line.canon { background: var(--canon); }
 .leg-line.wiki { background: repeating-linear-gradient(90deg, var(--wiki) 0 4px, transparent 4px 8px); }
-.leg-line.matchup { background: var(--matchup); height: 3px; }
 body.tl-open .legend-card { display: none; }
 
 /* Incident Timeline Dock (lifted cleanly above bottom-left camera bar, avoids right drawer) */
@@ -381,7 +377,6 @@ body.drawer-open .timeline-dock {
   text-decoration: none; font-family: inherit;
 }
 .tag.canon { border-color: var(--canon); color: var(--gold); }
-.tag.matchup { border-color: var(--matchup); color: var(--matchup); }
 .tag.click { cursor: pointer; transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease; }
 .tag.click:hover { border-color: var(--border-strong); color: var(--gold); }
 .tag.loc-link { border-color: var(--border-strong); color: var(--gold); }

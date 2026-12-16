@@ -6,8 +6,7 @@ Reads:
   - factions/正式势力名录_v1.0.md
   - incidents/incidents.json
   - locations/network/network.json
-  - power-system/06_战力标定与等级参照/全量角色战力定位表.json
-  - power-system/05_角色对抗关系/mat_*.json
+  - aliases.json (additional name variants)
 
 Writes:
   - constellation/constellation.json  (structured truth export for tools & tests)
@@ -170,9 +169,7 @@ def build_data() -> dict:
     voice_data = json.loads((KB / "characters/人物语态与仪态.json").read_text(encoding="utf-8"))["角色语态"]
     incidents_data = json.loads((KB / "incidents/incidents.json").read_text(encoding="utf-8"))["incidents"]
     network_data = json.loads((KB / "locations/network/network.json").read_text(encoding="utf-8"))
-    power_data = json.loads(
-        (KB / "power-system/06_战力标定与等级参照/全量角色战力定位表.json").read_text(encoding="utf-8")
-    )
+    extra_aliases = json.loads((ROOT / "aliases.json").read_text(encoding="utf-8"))
     factions_md = parse_factions_md(KB / "factions/正式势力名录_v1.0.md")
 
     # Individual characters only; exclude group/aggregate wiki index pages
@@ -203,7 +200,7 @@ def build_data() -> dict:
         if len(valid_targets) == 1:
             name_lookup.setdefault(alias, valid_targets[0])
 
-    for alias, target in power_data.get("aliases", {}).items():
+    for alias, target in extra_aliases.items():
         if target in idx_by_name and len(alias) >= 2:
             name_lookup.setdefault(alias, target)
             if alias != target:
@@ -262,20 +259,6 @@ def build_data() -> dict:
                 entries = char_locs.setdefault(resolved, [])
                 if not any(x["id"] == loc_id for x in entries):
                     entries.append({"id": loc_id, "name": loc["name"]})
-
-    # Power modeling reference (strictly marked as fan modeling reference)
-    pid_to_name: dict[str, str] = {}
-    power_by_name: dict[str, dict] = {}
-    for prow in power_data.get("characters", []):
-        nz = name_lookup.get(prow.get("name_zh", ""), prow.get("name_zh", ""))
-        pid_to_name[prow["character_id"]] = nz
-        if nz in idx_by_name:
-            power_by_name[nz] = {
-                "tier": prow.get("tier_level", ""),
-                "danmaku": prow.get("danmaku_tier", ""),
-                "physique": prow.get("physique_tier", ""),
-                "summary": prow.get("summary", ""),
-            }
 
     # Ambiguous subjects require an explicit, source-anchored editorial decision.
     evidence = json.loads((ROOT / "evidence.json").read_text(encoding="utf-8"))
@@ -415,7 +398,6 @@ def build_data() -> dict:
                 }
                 if voice
                 else None,
-                "power": power_by_name.get(cname),
                 "rels": char_rels,
             }
         )
@@ -425,27 +407,6 @@ def build_data() -> dict:
         if e["kind"] == "relation":
             e["encounter"] = all(s["encounter"] for s in e["snippets"])
             e["snippets"].sort(key=lambda s: (s["level"], s["encounter"], len(s["text"]), s["from"]))
-
-    # Add matchup edges from power-system/05_角色对抗关系
-    matchup_count = 0
-    for mp in sorted((KB / "power-system/05_角色对抗关系").glob("mat_*.json")):
-        mj = json.loads(mp.read_text(encoding="utf-8"))
-        ca = pid_to_name.get(mj.get("character_a_id", ""), "")
-        cb = pid_to_name.get(mj.get("character_b_id", ""), "")
-        if ca in idx_by_name and cb in idx_by_name and ca != cb:
-            a, b = sorted([ca, cb])
-            ekey = (a, b, "matchup")
-            edge_map[ekey] = {
-                "source": a,
-                "target": b,
-                "kind": "matchup",
-                "level": "M",
-                "matchupType": mj.get("matchup_type", ""),
-                "advantage": mj.get("advantage_side", ""),
-                "rationale": (mj.get("advantage_rationale") or "")[:360],
-                "sources": mj.get("sources", [])[:5],
-            }
-            matchup_count += 1
 
     # Count undirected links once at each endpoint, independently of snippet count.
     deg: dict[str, int] = {n["id"]: 0 for n in nodes}
@@ -503,7 +464,6 @@ def build_data() -> dict:
             "characters": len(nodes),
             "relations": sum(1 for e in edges if e["kind"] == "relation"),
             "canonRelations": sum(1 for e in edges if e["kind"] == "relation" and e["level"] == "A"),
-            "matchups": matchup_count,
             "incidents": len(incidents_out),
             "sectors": len(sectors_out),
         },
@@ -537,7 +497,7 @@ def main() -> None:
     print(
         f"Built constellation: {payload['meta']['characters']} stars, "
         f"{payload['meta']['relations']} relations ({payload['meta']['canonRelations']} canon), "
-        f"{payload['meta']['matchups']} matchups, {payload['meta']['incidents']} incidents"
+        f"{payload['meta']['incidents']} incidents"
     )
 
 

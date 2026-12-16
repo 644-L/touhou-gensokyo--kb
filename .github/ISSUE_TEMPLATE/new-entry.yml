@@ -10,7 +10,6 @@ body:
       options:
         - characters（角色百科）
         - factions（势力与社会）
-        - power-system（能力与机制）
         - calendar（岁时与节庆）
         - 新模块建议（locations / incidents / glossary 等）
     validations:

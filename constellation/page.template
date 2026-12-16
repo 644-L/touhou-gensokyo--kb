@@ -42,9 +42,8 @@
   <select id="sectorSelect" class="pill" aria-label="按势力星域筛选">
     <option value="ALL">全部星域</option>
   </select>
-  <button id="canonBtn" class="pill" aria-pressed="false" title="只保留有原作出处的人物关系，对抗轨单独开关">仅A原作</button>
+  <button id="canonBtn" class="pill" aria-pressed="false" title="只保留有原作出处的人物关系">仅A原作</button>
   <button id="encounterBtn" class="pill active" aria-pressed="true" title="显示只有特定路线交锋记录的连线">路线交锋</button>
-  <button id="matchupBtn" class="pill active" aria-pressed="true" title="显示 14 组对抗机制考据星轨">对抗轨</button>
   <button id="pathBtn" class="pill" aria-pressed="false" title="按当前筛选寻找最短连线，点每段可查依据">
     <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 16.5C11 13 13 11 17 7.5"/></svg>
     <span>寻路</span>
@@ -105,7 +104,6 @@
   <div class="legend-card">
     <span class="leg-item"><i class="leg-line canon"></i>A原作线索</span>
     <span class="leg-item"><i class="leg-line wiki"></i>B Wiki汇编</span>
-    <span class="leg-item"><i class="leg-line matchup"></i>对抗考据</span>
     <span class="leg-hint" id="hintMsg">左键转镜头 · 右键平移 · 拖星拨动 · 滚轮推拉</span>
   </div>
 </div>

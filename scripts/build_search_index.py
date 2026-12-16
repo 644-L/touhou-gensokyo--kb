@@ -75,8 +75,7 @@ def norm_species(value: object) -> str:
 def first_appearance(appearances: list, name: str = "", debut_map: dict | None = None) -> tuple[str, str, str]:
     """Return (work, position, type) of the earliest listed appearance.
 
-    优先采用 power-system/01_角色基础索引.json 的 first_appearance（权威值，
-    已按官方发售时间修复）；本地未收录的角色再回退到原始列表第一条。
+    优先按人物索引中的初登场作品匹配，未收录时回退到原档第一项。
     """
     if not appearances:
         return "", "", ""
@@ -115,13 +114,7 @@ def build() -> tuple[list[dict], dict[str, list[str]]]:
     rows: list[dict] = []
     alias_to_names: dict[str, set[str]] = {}
 
-    # 权威初登场：01_角色基础索引.json（经官方发售时间修复）
-    debut_map: dict[str, str] = {}
-    base_index = ROOT / "power-system" / "01_角色基础索引.json"
-    if base_index.exists():
-        for entry in json.loads(base_index.read_text(encoding="utf-8")):
-            if isinstance(entry, dict) and entry.get("name_zh") and entry.get("first_appearance"):
-                debut_map[str(entry["name_zh"]).strip()] = str(entry["first_appearance"]).strip()
+    debut_map = json.loads((ROOT / "characters/初登场作品.json").read_text(encoding="utf-8"))
 
     for path in sorted(SRC_DIR.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))

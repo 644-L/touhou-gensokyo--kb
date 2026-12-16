@@ -21,7 +21,6 @@
   const SVG = {
     close: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>',
     pin: '<svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
-    swords: '<svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M9.5 17.5L21 6V3h-3L6.5 14.5"/></svg>',
     path: '<svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7 16.5C11 13 13 11 17 7.5"/></svg>',
     link: '<svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
     spark: '<svg class="ico ico-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.1 6.1L20 11l-5.9 1.9L12 19l-2.1-6.1L4 11l5.9-1.9z"/></svg>',
@@ -79,7 +78,6 @@
 
   let onlyCanon = false;
   let hideEncounters = false;
-  let showMatchup = true;
   let filterSector = 'ALL';
   let selectedNode = null;
   let selectedEdge = null;
@@ -550,7 +548,7 @@
   });
 
   function isEdgeVisible(e) {
-    return graph.isEdgeAllowed(e, { onlyCanon, showMatchup, hideEncounters });
+    return graph.isEdgeAllowed(e, { onlyCanon, hideEncounters });
   }
 
   function getFocusState() {
@@ -1329,11 +1327,7 @@
       ctx.moveTo(e.src.sx, e.src.sy);
       ctx.quadraticCurveTo(cp.x, cp.y, e.tgt.sx, e.tgt.sy);
 
-      if (e.kind === 'matchup') {
-        ctx.strokeStyle = isLight ? '#b83227' : '#ef606a';
-        ctx.globalAlpha = (hot ? 0.95 : dim ? 0.04 : 0.36) * depthFade;
-        ctx.lineWidth = hot ? 2.5 : 1.2;
-      } else if (e.level === 'A') {
+      if (e.level === 'A') {
         ctx.strokeStyle = isLight ? '#1c4760' : theme === 'nebula' ? '#efd292' : '#e8c782';
         ctx.globalAlpha = (hot ? 0.94 : dim ? 0.035 : (isLight ? 0.32 : 0.24) * restFactor) * depthFade;
         ctx.lineWidth = hot ? 2.2 : isLight ? 1.0 : 0.95;
@@ -1352,17 +1346,14 @@
       }
       ctx.stroke();
 
-      // Blazing light pulses racing along focused / matchup / selected canon arcs
+      // Light pulses on focused paths and selected A arcs
       const shouldPulse =
         !prefersReducedMotion &&
-        (hot || isPath || (!hasFocus && (e.kind === 'matchup' || (e.level === 'A' && e.sameSector && e.idx % 2 === 0))));
+        (hot || isPath || (!hasFocus && e.level === 'A' && e.sameSector && e.idx % 2 === 0));
       if (shouldPulse) {
         const speed = hot || isPath ? e.pulseSpeed * 2.5 : e.pulseSpeed;
         const t = (tick * speed + e.pulseOffset) % 1;
-        const pulseColor =
-          e.kind === 'matchup'
-            ? isLight ? '#c23428' : '#ff8c94'
-            : isLight ? '#a83828' : '#fff4c8';
+        const pulseColor = isLight ? '#a83828' : '#fff4c8';
         ctx.setLineDash([]);
         const trailCount = hot || isPath ? 5 : 3;
         for (let k = 0; k < trailCount; k++) {
@@ -1772,12 +1763,7 @@
       tip.hidden = false;
       tip.style.left = `${Math.min(W - 280, ev.clientX + 18)}px`;
       tip.style.top = `${Math.min(H - 96, ev.clientY + 16)}px`;
-      const label =
-        hoveredEdge.kind === 'matchup'
-          ? '对抗机制考据星轨'
-          : hoveredEdge.level === 'A'
-            ? 'A原作线索'
-            : 'B Wiki汇编参考';
+      const label = hoveredEdge.encounter ? '路线交锋' : hoveredEdge.level === 'A' ? 'A 原作线索' : 'B 汇编参考';
       tip.innerHTML = `<strong>${esc(hoveredEdge.source)} × ${esc(hoveredEdge.target)}</strong><span>${label} · 点击查看记录与依据</span>`;
     } else {
       tip.hidden = true;
@@ -1868,7 +1854,6 @@
       url.searchParams.set('layout', layout);
     }
     if (onlyCanon) url.searchParams.set('canon', '1');
-    if (!showMatchup) url.searchParams.set('matchups', '0');
     if (hideEncounters) url.searchParams.set('encounters', '0');
     Object.entries(extraParams || {}).forEach(([k, v]) => {
       if (v) url.searchParams.set(k, v);
@@ -1898,7 +1883,6 @@
 
     const sec = sectorMap.get(n.sector);
     const charIncs = DATA.incidents.filter((inc) => inc.chars.includes(n.id));
-    const matchups = edges.filter((e) => showMatchup && e.kind === 'matchup' && (e.source === n.id || e.target === n.id));
     const neighborEdges = adj
       .get(n.id)
       .filter((x) => x.edge.kind === 'relation' && isEdgeVisible(x.edge))
@@ -1913,7 +1897,6 @@
         <span class="tag">${esc(n.race)}</span>
         ${n.debut ? `<span class="tag">初登场：${esc(n.debut)}</span>` : ''}
         <span class="tag canon">原作线索 ${n.canonRelCount}</span>
-        ${n.power ? `<span class="tag" title="同人数值建模参考，非官方战力排名">${esc(n.power.tier)}（同人建模）</span>` : ''}
       </div>
       <div class="dr-actions">
         <button class="tag click" id="drPathFrom">${SVG.path}<span>从此星寻路</span></button>
@@ -1975,21 +1958,6 @@
         .join('')}</div></div>`;
     }
 
-    if (matchups.length) {
-      html += `<div><div class="sec-title">对抗机制考据 <small>同人建模 · 非战力排名</small></div>${matchups
-        .map((m) => {
-          const other = m.source === n.id ? m.target : m.source;
-          return `<div class="rel-card">
-            <div class="rel-head">
-              <button class="rel-link" data-jump-node="${esc(other)}">${SVG.swords}<span>对 ${esc(other)}</span></button>
-              <span class="tag matchup">${esc(m.matchupType)}</span>
-            </div>
-            <div class="prose" style="font-size:12px">${esc(m.rationale)}</div>
-          </div>`;
-        })
-        .join('')}</div>`;
-    }
-
     if (neighborEdges.length) {
       const renderRelCard = ({ to, edge }) => {
         const snip = edge.snippets[0];
@@ -2015,7 +1983,7 @@
       </div>`;
     }
 
-    html += `<div class="dr-disclaimer">数据自动编译自仓库真源：A 为原作线索，B 为资料汇编；战力与对抗说明仅为同人系统建模参考，不代表官方战力排名。</div>`;
+    html += `<div class="dr-disclaimer">A 为原作线索，B 为资料汇编。点击连线可查看具体记载与出处。</div>`;
 
     drBody.innerHTML = html;
     drBody.scrollTop = 0;
@@ -2049,10 +2017,9 @@
   function openEdgeDrawer(e) {
     selectedEdge = e;
     selectedNode = null;
-    const isMatch = e.kind === 'matchup';
     drTop.innerHTML = `
       <button class="dr-close" id="drCloseBtn" aria-label="关闭">${SVG.close}</button>
-      <div class="dr-sector" style="cursor:default">${isMatch ? SVG.swords : SVG.spark}<span>${isMatch ? '机制对抗考据（同人建模 · 非战力排行）' : e.encounter ? '路线交锋 · 不推定私交' : e.level === 'A' ? 'A原作线索' : 'B Wiki汇编参考'}</span></div>
+      <div class="dr-sector" style="cursor:default">${SVG.spark}<span>${e.encounter ? '路线交锋 · 不推定私交' : e.level === 'A' ? 'A原作线索' : 'B Wiki汇编参考'}</span></div>
       <div class="edge-card-title">${esc(e.source)} × ${esc(e.target)}</div>
       <div class="dr-meta" style="margin-top:10px">
         <button class="tag click" data-jump-node="${esc(e.source)}">查看 ${esc(e.source)} ›</button>
@@ -2061,31 +2028,22 @@
     `;
     document.getElementById('drCloseBtn').onclick = closeDrawer;
 
-    if (isMatch) {
-      drBody.innerHTML = `
-        <div><div class="sec-title">相性定位</div><div class="prose">${esc(e.matchupType)} · 倾向：${esc(e.advantage)}</div></div>
-        <div><div class="sec-title">考据说明</div><div class="prose">${esc(e.rationale)}</div></div>
-        <div><div class="sec-title">参考出处</div><div class="prose" style="font-size:12px">${e.sources.map((s) => `• ${esc(s)}`).join('<br>')}</div></div>
-        <div class="dr-disclaimer">本项来自 power-system 对抗机制建模，仅供同人创作与规则推演参考，不代表绝对强弱。</div>
-      `;
-    } else {
-      drBody.innerHTML =
-        e.snippets.filter(s => !onlyCanon || s.level === "A")
-          .map(
-            (s) => `
-          <div class="rel-card">
-            <div class="rel-head">
-              <strong style="color:var(--gold)">${esc(s.from)} → ${esc(s.to)}</strong>
-              <span class="rel-badge ${s.level === 'A' ? 'a' : ''}">${s.encounter ? 'A 路线交锋' : s.level === 'A' ? 'A原作' : 'B汇编'}</span>
-            </div>
-            <div class="prose" style="font-size:12.5px">${esc(s.text)}</div>
-            ${s.cites.length ? `<div class="rel-cite">出典：${esc(s.cites.join(' / '))}</div>` : ''}
+    drBody.innerHTML =
+      e.snippets.filter(s => !onlyCanon || s.level === "A")
+        .map(
+          (s) => `
+        <div class="rel-card">
+          <div class="rel-head">
+            <strong style="color:var(--gold)">${esc(s.from)} → ${esc(s.to)}</strong>
+            <span class="rel-badge ${s.level === 'A' ? 'a' : ''}">${s.encounter ? 'A 路线交锋' : s.level === 'A' ? 'A原作' : 'B汇编'}</span>
           </div>
-        `
-          )
-          .join('') +
-        `<div class="dr-disclaimer">连线也包括单向提及和特定路线交锋。出处供回查，不代表整段推论均获证实。</div>`;
-    }
+          <div class="prose" style="font-size:12.5px">${esc(s.text)}</div>
+          ${s.cites.length ? `<div class="rel-cite">出典：${esc(s.cites.join(' / '))}</div>` : ''}
+        </div>
+      `
+        )
+        .join('') +
+      `<div class="dr-disclaimer">连线也包括单向提及和特定路线交锋。出处供回查，不代表整段推论均获证实。</div>`;
 
     drBody.scrollTop = 0;
     drTop.querySelectorAll('[data-jump-node]').forEach((el) => {
@@ -2222,7 +2180,7 @@
     chain.append(res.nodes[0]);
     res.edgeIndices.forEach((idx, i) => {
       const edge = DATA.edges[idx];
-      const kind = edge.kind === 'matchup' ? '同人对抗' : edge.encounter ? 'A 交锋' : edge.level === 'A' ? 'A 原作' : 'B 汇编';
+      const kind = edge.encounter ? 'A 交锋' : edge.level === 'A' ? 'A 原作' : 'B 汇编';
       const step = document.createElement('span');
       const link = document.createElement('button');
       link.className = 'trail-link';
@@ -2242,7 +2200,7 @@
   function runPathFinder(nameA, nameB) {
     clearPath();
     const out = document.getElementById('pathResult');
-    const res = graph.shortestPath(nameA, nameB, { onlyCanon, showMatchup, hideEncounters });
+    const res = graph.shortestPath(nameA, nameB, { onlyCanon, hideEncounters });
     if (res.reason !== 'not_found') lastEndpoints = [nameA, nameB];
     if (!res.ok) {
       out.textContent =
@@ -2334,13 +2292,6 @@
     e.currentTarget.classList.toggle('active', !hideEncounters);
     e.currentTarget.setAttribute('aria-pressed', String(!hideEncounters));
     closeDrawer();
-    if (lastEndpoints) runPathFinder(...lastEndpoints);
-  };
-  document.getElementById('matchupBtn').onclick = (e) => {
-    showMatchup = !showMatchup;
-    if (drawer.classList.contains('open')) closeDrawer();
-    e.currentTarget.classList.toggle('active', showMatchup);
-    e.currentTarget.setAttribute('aria-pressed', String(showMatchup));
     if (lastEndpoints) runPathFinder(...lastEndpoints);
   };
   document.getElementById('timelineBtn').onclick = () => {
@@ -2488,7 +2439,6 @@
     document.getElementById('canonBtn').classList.add('active');
     document.getElementById('canonBtn').setAttribute('aria-pressed', 'true');
   }
-  if (params.get('matchups') === '0') document.getElementById('matchupBtn').click();
   if (params.get('encounters') === '0') document.getElementById('encounterBtn').click();
   const qSector = params.get('sector');
   if (qSector && sectorMap.has(qSector)) {

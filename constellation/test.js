@@ -34,9 +34,6 @@ for (const e of data.edges) {
   if (e.kind === 'relation') {
     assert.ok(['A', 'B'].includes(e.level), `invalid relation level ${e.level}`);
     assert.ok(e.snippets.length > 0, `relation ${e.source}-${e.target} missing snippets`);
-  } else if (e.kind === 'matchup') {
-    assert.equal(e.level, 'M');
-    assert.ok(e.rationale.length > 0, `matchup ${e.source}-${e.target} missing rationale`);
   } else {
     assert.fail(`unknown edge kind ${e.kind}`);
   }
@@ -61,17 +58,17 @@ const jpHits = g.searchCharacters('博麗霊夢');
 assert.ok(jpHits.length > 0 && jpHits[0].id === '博丽灵梦', 'JP search failed');
 
 // Known canon connections
-const p1 = g.shortestPath('博丽灵梦', '雾雨魔理沙', { onlyCanon: true, showMatchup: true });
+const p1 = g.shortestPath('博丽灵梦', '雾雨魔理沙', { onlyCanon: true });
 assert.ok(p1.ok && p1.nodes.length >= 2, 'expected canon path Reimu -> Marisa');
 
-const p2 = g.shortestPath('大小姐', '蓬莱山辉夜', { onlyCanon: false, showMatchup: true });
+const p2 = g.shortestPath('大小姐', '蓬莱山辉夜', { onlyCanon: false });
 assert.ok(p2.ok && p2.nodes[0] === '蕾米莉亚·斯卡蕾特' && p2.nodes.at(-1) === '蓬莱山辉夜', 'alias BFS path failed');
 assert.equal(p2.edgeIndices.length, p2.nodes.length - 1);
 
 // A route chip must open the evidence for its own hop in either direction.
 assert.equal(g.resolveName('因幡天为'), '因幡帝');
 for (const [from, to] of [['琪露诺','八云紫'], ['八云紫','琪露诺'], ['因幡天为','博丽灵梦']]) {
-  const trail = g.shortestPath(from, to, { onlyCanon: true, showMatchup: false });
+  const trail = g.shortestPath(from, to, { onlyCanon: true });
   assert.ok(trail.ok);
   assert.equal(trail.edgeIndices.length, trail.nodes.length - 1);
   trail.edgeIndices.forEach((idx, i) => {
@@ -98,7 +95,7 @@ assert.ok(!/D:\\tavern|C:\\Users|SillyTavern|MVU|世界书|角色卡/i.test(html
 
 console.log(
   `constellation test OK: ${data.nodes.length} stars, ${data.edges.length} edges, ` +
-    `${data.meta.canonRelations} canon relations, ${data.meta.matchups} matchups, ${data.incidents.length} incidents`
+    `${data.meta.canonRelations} canon relations, ${data.incidents.length} incidents`
 );
 
 // Route encounters, editorial exclusions and archive review coverage.
@@ -115,6 +112,8 @@ for (const e of links) {
 }
 for (const n of data.nodes) {
   const near = links.filter(e => e.source === n.id || e.target === n.id);
+  assert.equal(n.degree, near.length);
+  assert.ok(!Object.hasOwn(n, 'power'));
   assert.equal(near.length, n.canonRelCount + n.wikiRelCount);
   assert.equal(n.canonRelCount, near.filter(e => e.level === 'A').length);
 }
@@ -125,7 +124,7 @@ assert.ok(between('博丽灵梦（旧作角色）','幽幻魔眼').encounter);
 assert.equal(between('博丽灵梦','露米娅').level,'A');
 assert.ok(!g.isEdgeAllowed(between('博丽灵梦','露米娅'),{hideEncounters:true}));
 assert.ok(g.isEdgeAllowed(between('八云紫','八云蓝'),{hideEncounters:true}));
-const strict = {onlyCanon:true,showMatchup:false,hideEncounters:true};
+const strict = {onlyCanon:true,hideEncounters:true};
 const filtered = g.shortestPath('琪露诺','八云紫',strict);
 assert.ok(filtered.ok && filtered.edgeIndices.every(i => g.isEdgeAllowed(data.edges[i], strict)));
 const chars = path.join(dir,'..','characters');

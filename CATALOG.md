@@ -4,9 +4,8 @@
 
 | 顶层模块 | 说明 | 主要入口 / 子目录 |
 |---|---|---|
-| [`characters/`](characters/README.md) | 官方角色结构化百科数据（200 份人物与组合 JSON + 扁平化检索索引与别名映射） | [`characters/索引.json`](characters/索引.json)、[`characters/检索索引.json`](characters/检索索引.json)、[`characters/别名映射.json`](characters/别名映射.json)、`characters/人物/*.json` |
+| [`characters/`](characters/README.md) | 官方角色结构化百科数据（200 份人物与组合 JSON + 扁平化检索索引与别名映射） | [`characters/索引.json`](characters/索引.json)、[`characters/检索索引.json`](characters/检索索引.json)、[`characters/别名映射.json`](characters/别名映射.json)、[能力出处](characters/能力出处.json)、`characters/人物/*.json` |
 | [`factions/`](factions/README.md) | 幻想乡势力考据与社会体系参考（44 份文档/名录） | [`factions/正式势力名录_v1.0.md`](factions/正式势力名录_v1.0.md)、[`factions/03_东方Project原作势力与社会群体名录调查报告_终审补丁版.md`](factions/03_东方Project原作势力与社会群体名录调查报告_终审补丁版.md)、`factions/势力具体设计/` |
-| [`power-system/`](power-system/README.md) | 能力机制、战绩梳理与模型化能力参照（122 份 JSON + 规范文档） | [`power-system/00_项目说明与评价规范.md`](power-system/00_项目说明与评价规范.md)、`02_角色战斗能力/`、`03_特殊能力与机制/`、`04_实战表现与战绩/`、`05_角色对抗关系/`、`06_战力标定与等级参照/`、`schema/` |
 | [`calendar/`](calendar/README.md) | 幻想乡四季节庆与日常氛围参考（A01–A48） | [`calendar/幻想乡岁时录.markdown`](calendar/幻想乡岁时录.markdown) |
 | [`locations/`](locations/README.md) | 幻想乡核心地理与地点库（55 处主地点，含魔界片区 10 处） | [`locations/locations.json`](locations/locations.json)、[`locations/locations.md`](locations/locations.md) |
 | [`incidents/`](incidents/README.md) | 官方异变与大事件编年史（33 项核心事件，含 PC-98 魔界事件） | [`incidents/incidents.json`](incidents/incidents.json)、[`incidents/incidents.md`](incidents/incidents.md) |

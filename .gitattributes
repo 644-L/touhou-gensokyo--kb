@@ -1,2 +1,9 @@
 * text=auto eol=lf
+# Preserve binary artwork, archives and importable cards byte for byte.
 *.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.zip binary
+*.charx binary
+*.dshcard binary

@@ -89,7 +89,8 @@ def check(browser, url, shots):
         tab=popup.value
         tab.set_default_timeout(13000)
         try:
-            tab.wait_for_selector(selector,state="attached")
+            tab.wait_for_load_state('domcontentloaded')
+            tab.wait_for_selector(selector,state='attached')
             if selector=="#start":
                 assert tab.locator(selector).input_value()==value
             else:

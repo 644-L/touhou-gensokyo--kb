@@ -34,10 +34,14 @@ def visit(browser, url):
         assert page.get_attribute(f"[data-sky={name}]", "aria-pressed") == "true"
         assert not page.is_visible("#choices")
     page.click('[data-hour="22"]')
-    for name in ("sound", "low"):
-        page.click("#" + name)
-        assert page.get_attribute("#" + name, "aria-pressed") == "true"
-        page.click("#" + name)
+    page.wait_for_function("document.querySelector('#sound').ariaPressed === 'true'")
+    for name, initial in (("sound", "true"), ("low", "false")):
+        button = page.locator("#" + name)
+        assert button.get_attribute("aria-pressed") == initial
+        button.click()
+        assert button.get_attribute("aria-pressed") == ("false" if initial == "true" else "true")
+        button.click()
+        assert button.get_attribute("aria-pressed") == initial
     page.click("#tour")
     page.mouse.move(648, 422)
     page.mouse.down()

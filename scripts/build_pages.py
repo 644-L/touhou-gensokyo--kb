@@ -48,6 +48,7 @@ for path in [root / "constellation/index.html", root / "locations/network/index.
 build_demo(root / "fusheng", target / "fusheng")
 (target / "world").mkdir()
 for asset in ("index.html", "world.css", "world.js", "scene.js", "island.js", "light.js",
+              "manor.js", "clockwork.js", "watch.js", "ice.js",
               "three.min.js", "three-LICENSE.txt", "preview.webp"):
     shutil.copyfile(root / "world" / asset, target / "world" / asset)
 (target / "bloom").mkdir()

@@ -1,6 +1,7 @@
 /* Colours in these shaders are display RGB. No textures or external assets. */
 function lakeMaterials(T, env) {
   const globals = `
+    uniform float magic,bloom,chime;
     uniform float hour, time, day, dusk, storm, snow, mist, red, mirror, aspect;
     uniform vec3 lightDir;
     float hash(vec2 p) {
@@ -92,6 +93,19 @@ function lakeMaterials(T, env) {
       float bite=length(dp/radius+vec2(.36*(1.-red),.04));
       c=mix(c,vec3(.19,.013,.07),red*red*(1.-smoothstep(.82,.865,bite)));
       c+=vec3(.94,.171,.039)*red*exp(-abs(u-.93)*19.);
+      if(magic>.001){
+        float glide=time*1.16;
+        vec2 lane=vec2((p.x-.61*p.y)*3.,p.y+glide);
+        float u=hash(floor(lane)+17.);
+        float dx=fract(lane.x)-.15-.7*u;
+        float tail=fract(lane.y)-.27;
+        float meteor=exp(-abs(dx)*181.-abs(tail)*21.)+exp(-length(vec2(dx,tail))*77.);
+        c+=vec3(.72,.9,1.)*meteor*step(.41,u)*magic;
+        float phase=p.x*5.+time*.65;
+        float line=.73+.09*sin(phase)+.055*cos(2.*phase+time*.23);
+        float curtain=exp(-abs(p.y-line)*9.)*(.47+.53*pow(.5+.5*sin(p.x*121.+5.*sin(phase*4.)+time*1.8),2.));
+        c+=mix(vec3(.11,.84,.73),vec3(.72,.28,.93),.5+.5*cos(phase*2.))*curtain*magic;
+      }
       c*=1.-.41*smoothstep(.24,.75,length(uv-.5));
       gl_FragColor=vec4(c+(hash(gl_FragCoord.xy)-.5)/255.,1.);
     }
@@ -107,7 +121,7 @@ function lakeMaterials(T, env) {
       gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
     }
   `;
-  const land=shader(surface,`
+  const terrain=`
     varying vec3 p,n,base;
     varying float k;
     uniform sampler2D shade;
@@ -123,8 +137,12 @@ function lakeMaterials(T, env) {
     }
     void main(){
       if(mirror>.5 && p.y<0.)discard;
+      #ifdef MANOR
+      vec3 N=normalize(cross(dFdx(p),dFdy(p)));
+      #else
       vec3 N=normalize(n);
       if(!gl_FrontFacing)N=-N;
+      #endif
       float top=max(0.,N.y);
       float sun=max(0.,dot(N,lightDir))*exposed(N);
       float edge=pow(max(0.,1.-abs(dot(normalize(cameraPosition-p),N))),3.);
@@ -136,9 +154,83 @@ function lakeMaterials(T, env) {
       vec3 col=albedo*(ambient*(.76+.19*top+.1*N.x)+beam*sun*(1.-.63*storm));
       col+=vec3(.11,.205,.41)*edge*(.26+sun);
       col*=.62+.38*ao;
-      if(k>0.)col=mix(vec3(.069,.113,.23)+.28*sun,base*1.24,on(k));
+      if(k>14.)col=mix(vec3(.069,.113,.23)+.28*sun,base*1.24,on(k));
+      #ifdef MANOR
+      if(k < -8.5){
+        vec2 brick=vec2((abs(N.x)>.6?p.z:p.x)*4.,p.y*10.);
+        brick.x+=.5*mod(floor(brick.y),2.);
+        vec2 line=abs(fract(brick)-.5);
+        col*=.85+.22*hash(floor(brick));
+        col+=.043*smoothstep(.423,.498,max(line.x,line.y));
+      }
+      if(k < -7.5 && k > -8.5)col*=1.24;
+      if(k < -2.5 && k > -3.5)col=base*(.8+.46*sun+.23*dusk);
+      if(k < -4.5 && k > -5.5)col=base*vec3(1.22,1.29,1.61)*(.98+.31*chime);
+      if(k < -5.5 && k > -6.5)col=base*(1.46-.23*day+1.4*bloom);
+      if(k>0.)col+=vec3(.69,.28,.08)*bloom;
+      float halo=exp(-length((p-vec3(0.,2.96,-2.22))*vec3(.76,.68,1.9)));
+      col+=vec3(.45,.095,.045)*halo*(1.-day+bloom);
+      col+=vec3(.29,.115,.036)*(1.-day)*exp(-abs(p.y-1.47)*2.)*smoothstep(-3.4,-2.9,p.z);
+      #else
+      if(k>4.5&&k<5.5)col*=.83+.42*noise(p.xz*211.+p.y*2.);
+      if(k>1.5&&k<4.5){
+        vec2 pla=p.xz*vec2(.83,.42)+vec2(.29,-.35)*p.y;
+        float strata=noise(pla*6.4)+.5*noise(pla*22.)+.24*noise(pla*76.);
+        float grit=noise(pla*116.+vec2(4.,-8.)*p.y);
+        float split=abs(fract(p.y*2.18+strata*.51+p.x*.25)-.5);
+        float slope=top+strata*.59;
+        float moss=smoothstep(.89,1.37,slope+.21*grit)*smoothstep(-.41,.36,p.y);
+        vec3 patina=mix(vec3(.134,.245,.107),vec3(.54,.64,.215),clamp(.83*strata+.13*grit,0.,1.));
+        col=mix(col,patina*(ambient*.69+beam*sun),moss*(1.-snow));
+        if(k>3.5){
+          float cap=smoothstep(2.85,3.43,p.y+strata*.39+top*.7);
+          col=mix(col,vec3(.77,.9,1.)*(ambient+beam*sun),cap);
+        }
+        col*=.58+.34*strata+.19*grit;
+        col*=.81+.19*smoothstep(0.,.068,split);
+        col+=vec3(.052,.109,.13)*exp(-abs(p.y)*9.);
+      }
       if(k<0.)col=base*(k< -1.5?.88:1.28);
       if(k< -3.5)col=base*(1.36-.46*day);
+      #endif
+      gl_FragColor=vec4(air(col,p),1.);
+    }
+  `;
+  const land=shader(surface,terrain,{side:T.DoubleSide});
+  const moving=surface.replace('attribute vec3 tint;', 'attribute vec3 tint; attribute float afloat; uniform float heave;')
+    .replace('n=mat3(modelMatrix)', 'p.y+=afloat*(heave+.009*sin(time*1.65)*(p.z-1.65)); n=mat3(modelMatrix)');
+  const manor=shader(moving,'#define MANOR\n'+terrain,{side:T.DoubleSide});
+  const foliage=shader(`
+    attribute vec3 tint;
+    varying vec2 tile;
+    varying vec3 p,n,base;
+    void main(){
+      p=position;tile=uv;base=tint;n=normal;
+      float wind=.036*sin(2.1*time-p.x*1.26+.37*p.z)+.019*cos(4.17*time+p.z*2.7);
+      p.x+=wind*uv.y*(1.+.76*storm);
+      p.y+=.012*sin(3.9*time+p.z+p.x)*uv.y;
+      gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+    }
+  `,`
+    uniform sampler2D twigs;
+    varying vec2 tile;
+    varying vec3 p,n,base;
+    void main(){
+      vec4 leaf=texture2D(twigs,tile);
+      if(leaf.a<.31||mirror>.5&&p.y<0.)discard;
+      vec3 N=normalize(n);
+      float sun=clamp(dot(lightDir,N)*.54+.49,0.,1.);
+      float warm=step(.5,tile.x)*step(base.g,base.r);
+      vec3 ambient=mix(vec3(.32,.47,.69)+warm*vec3(.235,.025,.025),vec3(.87,.94,.87),day);
+      vec3 beam=mix(vec3(.43,.45,.71),vec3(.6,.54,.33),day);
+      float ao=smoothstep(-.51,1.9,p.y)*.38+.66;
+      vec3 foliage=base*(.24+.81*leaf.r);
+      foliage=mix(foliage,vec3(.85,.91,1.),snow*smoothstep(.13,.68,N.y+leaf.r*.34));
+      vec3 col=foliage*(ambient+beam*sun*(.66-.32*storm))*ao;
+      col*=.79+.17*smoothstep(.15,.9,tile.y);
+      col=mix(col,col*.55+.043,smoothstep(.855,1.65,max(col.r,col.g)));
+      col+=vec3(.115,.045,.026)*warm*sqrt(max(0.,tile.y))*(1.-day);
+      col+=vec3(.79,.28,.051)*(.61*dusk+.14)*pow(sun,4.)*tile.y;
       gl_FragColor=vec4(air(col,p),1.);
     }
   `,{side:T.DoubleSide});
@@ -146,15 +238,16 @@ function lakeMaterials(T, env) {
     varying vec3 p;
     uniform sampler2D reflection;
     uniform vec2 resolution;
-    uniform vec4 taps[6];
+    uniform vec4 taps[14];
     uniform float rippleTime;
     void main(){
       vec2 q=p.xz*vec2(2.,6.4);
       float w=noise(q+vec2(time*.41,time*.83))-.5;
       float h=noise(2.26*q-vec2(time*1.13,.71*time))-.5;
       float a=w+.55*h;
-      for(int i=0;i<6;i++){
+      for(int i=0;i<14;i++){
         float age=rippleTime-taps[i].z;
+        if(age>3.5||taps[i].w==0.)continue;
         float r=length(p.xz-taps[i].xy)-age*1.69;
         a+=sin(r*24.)*exp(-abs(r)*3.-age*.98)*taps[i].w;
       }
@@ -182,11 +275,12 @@ function lakeMaterials(T, env) {
   const spark=shader(`
     attribute vec3 tint;
     attribute vec2 kind;
-    uniform float focal;
+    uniform float focal,heave;
     varying vec3 color;
     void main(){
       vec3 p=position;
-      float k=kind.y, a=on(k);
+      if(kind.y==16.5&&p.z>1.)p.y+=heave;
+      float k=kind.y, a=k==0.?bloom*2.:on(k);
       if(k<0.){
         float u=position.x*215.;
         p+=vec3(.38*sin(u+time),.26*cos(.79*time+u),.34*cos(time+2.*u));
@@ -205,5 +299,5 @@ function lakeMaterials(T, env) {
       gl_FragColor=vec4(color*(.48*a*a+1.22*pow(a,15.)),1.);
     }
   `,{transparent:true,depthWrite:false,blending:T.AdditiveBlending});
-  return {land,lake,sky,spark};
+  return {land,manor,foliage,lake,sky,spark};
 }

@@ -9,9 +9,11 @@ function makeLake(canvas,T){
   const state={hour:19.6,weather:'clear',time:0,low:false,angle:.31,pitch:.427,distance:40,target:V(0,.61,0)};
   const uniform=value=>({value});
   const env={lightDir:uniform(V()),moon:uniform(new T.Vector2()),resolution:uniform(new T.Vector2()),
-    taps:uniform(Array.from({length:6},()=>new T.Vector4(0,0,0,0))),shadeVP:uniform(new T.Matrix4()),
+    taps:uniform(Array.from({length:14},()=>new T.Vector4(0,0,0,0))),shadeVP:uniform(new T.Matrix4()),
     shade:uniform(null),reflection:uniform(null)};
   for(const key of ['time','rippleTime','day','dusk','hour','mirror','aspect','storm','mist','red','snow','focal'])env[key]=uniform(0);
+  env.still=uniform(0);
+  env.heave=uniform(0);env.magic=uniform(0);env.chime=uniform(0);env.bloom=uniform(0);
   const model=buildIsland(T),material=lakeMaterials(T,env);
   const mesh=(geometry,mat)=>{
     const obj=new T.Mesh(geometry,mat);
@@ -20,13 +22,22 @@ function makeLake(canvas,T){
   const sky=mesh(new T.PlaneGeometry(2,2),material.sky);
   sky.frustumCulled=false;sky.renderOrder=-10;
   const solid=mesh(model.land,material.land);
+  const manor=mesh(model.manor,material.manor);
+  env.twigs=uniform(model.twigs);
+  const branches=mesh(model.branches,material.foliage);
+  const silhouettes=new T.MeshBasicMaterial({map:model.twigs,alphaTest:.35,side:T.DoubleSide});
+  const casting=new T.Group();casting.add(solid,manor,branches);scene.add(casting);
   const lake=mesh(model.water,material.lake);
   const hands=[];
   for(const [y,z,s] of model.hands){
     for(const minute of [true,false]){
-      const len=minute?.409:.293;
-      const hand=mesh(new T.BoxGeometry(minute?.035:.06,len,.028).translate(0,len*.45,0),new T.MeshBasicMaterial({color:0x251635}));
+      const len=minute?.428:.298;
+      const hand=mesh(new T.BoxGeometry(minute?.03:.045,len,.028).translate(0,len*.45,0),new T.MeshBasicMaterial({color:0x250f21}));
       hand.position.set(0,y,z);
+      const inlay=new T.Mesh(new T.BoxGeometry(.015,len*.88,.01),new T.MeshBasicMaterial({color:0xffcd70}));
+      inlay.position.set(0,len*.47,.018*s);hand.add(inlay);
+      const gem=new T.Mesh(new T.OctahedronGeometry(minute?.019:.032),new T.MeshBasicMaterial({color:0xffd782}));
+      gem.position.set(0,len*.73,.022*s);gem.rotation.z=.785;hand.add(gem);
       hands.push({hand,s,minute});
     }
   }
@@ -46,10 +57,10 @@ function makeLake(canvas,T){
     sun.updateMatrixWorld();
     env.shadeVP.value.multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse);
     const mat=solid.material;
-    solid.material=shadowMat;
+    solid.material=manor.material=shadowMat;branches.material=silhouettes;
     renderer.setRenderTarget(depth);
-    renderer.render(solid,sun);
-    solid.material=mat;lastSun=hour;
+    renderer.render(casting,sun);
+    solid.material=mat;manor.material=material.manor;branches.material=material.foliage;lastSun=hour;
   }
   // Brass wire orrery under the floating island.
   const orbit=new T.Group();scene.add(orbit);
@@ -128,7 +139,8 @@ function makeLake(canvas,T){
   rainGeo.setAttribute('position',new T.Float32BufferAttribute(rainPos,3));
   const rain=new T.Points(rainGeo,new T.ShaderMaterial({uniforms:env,transparent:true,depthWrite:false,
     vertexShader:`
-      uniform float time,snow,focal,storm;
+      uniform float time,snow,focal,storm,still;
+      varying float facet;
       varying float a;
       void main(){
         vec3 p=position;
@@ -136,22 +148,34 @@ function makeLake(canvas,T){
         p.x+=.51*sin(p.y*.56+position.z);
         vec4 mv=viewMatrix*vec4(p,1.);
         gl_Position=projectionMatrix*mv;
-        gl_PointSize=clamp((.42-.31*snow)*focal/-mv.z,2.,48.);
+        facet=fract(sin(dot(position.xz,vec2(28.2,113.4)))*2314.);
+        float diameter=mix(.42-.31*snow,.071+.148*pow(facet,13.),still);
+        gl_PointSize=clamp(diameter*focal/-mv.z,2.,48.);
         a=storm*(1.-smoothstep(8.,11.,p.y))*(.43+snow*.48);
       }`,
     fragmentShader:`
-      uniform float snow;
+      uniform float snow,still;
+      varying float facet;
       varying float a;
       void main(){
         vec2 q=gl_PointCoord-.5;
         q.x=(q.x+.16*q.y*(1.-snow))*mix(8.,1.,snow);
-        gl_FragColor=vec4(.86,.94,1.,a*(1.-smoothstep(.12,.5,length(q))));
+        float streak=1.-smoothstep(.12,.5,length(q));
+        vec2 z=(gl_PointCoord-.5)*vec2(3.35,2.);
+        z.x*=1.-z.y*.47;
+        float rim=1.-smoothstep(.07,.28,abs(length(z)-.72));
+        float glint=1.-smoothstep(.04,.36,length(z-vec2(-.32,-.38)));
+        float dotlight=1.-smoothstep(.22,.94,length(z));
+        vec3 glass=vec3(.12,.49,.8)+vec3(.71,.52,.26)*(glint+rim*.79+dotlight*.48);
+        gl_FragColor=vec4(mix(vec3(.86,.94,1.),glass,still),a*mix(streak,(rim*.49+glint+dotlight)*(.35+.85*facet),still));
       }`}));
   rain.frustumCulled=false;scene.add(rain);
   // A swallowtail flag and a flock of bats share the wind over the roofs.
   const flagShape=new T.PlaneGeometry(1,.326,18,2);
   const flag=mesh(flagShape,new T.MeshBasicMaterial({color:0xdf234c,side:T.DoubleSide}));
-  flag.position.set(.5,8.625,-3.26);
+  flag.position.set(.5,8.08,-3.664);
+  const pole=mesh(new T.CylinderGeometry(.013,.021,.92,8),new T.MeshBasicMaterial({color:0xe8ab63}));
+  pole.position.set(0,7.88,-3.664);
   const vertices=flagShape.attributes.position, rest=vertices.array.slice();
   const wing=new T.Shape();
   wing.moveTo(0,0);wing.lineTo(.16,.115);wing.lineTo(.382,.015);
@@ -186,15 +210,8 @@ function makeLake(canvas,T){
     }
     bats.instanceMatrix.needsUpdate=true;
   }
-  const ray=new T.Raycaster();
-  let tap=0;
-  function ripple(x,y){
-    ray.setFromCamera({x:x/innerWidth*2-1,y:1-y/innerHeight*2},camera);
-    const hit=ray.intersectObjects([lake,solid])[0];
-    if(hit?.object!==lake)return false;
-    env.taps.value[tap++%6].set(hit.point.x,hit.point.z,env.rippleTime.value,2.6);
-    return true;
-  }
+  const ice=iceOnLake(T,scene,camera,env);
+  const play=clockwork(T,scene,camera,model,solid,lake,env,state,material);
   function resize(){
     const w=innerWidth,h=innerHeight;
     const ratio=Math.min(state.low?1:1.8,devicePixelRatio,Math.sqrt((state.low?830000:3400000)/(w*h)));
@@ -209,7 +226,8 @@ function makeLake(canvas,T){
   }
   resize();
   const smooth=T.MathUtils.smoothstep;
-  function draw(){
+  let watch;
+  function draw(stop,canSeek,iceVisit){
     const {hour,time,angle,pitch,distance,target,weather}=state;
     env.moon.value.y=(camera.aspect<.85?.734:.732)+.097*Math.abs(Math.cos(hour*Math.PI/12));
     env.time.value=time;env.rippleTime.value=state.rippleTime;env.hour.value=hour;
@@ -219,12 +237,19 @@ function makeLake(canvas,T){
     env.mist.value=Number(weather==='mist');
     env.snow.value=Number(weather==='snow');
     env.red.value=state.red||0;
+    if(stop){
+      watch??=makeWatch(T,scene,camera,renderer,env);
+      watch.update(stop);
+    }else if(watch?.active){watch.hide();watch.active=false}
+    if(stop)watch.active=true;
+    play.tick();
     breeze(time,env.day.value,env.red.value);
     rain.visible=env.storm.value>0;
     hands.forEach(({hand,s,minute})=>hand.rotation.z=-s*hour*2*Math.PI/(minute?1:12));
     camera.position.set(Math.sin(angle)*Math.cos(pitch),Math.sin(pitch),Math.cos(angle)*Math.cos(pitch));
     camera.position.multiplyScalar(distance).add(target);camera.lookAt(target);
     camera.updateMatrixWorld();
+    ice.update(canSeek,iceVisit);
     if(Math.abs(hour-lastSun)>.045)cast(hour);
     reflected.copy(camera);reflected.position.y*=-1;
     reflected.lookAt(target.x,-target.y,target.z);
@@ -234,7 +259,8 @@ function makeLake(canvas,T){
     renderer.setRenderTarget(reflection);renderer.render(scene,reflected);
     env.mirror.value=0;lake.visible=orbit.visible=fog.visible=true;
     env.focal.value=focal;
-    renderer.setRenderTarget(null);renderer.render(scene,camera);
+    if(stop&&(stop.amount>0||stop.strength>0))watch.render();
+    else{renderer.setRenderTarget(null);renderer.render(scene,camera);}
   }
-  return {state,draw,resize,ripple};
+  return {state,draw,resize,play,ice};
 }

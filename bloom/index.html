@@ -20,7 +20,7 @@
 <option value="butterfly">第五幕 · 幽蝶千重</option>
 <option value="mirror">第六幕 · 万镜迷宫</option>
 </select></b>
-<div><button id="sound" aria-pressed="false" title="开启音效 (M)" aria-label="开启音效"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="wave" d="M16.5 8.5A5 5 0 0 1 16.5 15.5M19.2 6A8.5 8.5 0 0 1 19.2 18"/><path class="mute" d="M16 9L21 15M21 9L16 15"/></svg></button>
+<div><button id="sound" class="on" aria-pressed="true" title="关闭音效 (M)" aria-label="关闭音效"><svg viewBox="0 0 24 24"><path d="M4 9H8L13 5V19L8 15H4Z"/><path class="wave" d="M16.5 8.5A5 5 0 0 1 16.5 15.5M19.2 6A8.5 8.5 0 0 1 19.2 18"/><path class="mute" d="M16 9L21 15M21 9L16 15"/></svg></button>
 <button id="screen" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
 <button id="hide" title="隐藏界面，轻点画面恢复 (H)" aria-label="隐藏界面"><svg viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12ZM3 21L21 3"/><circle cx="12" cy="12" r="3"/></svg></button></div>
 </header>
@@ -72,7 +72,7 @@
   </div>
   <div id="musicStatus" role="status">随乐切幕会记下时间。按「编排」调整、保存或录制。</div>
   <label>音乐<input id="volume" type="range" min="0" max="100" value="65"><span>65%</span></label>
-  <label>音效<input id="effects" type="range" min="0" max="100" value="0"><span>关</span></label>
+  <label>音效<input id="effects" type="range" min="0" max="100" value="65"><span>65%</span></label>
   <label>鼓点偏移<input id="offset" type="range" min="-400" max="400" step="10" value="0"><span>0 ms</span></label>
   <div class="musicRow" id="songOptions" hidden>
     <button id="exitSong">退出随乐</button><button id="clearCues">清空星标</button><button id="returnSong">回到演出</button>
@@ -101,11 +101,11 @@
 <script src="nocturne.js?v=17"></script>
 <script src="score.js?v=17"></script>
 <script src="music.js?v=19"></script>
-<script src="audio.js?v=17"></script>
+<script src="audio.js?v=20"></script>
 <script src="glass.js?v=18"></script>
 <script src="collapse.js?v=19"></script>
 <script src="rift.js?v=17"></script>
 <script src="butterfly.js?v=19"></script>
 <script src="mirror.js?v=19"></script>
-<script src="bloom.js?v=19"></script>
+<script src="bloom.js?v=20"></script>
 </body></html>

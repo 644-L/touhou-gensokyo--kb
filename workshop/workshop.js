@@ -678,6 +678,8 @@ $('turn').onclick=()=>{reverse=!reverse;annotate()};$('wipe').onclick=()=>{clean
 $('blue').onclick=()=>{hasWater=!hasWater;note(554);annotate()};$('red').onclick=()=>{hasFire=!hasFire;note(329);annotate()};
 $('source').onchange=annotate;
 function openPage(on){
+ if(on)$('mistcase').append($('sound'));
+ else $('top').insertBefore($('sound'),$('opts'));
  cancelAction(false);album=on;document.body.classList.toggle('reading',on);contacts.clear();annotate()
 }
 $('story').onclick=()=>openPage(true);$('return').onclick=()=>openPage(false);
@@ -854,8 +856,28 @@ const icons={
 };
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[k]+'"/></svg>';
 const pressed=(id,on)=>$(id).setAttribute('aria-pressed',on?'true':'false');
-let audio=false,ac=null,tipUntil=0,active=null,contacts=new Map(),pinch=0,stack=[],slot=0;
-function note(freq){if(!audio)return;let a=ac.createGain(),o=ac.createOscillator(),t=ac.currentTime;o.frequency.value=freq;a.gain.value=.044;a.gain.exponentialRampToValueAtTime(.0001,t+1.28);o.connect(a).connect(ac.destination);o.start();o.stop(t+1.3)}
+let audio=true,ac=null,master=null,tipUntil=0,active=null,contacts=new Map(),pinch=0,stack=[],slot=0;
+function wakeAudio(){
+ if(!audio||document.hidden)return;
+ if(!ac){
+  try{
+   const Audio=window.AudioContext||window.webkitAudioContext;
+   ac=new Audio();
+   master=ac.createGain();master.connect(ac.destination);
+  }catch{
+   audio=false;
+   $('sound').hidden=true;
+   return;
+  }
+ }
+ if(ac.state!=='running')ac.resume().catch(()=>{});
+}
+function note(freq){
+ if(!audio||!master||document.hidden)return;
+ const a=ac.createGain(),o=ac.createOscillator(),t=ac.currentTime;
+ o.frequency.value=freq;a.gain.value=.044;a.gain.exponentialRampToValueAtTime(.0001,t+1.28);
+ o.connect(a).connect(master);o.start();o.stop(t+1.3)
+}
 function msg(s){tipUntil=performance.now()+2600;$('info').textContent=s}
 function hint(){tipUntil=0;$('info').textContent=paused?'已暂停 · 可转动视角或点单步推进':(mode===0?(multi?'混合笔 '+inkSet.map(i=>names[i]).join(''):'轻点注入'+names[pen])+' · 长按绘流 · 拖动旋转':'轻点'+toolData[mode][1]+' · 长按施力 · 拖动旋转')}
 function statusLine(){
@@ -891,6 +913,7 @@ function refresh(){
  for(let [id,i] of [['left',A],['right',B]]){$(id).style.setProperty('--tone',tones[i]);$(id).textContent=names[i]}
  $('law').selectedIndex=rules[A*7+B];
  $('pause').innerHTML=icon(paused?'play':'pause');$('pause').title=paused?'继续':'暂停';$('pause').setAttribute('aria-label',$('pause').title);
+ soundButton.title=audio?'关闭音效':'开启音效';
  pressed('pause',paused);pressed('feed',feed);pressed('orbit',orbit);pressed('sound',audio);pressed('trails',longTrails);pressed('eco',low);
  $('feed').title=feed?'停止持续发射':'开始持续发射';$('feed').setAttribute('aria-label',$('feed').title);
  $('single').disabled=!paused;$('feed').disabled=preset===3;
@@ -913,7 +936,24 @@ button('top','single','单步推进',()=>{if(paused)advance()});
 button('top','feed','持续发射',()=>{feed=!feed;refresh();msg(feed?'已恢复发射':'已停流 · 现有粒子继续运动')});
 button('top','orbit','自动巡游',()=>{orbit=!orbit;refresh()});
 button('top','home','镜头复位',home);
-button('top','sound','音效',()=>{if(!ac)ac=new AudioContext();audio=!audio;if(audio){ac.resume();note(523)}else ac.suspend();refresh()});
+const soundButton=button('top','sound','音效',()=>{
+ audio=!audio;
+ if(audio)wakeAudio();
+ if(master)master.gain.value=audio?1:0;
+ if(audio)note(523);
+ refresh()
+});
+// Start on the first gesture, including a tap directly on a ring in the photo.
+for(const event of ['pointerdown','pointerup','keydown','click']){
+ document.addEventListener(event,e=>{
+  if(!soundButton.contains(e.target))wakeAudio()
+ },true)
+}
+document.addEventListener('visibilitychange',()=>{
+ if(!ac)return;
+ if(document.hidden)ac.suspend().catch(()=>{});
+ else wakeAudio()
+});
 button('top','opts','调节和配方',()=>$('options').showModal());
 button('top','screen','全屏',async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{msg('当前窗口不支持全屏')}});
 function toggleHide(){hidden=!hidden;document.body.classList.toggle('hidden',hidden)}

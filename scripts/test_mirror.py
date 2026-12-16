@@ -72,11 +72,12 @@ def check(page, url):
     page.click("#reset")
     page.wait_for_timeout(400)
     assert page.is_disabled("#undo")
+    # Offline links load a new document. Wait for its scripts before reading stage state.
     page.click("#prev")
-    page.wait_for_function("butterfly && !mirror")
+    page.wait_for_function("typeof butterfly !== 'undefined' && butterfly && !mirror")
     assert page.is_hidden("#studio")
     page.click("#next")
-    page.wait_for_function("mirror && !dirty")
+    page.wait_for_function("typeof mirror !== 'undefined' && mirror && !dirty")
     assert page.is_visible("#studio")
     assert not errors, errors
 

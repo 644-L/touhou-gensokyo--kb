@@ -558,6 +558,10 @@ function scene(event){
   // clients that strip fragments and gives each act its own cache key.
   const act=location.hash.slice(1) || new URLSearchParams(location.search).get('scene');
   setStage(act);
+  if(!event && typeof BloomAudio!=='undefined'){
+    BloomAudio.setVolume(Number($('#effects').defaultValue)/100);
+    setSound(true);
+  }
   if(event && !reduced && from!==currentAct)
     entrance={from,to:currentAct,start:performance.now()};
   if(new URLSearchParams(location.search).get('music')==='1')music.open();
@@ -685,14 +689,20 @@ $('#palette').onclick=()=>{
   applyPalette(paletteIdx+1);
   if(typeof BloomAudio!=='undefined') BloomAudio.chime(587.33 + paletteIdx * 110, 1.0, 0.1, 'sine');
 };
-function toggleSound(){
-  if(typeof BloomAudio==='undefined')return;
-  const on=BloomAudio.setEnabled(!BloomAudio.enabled);
+function setSound(enabled){
+  const on=BloomAudio.setEnabled(enabled);
   const btn=$('#sound');
   btn.setAttribute('aria-pressed',String(on));
   btn.title=on?'关闭音效 (M)':'开启音效 (M)';
   btn.ariaLabel=on?'关闭音效':'开启音效';
   btn.classList.toggle('on',on);
+  if(enabled && !on){
+    btn.hidden=true;
+    $('#effects').disabled=true;
+  }
+}
+function toggleSound(){
+  if(typeof BloomAudio!=='undefined')setSound(!BloomAudio.enabled);
 }
 $('#sound').onclick=toggleSound;
 applyPalette(paletteIdx);
@@ -728,7 +738,6 @@ canvas.onpointerdown=e=>{
   if(music.recording)return;
   if(entrance){entrance=null;dirty=true}
   if(mirror && e.button!==0)return;
-  if(typeof BloomAudio!=='undefined') BloomAudio.unlock();
   canvas.setPointerCapture(e.pointerId);
   fingers.set(e.pointerId,e);
   travel=fingers.size>1?10:0;

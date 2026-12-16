@@ -172,7 +172,7 @@ const BloomAudio = (() => {
     enabled = Boolean(on);
     if (enabled) {
       if (!ensure()) { enabled = false; return false; }
-      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      unlock();
       const now = ctx.currentTime;
       master.gain.cancelScheduledValues(now);
       master.gain.setTargetAtTime(0.75 * volume, now, 0.12);
@@ -182,15 +182,14 @@ const BloomAudio = (() => {
     } else if (ctx) {
       const now = ctx.currentTime;
       master.gain.cancelScheduledValues(now);
-      master.gain.setTargetAtTime(0.0001, now, 0.1);
+      master.gain.setTargetAtTime(0, now, 0.03);
       stopAmbient();
     }
-    try { localStorage.setItem('bloom_sound', enabled ? '1' : '0'); } catch {}
     return enabled;
   }
 
   function unlock() {
-    if (enabled && ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+    if (enabled && ctx && !document.hidden && ctx.state !== 'running') ctx.resume().catch(() => {});
   }
 
   function setAct(act) {
@@ -350,10 +349,17 @@ const BloomAudio = (() => {
     }
   }
 
+  // Retry inside a gesture if the browser suspended the initial audio context.
+  for (const event of ['pointerdown', 'pointerup', 'keydown', 'click']) {
+    document.addEventListener(event, e => {
+      if (e.target.closest?.('#sound') || e.key?.toLowerCase() === 'm') return;
+      unlock();
+    }, true);
+  }
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !enabled) return;
     if (document.hidden) ctx.suspend().catch(() => {});
-    else ctx.resume().catch(() => {});
+    else unlock();
   });
 
   return {

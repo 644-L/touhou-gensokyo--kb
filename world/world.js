@@ -13,8 +13,9 @@ function ambience(){
   const playing=()=>enabled&&ctx?.state==='running'&&!document.hidden;
   function status(){
     const on=playing();
-    button.setAttribute('aria-pressed',String(on));
-    button.title=!enabled?'开启声音':on?'关闭声音':'轻点画面或按键开启声音';
+    // A suspended context can be waiting for a gesture while sound is enabled.
+    button.setAttribute('aria-pressed',String(enabled));
+    button.title=enabled?'关闭声音':'开启声音';
     if(on&&!started){
       started=true;
       master.gain.setTargetAtTime(1,ctx.currentTime,.16);
@@ -27,9 +28,10 @@ function ambience(){
     else ctx.resume().then(status,status);
   }
   function start(name){
-    if(!window.AudioContext){button.hidden=true;return;}
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio){button.hidden=true;return;}
     try{
-      ctx=new AudioContext();
+      ctx=new Audio();
       master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
       const audio=ctx.createBuffer(1,ctx.sampleRate*5,ctx.sampleRate);
       const data=audio.getChannelData(0);
@@ -60,7 +62,7 @@ function ambience(){
   }
   function toggle(){
     if(!ctx)return false;
-    enabled=!playing();
+    enabled=!enabled;
     if(enabled){
       started=false;wake();
     }else{

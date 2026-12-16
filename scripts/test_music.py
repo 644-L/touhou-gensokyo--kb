@@ -26,6 +26,8 @@ def check(page, url):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(url)
     page.wait_for_selector("#demo")
+    assert page.evaluate("BloomAudio.enabled && +document.querySelector('#effects').value > 0")
+    assert int(page.locator("#volume").input_value()) > 0
     page.on("request", lambda request: requests.append(request.url))
     page.click("#demo")
     page.wait_for_function("music.active && playing && +track.value > .1")

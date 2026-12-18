@@ -142,18 +142,18 @@ window.CardsAudio = (() => {
       const c = ensure();
       if (!c) return;
       if (style === 'marimba') {
-        playMarimba(c, 1.0, 0.9);
-        setTimeout(() => { if (ctx) playMarimba(ctx, 1.25, 0.72); }, 65);
+        playMarimba(c, 1.0, 0.48);
+        setTimeout(() => { if (ctx) playMarimba(ctx, 1.25, 0.38); }, 65);
         return;
       }
       if (style === 'bubble') {
-        playBubble(c, 1.05, 0.9);
+        playBubble(c, 1.05, 0.48);
         return;
       }
-      noiseBurst(c, 0.19, 1350, 1.2, 0.28);
-      tone(c, 587.33, 0.48, 'triangle', 0.2, 0.01);
-      tone(c, 880.0, 0.62, 'sine', 0.16, 0.065);
-      tone(c, 1174.66, 0.7, 'sine', 0.1, 0.12);
+      noiseBurst(c, 0.16, 1350, 1.5, 0.13);
+      tone(c, 587.33, 0.42, 'sine', 0.095, 0.015);
+      tone(c, 880.0, 0.52, 'sine', 0.075, 0.07);
+      tone(c, 1174.66, 0.58, 'sine', 0.048, 0.13);
     },
     flip() {
       const c = ensure();

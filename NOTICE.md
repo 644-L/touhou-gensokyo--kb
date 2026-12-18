@@ -11,11 +11,12 @@
 
 - **[夜樱漫游](fusheng/README.md)** 改编自《幻想乡浮生》的面板。场景、人物、宅邸及地图插图借助 AI 生成。体验故事、经历、关系数值和建筑格局均属同人演示。角色与原作相关权利归相应权利人，展示不构成对第三方素材的再授权。
 
-- **[人物图鉴](people/README.md)** 汇集[逐页来源](characters/SOURCES.md)和[考据补录](characters/人物与符卡考据补录.json)。浮生人物立绘由 AI 辅助生成，供同人展示。角色外观、服饰与星域分组可能与原作不同。原作及第三方内容的权利仍归各自权利人。
+- **[人物图鉴 · 百鬼绘卷](cards/index.html)**（底层数据与立绘维护说明见 [people/README.md](people/README.md)）汇集[逐页来源](characters/SOURCES.md)和[考据补录](characters/人物与符卡考据补录.json)。浮生人物立绘由 AI 辅助生成，供同人展示。角色外观、服饰、卡牌装帧、立体陈列、星域主题色与今日缘分均为同人展示，可能与原作不同。互动音效与内置三首背景乐由浏览器实时合成，不含外部录音；用户导入的本机音频仅留在本机浏览器播放。收藏与偏好保存在浏览器本地，不设付费或稀有度。原作及第三方内容的权利仍归各自权利人。
 
 - **[掌中世界](world/index.html)** 的建筑、地貌、昼夜与红雾特效采用程序化同人设计，场景比例和方位不作原作地理依据。声音由浏览器合成，预览图为实机截图。[Three.js 0.160.1](https://www.npmjs.com/package/three/v/0.160.1) 随页提供，版权归 three.js authors，适用独立的 [MIT 许可](world/three-LICENSE.txt)。
 
 - **[帕秋莉的魔法工坊](workshop/index.html)** 的七曜粒子、连锁配方、残页故事与实验影像均为同人设计，不能用作原作设定依据。符卡题名和关卡记录见 [THBWiki《东方红魔乡》四面](https://thbwiki.cc/东方红魔乡/Stage_4) 与 [《东方文花帖》Level 5](https://thbwiki.cc/东方文花帖/Level_5)。预览为实机截图，声音由浏览器合成。工坊复用掌中世界的 [Three.js 与 MIT 许可](world/three-LICENSE.txt)。配方和发现记录保存在浏览器本地。
+
 
 ## 引用示例
 

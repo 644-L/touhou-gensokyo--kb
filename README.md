@@ -18,7 +18,7 @@
 
 [![点图进入雾之湖，转动小岛，拨动昼夜](world/preview.webp)](https://644-l.github.io/touhou-gensokyo--kb/world/)
 
-在[掌中世界](https://644-l.github.io/touhou-gensokyo--kb/world/)转动湖岛，找找栈桥边的浮冰。再去[七曜工坊](https://644-l.github.io/touhou-gensokyo--kb/workshop/)试试水与火能合成什么，或打开[弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)看一场彼岸花开。
+在[掌中世界](https://644-l.github.io/touhou-gensokyo--kb/world/)转动湖岛，找找栈桥边的浮冰。再去[七曜工坊](https://644-l.github.io/touhou-gensokyo--kb/workshop/)试试水与火能合成什么，在[人物图鉴 · 百鬼绘卷](https://644-l.github.io/touhou-gensokyo--kb/cards/)把玩 165 张立体烫金绘卷牌并抽今日旅伴签，或打开[弹幕万华镜](https://644-l.github.io/touhou-gensokyo--kb/bloom/)看一场彼岸花开。
 
 想自己选条路走？翻开[行旅手册](https://644-l.github.io/touhou-gensokyo--kb/locations/network/)，在[山水绘卷](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/gallery.html)上认认路，或到独立同人展品[夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)看一眼人间之里。
 
@@ -26,7 +26,7 @@
 
 ## 查一个名字，追到原作
 
-从[人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)挑一个人，或打开[博丽灵梦的档案](characters/人物/博丽灵梦.json)，在「人际关系」下找「依据」，再沿[来源表](characters/SOURCES.md)查回原文。
+从[人物图鉴（百鬼绘卷）](https://644-l.github.io/touhou-gensokyo--kb/cards/)挑一个人，翻到背面查完整符卡与原作出处，或直接打开[博丽灵梦的档案](characters/人物/博丽灵梦.json)，在「人际关系」下找「依据」，再沿[来源表](characters/SOURCES.md)查回原文。
 
 [人物](characters/README.md) · [地点](locations/README.md) · [势力](factions/README.md) · [异变](incidents/incidents.md) · [术语](glossary/glossary.md) · [岁时](calendar/README.md) · [魔界](makai/README.md) · [能力出处](characters/能力出处.json)
 

@@ -82,13 +82,15 @@ for asset in ("index.html", "world.css", "world.js", "scene.js", "island.js", "l
 (target / "workshop").mkdir()
 for asset in ("index.html", "workshop.css", "workshop.js", "preview.webp"):
     shutil.copyfile(root / "workshop" / asset, target / "workshop" / asset)
+(target / "cards").mkdir()
+for asset in ("index.html", "cards.css", "audio.js", "bgm.js", "cards.js", "preview.webp"):
+    shutil.copyfile(root / "cards" / asset, target / "cards" / asset)
 (target / "bloom").mkdir()
 for asset in ("index.html", "bloom.css", "audio.js", "nocturne.js", "score.js", "arrange.js", "passage.js", "record.js", "music.js", "bloom.js", "rift.js", "collapse.js", "glass.js", "butterfly.js", "mirror.js", "preview.png"):
     shutil.copyfile(root / "bloom" / asset, target / "bloom" / asset)
 people = target / "people"
 people.mkdir()
-for asset in ("index.html", "gallery.css", "gallery.js"):
-    shutil.copyfile(root / "people" / asset, people / asset)
+shutil.copyfile(root / "people" / "index.html", people / "index.html")
 for folder in ("art", "thumb"):
     (people / folder).mkdir()
     for image in (root / "people" / folder).glob("p[0-9][0-9][0-9].webp"):

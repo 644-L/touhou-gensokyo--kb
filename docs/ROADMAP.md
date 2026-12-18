@@ -16,7 +16,7 @@
 
 ## 第二期 · 人物图鉴
 
-- [x] [翻阅图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/) 支持姓名、别名、能力、符卡、作品与种族检索。组合、旧作和考据补录独立展示。
+- [x] [翻阅图鉴（百鬼绘卷）](https://644-l.github.io/touhou-gensokyo--kb/cards/) 支持姓名、别名、能力、符卡、作品与种族检索。组合、旧作和考据补录独立展示，旧 `people/` 入口自动跳转兼容。
 - [x] 浮生立绘随人物展示，人物关系与星图互联，已收录的地点可直达行旅手册。详见[使用和维护说明](../people/README.md)。
 
 ## 第三期 · 可以走进去的幻想乡
@@ -54,7 +54,7 @@
 > 离开博丽神社时，夕阳刚落到鸟居背后。赶到雾之湖，水面还留着一线橙红。沿栈桥走到尽头，红魔馆的窗子一扇接一扇亮了起来。
 
 - [x] **[第一次寻访 · 湖上的浮冰](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=ice)**　12:00 至 12:59，任意天气。栈桥边有一块冰逆着落叶漂，轻点它或上方的雪花，看六瓣冰纹沿水面生长。点「回到湖畔」还原视角和时刻。拖动、点水和双指缩放仍可用。
-- [x] **从一张卡逛遍万象录**　浮冰人物卡复用 [人物图鉴](../people/index.html#琪露诺)的立绘与资料。缺图时保留文字。卡片可打开档案、在[众生星官图](../constellation/index.html?char=琪露诺)定位，或从[雾之湖出发](../locations/network/index.html?from=L01)。湖畔见闻标为同人演绎。
+- [x] **从一张卡逛遍万象录**　浮冰人物卡复用 [人物图鉴](../cards/index.html#琪露诺)的立绘与资料。缺图时保留文字。卡片可打开档案、在[众生星官图](../constellation/index.html?char=琪露诺)定位，或从[雾之湖出发](../locations/network/index.html?from=L01)。湖畔见闻标为同人演绎。
 - [x] **[雨夜寻访 · 借来的一秒](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=watch)**　细雨中，19:00 至次日 04:59 拨动墙上的钟并松手。听见怀表声后，可绕着凝住的雨珠看湖岛，点落款翻开十六夜咲夜的档案。点怀表恢复时间。两条寻访都可从左上角「寻访提示」进入。
 - [ ] **看天色找人**　让光影、声音和物件提示何时值得靠近。每次演出约一两秒，开启减少动态效果时可直接看卡。以下是两景的候选彩蛋。
 
@@ -89,9 +89,9 @@
 
 ### 06 🎴 百鬼绘卷
 
-- [ ] **第一张卡**　复用人物图鉴已公开的立绘。倾斜卡面看纸纹、浮雕金边与镭射反光，抽出看大图，翻背面查看资料和人物关系。
-- [ ] **立体陈列**　按作品、势力或种族重新排成扇面、螺旋、星环与阵列，给不同卡面配专属粒子。
-- [ ] **今日缘分**　每日抽一位旅伴，展示代表色、能力、相关地点和人物。收藏留在本机，不设付费或稀有度。
+- [x] **[第一张卡](https://644-l.github.io/touhou-gensokyo--kb/cards/)**　复用人物图鉴已公开的立绘。倾斜卡面看纸纹、浮雕金边与镭射反光，抽出看大图，翻背面查看资料和人物关系。
+- [x] **[立体陈列](https://644-l.github.io/touhou-gensokyo--kb/cards/index.html?layout=helix)**　按作品、星域或种族重新排成扇面、螺旋、星环与阵列，给不同卡面配专属粒子。
+- [x] **[今日缘分](https://644-l.github.io/touhou-gensokyo--kb/cards/index.html?fortune=1)**　每日抽一位旅伴，展示代表色、能力、相关地点和人物。收藏留在本机，不设付费或稀有度。
 
 ### 07 🎐 四季音景
 
@@ -104,7 +104,7 @@
 ### 08 🔮 帕秋莉的魔法工坊
 
 - [x] **[七曜连锁](https://644-l.github.io/touhou-gensokyo--kb/workshop/)**　在三维粒子场中试验七种元素的 21 对组合。用混合笔注入原料，改变相遇规则，追踪 32 种产物和 93 条同人配方。支持暂停、单步、撤销与在浏览器中保存配方。
-- [x] **[第一桌 · 残页之谜](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)**　从[帕秋莉的档案](https://644-l.github.io/touhou-gensokyo--kb/people/index.html#帕秋莉·诺蕾姬)进入。点亮水火两环，逐帧看落雨，翻面查题名，切换两本书并拍下自己的实验。详见[玩法手记](character-play/001-patchouli.md)。
+- [x] **[第一桌 · 残页之谜](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)**　从[帕秋莉的档案](https://644-l.github.io/touhou-gensokyo--kb/cards/index.html#帕秋莉·诺蕾姬)进入。点亮水火两环，逐帧看落雨，翻面查题名，切换两本书并拍下自己的实验。详见[玩法手记](character-play/001-patchouli.md)。
 
 - [ ] **扩展 · 点亮魔法阵**　把火与水拖入悬浮法阵。内外环各自旋转，符文逐个点亮，火星与折射水珠在中央相遇。取走元素可观察效果如何消退。
 - [ ] **七曜组合的扩展表现**　尝试用粒子呈现木的藤蔓、金的几何碎片、土的晶体、日的耀斑和月的星屑。

@@ -95,8 +95,8 @@
 | **🔮 魔法工坊** | [七曜连锁](https://644-l.github.io/touhou-gensokyo--kb/workshop/) | `workshop/index.html` | 七曜碰撞生成 32 种新粒子，沿 93 条配方探索四阶连锁，也能翻阅[残页之谜](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)。 |
 | **🌏 掌中世界** | [雾之湖入夜](https://644-l.github.io/touhou-gensokyo--kb/world/) | `world/index.html` | 转动湖岛，拨动昼夜，在栈桥旁寻找浮冰，让钟楼前的雨珠停在半空。 |
 | **✨ 弹幕万华镜** | [进入演武场](https://644-l.github.io/touhou-gensokyo--kb/bloom/) | `bloom/index.html` | 六幕光影：花开、星流隧道、黑洞引力透镜、碎裂星钟、幽蝶化樱、万镜绘光，全支持拖拽与时间轴倒放。 |
+| **🎴 人物图鉴 · 百鬼绘卷** | [翻阅图鉴](https://644-l.github.io/touhou-gensokyo--kb/cards/) | `cards/index.html` | 215 份人物与组合档案 + 165 卷立体烫金绘卷牌：扇面/螺旋/星环/阵列、按能力/符卡/作品/种族叠加检索、3D 翻背面查完整出处、今日缘分与本机印藏。 |
 | **🌌 众生星官图** | [打开星图](https://644-l.github.io/touhou-gensokyo--kb/constellation/) | `constellation/index.html` | 179 颗人物星、三界立体星盘/星云、三套画风、关系最短路径寻路、33 场异变点亮。 |
-| **🎴 人物图鉴** | [翻阅图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/) | `people/index.html` | 200 份人物与组合档案 + 165 张立绘，按能力/符卡/作品/种族叠加检索，直通星图与行旅。 |
 | **🗺️ 行旅手册** | [规划旅程](https://644-l.github.io/touhou-gensokyo--kb/locations/network/) | `locations/network/index.html` | 141 个标记地点可达性推演，自由开关飞行、天气敏感与跨界通行，比较去程与返程。 |
 | **🖼️ 地域绘卷** | [逛绘卷画册](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/gallery.html) | `locations/atlas/gallery.html` | 34 卷幻想乡山水与地域画卷，另含独立的 [魔界七卷](https://644-l.github.io/touhou-gensokyo--kb/locations/atlas/makai.html) 专题分册。 |
 | **🌸 夜樱漫游** | [翻开手记](https://644-l.github.io/touhou-gensokyo--kb/fusheng/) | `fusheng/index.html` | 独立虚构的四季同人手记体验馆，含家宅布局试摆与旅图；可下载单文件 [night.html](https://644-l.github.io/touhou-gensokyo--kb/fusheng/night.html)。 |
@@ -190,7 +190,7 @@
 
 ### 第四站 · 人物图鉴与夜樱漫游
 
-- **🎴 [人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/)**（[打开咲夜的档案](https://644-l.github.io/touhou-gensokyo--kb/people/#十六夜咲夜) · [图鉴说明](people/README.md)）：搜「梦想封印」查使用者，或搜「灵梦」对照旧作与新作。点立绘可放大，展开人物关系可沿出处查证，底部直达星图与行旅手册。
+- **🎴 [人物图鉴 · 百鬼绘卷](https://644-l.github.io/touhou-gensokyo--kb/cards/)**（[打开咲夜的档案](https://644-l.github.io/touhou-gensokyo--kb/cards/index.html#十六夜咲夜) · [今日缘分](https://644-l.github.io/touhou-gensokyo--kb/cards/index.html?fortune=1) · [图鉴说明](people/README.md)）：在扇面、螺旋、星环与阵列间拨牌，按 `/` 搜「梦想封印」查使用者，或取消「仅绘卷立绘」查看全部 215 份条目。点卡面抽出、翻背面可展开全部符卡、登场记录与关系依据，底部直达星图、行旅手册与原档出处。
 - **🌸 [浮生 · 夜樱漫游](https://644-l.github.io/touhou-gensokyo--kb/fusheng/)**（[单文件 HTML](https://644-l.github.io/touhou-gensokyo--kb/fusheng/night.html) · [体验指南](fusheng/README.md)）：扮演行脚绘师千景，从铃奈庵借来一本空白游记，翻过四季寻找四张失落散页。可点选旅图地名、试摆五期家宅布局，全部采用独立虚构示例。
 
 ---

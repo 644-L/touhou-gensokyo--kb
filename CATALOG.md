@@ -14,7 +14,7 @@
 | [`constellation/`](constellation/README.md) | 【离线可视化】幻想乡众生星官图（三套画风、星盘/星云双形态、异变星象、羁绊寻路与行旅联动） | [`constellation/index.html`](constellation/index.html)、[`constellation/constellation.json`](constellation/constellation.json)、[`constellation/build.py`](constellation/build.py) |
 | [`workshop/`](workshop/index.html) | 帕秋莉的魔法工坊 · 七曜连锁 | [粒子沙盒](https://644-l.github.io/touhou-gensokyo--kb/workshop/)、[残页之谜](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)、[玩法手记](docs/character-play/001-patchouli.md) |
 | [`world/`](world/index.html) | 掌中世界 · 雾之湖入夜 | [湖岛全景](https://644-l.github.io/touhou-gensokyo--kb/world/)、[正午浮冰](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=ice)、[雨夜钟楼](https://644-l.github.io/touhou-gensokyo--kb/world/index.html?visit=watch) |
-| [人物图鉴](people/README.md) | 查阅档案与出处 | [图鉴](people/index.html) |
+| [人物图鉴 · 百鬼绘卷](cards/index.html) | 215 份人物与组合档案 + 165 卷立体绘卷牌（底层数据与立绘见 [`people/`](people/README.md)） | [翻阅图鉴](cards/index.html) |
 | [绘卷与行旅](locations/atlas/README.md) | 画面补景与路线均含同人设计 | [画册](locations/atlas/gallery.html) · [行旅](locations/network/index.html) |
 | [弹幕万华镜](bloom/index.html) | 交互演出 | [观赏](bloom/index.html) |
 | [夜樱漫游](fusheng/README.md) | 浮生独立同人展品 | [试玩](fusheng/index.html) |

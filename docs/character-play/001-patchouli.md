@@ -2,7 +2,7 @@
 
 [回到寻访目录](README.md) · [人物档案](../../characters/人物/帕秋莉·诺蕾姬.json) · [建设规划](../ROADMAP.md)
 
-**进度**　[七曜连锁](https://644-l.github.io/touhou-gensokyo--kb/workshop/)与[第一桌的水火照片实验](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)已开放。可从[帕秋莉的人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/people/index.html#帕秋莉·诺蕾姬)进入。日水变体、第二桌、第三桌和摄影旅行联动仍为提案。下文中的残页、操作和实验现象都是同人设计。
+**进度**　[七曜连锁](https://644-l.github.io/touhou-gensokyo--kb/workshop/)与[第一桌的水火照片实验](https://644-l.github.io/touhou-gensokyo--kb/workshop/index.html?photo=1)已开放。可从[帕秋莉的人物图鉴](https://644-l.github.io/touhou-gensokyo--kb/cards/index.html#帕秋莉·诺蕾姬)进入。日水变体、第二桌、第三桌和摄影旅行联动仍为提案。下文中的残页、操作和实验现象都是同人设计。
 
 > 图书馆里夹着一张受潮的照片。窗外在下雨，每一滴雨的下方却都亮着一点火。背面只剩一个模糊的「四」字。你会去翻第四面的记录，还是第四张照片？
 

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09070d">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23120c18'/%3E%3Crect x='4' y='3' width='24' height='26' rx='3' fill='none' stroke='%23e4bf76' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23c93b3b'/%3E%3C/svg%3E">
+<title>人物图鉴 · 百鬼绘卷 | 幻想乡万象录</title>
+<link rel="stylesheet" href="cards.css?v=2">
+</head>
+<body>
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<header id="topbar">
+  <div class="brand-group">
+    <a class="back-link" href="../index.html" title="返回万象录首页">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      <span>万象录</span>
+    </a>
+    <div class="hall-title">
+      <h1>人物图鉴</h1>
+      <span class="seal-chip" aria-hidden="true">百鬼绘卷</span>
+    </div>
+  </div>
+
+  <nav class="layout-switch" id="layoutSwitch" aria-label="立体陈列阵型">
+    <button type="button" data-layout="fan" aria-pressed="true" title="扇面展开 (1)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 3 10a13 13 0 0 1 18 0Z"/><path d="M12 20V6m0 14L7 8m5 12 5-12"/></svg>
+      <span>扇面</span>
+    </button>
+    <button type="button" data-layout="helix" aria-pressed="false" title="螺旋星塔 (2)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4c6 2 12 4 12 6s-12 4-12 6 6 3 12 4"/><path d="M18 4c-6 2-12 4-12 6s12 4 12 6-6 3-12 4" opacity=".55"/></svg>
+      <span>螺旋</span>
+    </button>
+    <button type="button" data-layout="ring" aria-pressed="false" title="立体星环 (3)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4.5"/><ellipse cx="12" cy="12" rx="9" ry="4.5" transform="rotate(60 12 12)" opacity=".55"/></svg>
+      <span>星环</span>
+    </button>
+    <button type="button" data-layout="grid" aria-pressed="false" title="博物阵列 (4)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>阵列</span>
+    </button>
+  </nav>
+
+  <div class="tool-group">
+    <button type="button" id="fortuneBtn" class="fortune-btn" title="抽取今日旅伴签 (D)">
+      <span class="seal-dot" aria-hidden="true">缘</span>
+      <span>今日缘分</span>
+    </button>
+    <button type="button" id="savedBtn" class="icon-pill" aria-pressed="false" title="查看本机收藏的绘卷">
+      <span>藏卷</span>
+      <strong id="savedCount">0</strong>
+    </button>
+    <button type="button" id="soundBtn" class="icon-btn" aria-pressed="true" title="开关音效 (M)" aria-label="开关音效">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+    </button>
+    <div class="prefs-wrap" id="prefsWrap">
+      <button type="button" id="prefsBtn" class="icon-btn" aria-expanded="false" aria-controls="prefsMenu" title="手感与音效设置" aria-label="手感与音效设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 .92-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51.92H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+      </button>
+      <div class="prefs-menu" id="prefsMenu" hidden>
+        <div class="prefs-title">手感与演出</div>
+        <div class="prefs-sect">
+          <div class="prefs-lbl">抽出演出</div>
+          <div class="prefs-opts" id="openAnimOpts">
+            <button type="button" data-open="flyin" aria-pressed="false">立体飞入</button>
+            <button type="button" data-open="flip3d" aria-pressed="true">翻转展开</button>
+            <button type="button" data-open="quick" aria-pressed="false">轻柔淡入</button>
+          </div>
+        </div>
+        <div class="prefs-sect">
+          <div class="prefs-lbl">抽出与翻面时长 <span id="durVal">1400ms</span></div>
+          <input type="range" id="durRange" min="450" max="1800" step="50" value="1400">
+        </div>
+        <div class="prefs-sect">
+          <div class="prefs-lbl">阵列悬停</div>
+          <div class="prefs-opts" id="hoverAnimOpts">
+            <button type="button" data-hover="calm" aria-pressed="false">克制典雅</button>
+            <button type="button" data-hover="lively" aria-pressed="true">活泼浮跃</button>
+          </div>
+        </div>
+        <div class="prefs-sect">
+          <div class="prefs-lbl">音效音色 · 音量 <span id="volVal">80%</span></div>
+          <div class="prefs-opts" id="sndStyleOpts">
+            <button type="button" data-snd="paper" aria-pressed="true">和纸古筝</button>
+            <button type="button" data-snd="marimba" aria-pressed="false">清脆木琴</button>
+            <button type="button" data-snd="bubble" aria-pressed="false">灵动气泡</button>
+            <button type="button" data-snd="off" aria-pressed="false">静音</button>
+          </div>
+          <input type="range" id="volRange" min="0" max="100" step="2" value="80">
+        </div>
+        <div class="prefs-title prefs-divider">背景音乐</div>
+        <div class="prefs-sect">
+          <div class="prefs-opts" id="bgmModeOpts">
+            <button type="button" data-bmode="loop" aria-pressed="true">单曲循环</button>
+            <button type="button" data-bmode="seq" aria-pressed="false">顺序</button>
+            <button type="button" data-bmode="shuffle" aria-pressed="false">随机</button>
+          </div>
+          <div class="bgm-controls">
+            <button type="button" id="bgmToggleBtn" class="bgm-play-btn">▶ 播放</button>
+            <label class="bgm-upload-btn" title="支持多选本机 MP3/WAV/OGG/FLAC，仅在本机播放不上传">
+              <span>＋ 导入本机曲目</span>
+              <input type="file" id="bgmFileInput" accept="audio/*" multiple hidden>
+            </label>
+          </div>
+          <div id="bgmTrackList" class="bgm-list"></div>
+          <div class="prefs-lbl">音乐音量 <span id="bgmVolVal">42%</span></div>
+          <input type="range" id="bgmVolRange" min="0" max="100" step="2" value="42">
+          <p class="bgm-note">内置 3 首为浏览器实时合成原创曲；本机曲目仅留在本机播放。</p>
+        </div>
+      </div>
+    </div>
+    <button type="button" id="hideBtn" class="icon-btn" aria-pressed="false" title="隐藏界面 (H)" aria-label="隐藏界面">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+    </button>
+  </div>
+</header>
+
+<section id="filterBar" aria-label="绘卷筛选">
+  <label class="search-box">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input type="search" id="searchInput" placeholder="搜姓名、能力或符卡 ( / )" autocomplete="off">
+  </label>
+  <select id="kindFilter" aria-label="按档案分类筛选">
+    <option value="">全部类别</option>
+    <option value="人物">人物档案</option>
+    <option value="组合与合集">组合与合集</option>
+    <option value="考据补录">考据补录</option>
+  </select>
+  <select id="sectorFilter" aria-label="按星域筛选"><option value="">全部星域</option></select>
+  <select id="workFilter" aria-label="按登场作品筛选"><option value="">全部作品</option></select>
+  <select id="raceFilter" aria-label="按种族筛选"><option value="">全部种族</option></select>
+  <select id="eraFilter" aria-label="按新旧作筛选">
+    <option value="">新旧作</option>
+    <option value="新作人物">新作人物</option>
+    <option value="旧作人物">旧作人物</option>
+  </select>
+  <label class="toggle-chip" title="取消勾选可查看全部 215 份条目（含无立绘古籍文字卷）">
+    <input type="checkbox" id="picOnlyToggle" checked>
+    <span>仅绘卷立绘</span>
+  </label>
+  <button type="button" id="resetFilter" class="ghost-btn">重置</button>
+  <output id="matchCount" aria-live="polite"></output>
+</section>
+
+<main id="stageWrap" aria-label="立体卡牌陈列舞台">
+  <div id="stage3d" class="stage-3d" tabindex="0" aria-label="左右拖动或滚动切换卡牌，点击抽出细看">
+    <div id="carousel" class="carousel"></div>
+  </div>
+  <div id="gridStage" class="grid-stage" hidden></div>
+  <div id="emptyState" class="empty-state" hidden>
+    <p id="emptyMsg">这方绘卷架暂时空无一物。</p>
+    <div class="empty-actions">
+      <button type="button" id="emptyIncludeText" class="gold-btn" hidden>含无图文字卷查看</button>
+      <button type="button" id="emptyReset" class="fortune-btn">恢复全部绘卷</button>
+    </div>
+  </div>
+</main>
+
+<footer id="bottomDock">
+  <div class="dock-nav" id="dockNav">
+    <button type="button" id="prevCardBtn" class="circle-btn" title="上一张 (←)" aria-label="上一张">‹</button>
+    <div class="focus-caption" id="focusCaption">
+      <strong id="focusName">—</strong>
+      <span id="focusMeta">左右拖动或滚轮翻阅绘卷，轻点卡面抽出细看</span>
+    </div>
+    <button type="button" id="nextCardBtn" class="circle-btn" title="下一张 (→)" aria-label="下一张">›</button>
+  </div>
+  <div class="dock-actions">
+    <button type="button" id="inspectFocusBtn" class="gold-btn">抽出细看</button>
+    <button type="button" id="shuffleBtn" class="ghost-btn" title="随机跳转一张绘卷">随机一张</button>
+  </div>
+  <p class="disclaimer">东方 Project 非官方同人人物图鉴 · 收录 215 份档案与 165 张 AI 同人立绘，收藏仅存于本机，不设付费或稀有度 · <a href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/NOTICE.md" target="_blank" rel="noopener">来源与许可</a></p>
+</footer>
+
+<button type="button" id="restoreHudBtn" class="restore-hud" hidden aria-label="恢复界面">显露界面 (H)</button>
+
+<!-- 抽出特写 & 翻背面舞台 -->
+<div id="inspectModal" class="inspect-modal" hidden role="dialog" aria-modal="true" aria-labelledby="inspectTitle">
+  <div class="inspect-backdrop" id="inspectBackdrop"></div>
+  <div class="inspect-shell">
+    <div class="inspect-topbar">
+      <div class="inspect-crumb">
+        <span id="inspectBadge" class="inspect-badge">星域</span>
+        <span id="inspectTitle" class="inspect-heading">角色名</span>
+      </div>
+      <div class="inspect-top-actions">
+        <button type="button" id="modalPrevBtn" class="ghost-btn" title="上一张 (←)">‹ 上一张</button>
+        <button type="button" id="modalNextBtn" class="ghost-btn" title="下一张 (→)">下一张 ›</button>
+        <button type="button" id="closeInspectBtn" class="close-btn" title="收起 (Esc)" aria-label="收起绘卷">收起 ×</button>
+      </div>
+    </div>
+
+    <div class="inspect-body">
+      <div class="hero-card-stage">
+        <div class="hero-card-scene" id="heroCardScene">
+          <div class="hero-card" id="heroCard">
+            <!-- 正面 -->
+            <div class="card-face card-front" id="heroFront">
+              <div class="card-paper-grain"></div>
+              <div class="card-art-wrap">
+                <img id="heroArt" alt="" decoding="async">
+                <div id="heroMonogram" class="card-monogram" hidden></div>
+              </div>
+              <div class="card-holo"></div>
+              <div class="card-glare"></div>
+              <div class="card-foil-frame">
+                <span class="corner tl"></span><span class="corner tr"></span>
+                <span class="corner bl"></span><span class="corner br"></span>
+              </div>
+              <div class="card-front-meta">
+                <div class="card-front-top">
+                  <span class="card-sector-tag" id="heroSectorTag"></span>
+                  <span class="card-seal-mark" id="heroSealMark" hidden>藏</span>
+                </div>
+                <div class="card-front-bottom">
+                  <div class="card-title-row">
+                    <h2 id="heroName"></h2>
+                    <span class="card-race-pill" id="heroRace"></span>
+                  </div>
+                  <p class="card-ability-brief" id="heroAbilityBrief"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 背面：和纸宣纸资料卷 -->
+            <div class="card-face card-back" id="heroBack">
+              <div class="back-paper">
+                <div class="back-header">
+                  <div>
+                    <small id="backSub"></small>
+                    <h3 id="backName"></h3>
+                  </div>
+                  <span class="back-seal" id="backSeal">幻想乡志</span>
+                </div>
+                <div class="back-scroll" id="backScroll"></div>
+                <div class="back-footer-links" id="backLinks"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <button type="button" id="flipBtn" class="gold-btn">翻看背面 (Space)</button>
+          <button type="button" id="zoomArtBtn" class="ghost-btn">赏原画大图</button>
+          <button type="button" id="collectBtn" class="seal-toggle-btn" aria-pressed="false">
+            <span class="seal-icon">印</span>
+            <span id="collectBtnText">盖印收藏</span>
+          </button>
+        </div>
+        <p class="hero-hint">移动鼠标倾斜卡面赏烫金与镭射反光 · 点击卡面或按空格翻转背面</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 今日缘分抽签弹窗 -->
+<div id="fortuneModal" class="fortune-modal" hidden role="dialog" aria-modal="true" aria-labelledby="fortuneTitle">
+  <div class="inspect-backdrop" id="fortuneBackdrop"></div>
+  <div class="fortune-panel">
+    <button type="button" id="closeFortuneBtn" class="close-btn fortune-close" aria-label="关闭今日缘分">×</button>
+    <div class="fortune-head">
+      <span class="fortune-date" id="fortuneDate"></span>
+      <h2 id="fortuneTitle">今日缘分 · 幻想乡旅伴签</h2>
+      <p class="fortune-note" id="fortuneSub">每日同游一卷，不设稀有度，只凭今日气运相逢。</p>
+    </div>
+    <div class="fortune-stage" id="fortuneStage">
+      <div class="fortune-swatch" id="fortuneSwatch">
+        <span class="swatch-dot" id="fortuneColorDot"></span>
+        <span id="fortuneColorName">代表色</span>
+      </div>
+      <div class="fortune-card-wrap" id="fortuneCardWrap">
+        <img id="fortuneImg" alt="">
+        <div class="fortune-card-info">
+          <small id="fortuneSector"></small>
+          <h3 id="fortuneCharName"></h3>
+          <p id="fortuneAbility"></p>
+          <div class="fortune-extra" id="fortuneExtra"></div>
+        </div>
+      </div>
+    </div>
+    <div class="fortune-actions">
+      <button type="button" id="fortuneOpenCardBtn" class="gold-btn">抽出细看此卷</button>
+      <button type="button" id="fortuneCollectBtn" class="seal-toggle-btn" aria-pressed="false">
+        <span class="seal-icon">印</span>
+        <span id="fortuneCollectText">盖印收藏</span>
+      </button>
+      <button type="button" id="fortuneRerollBtn" class="ghost-btn">另卜一签</button>
+    </div>
+  </div>
+</div>
+
+<!-- 原画无遮挡大图 -->
+<dialog id="artZoomDialog" class="art-zoom-dialog" aria-label="原画大图">
+  <button type="button" id="closeZoomBtn" class="close-btn zoom-close">收起原画 ×</button>
+  <figure>
+    <img id="zoomImg" alt="">
+    <figcaption id="zoomCaption"></figcaption>
+  </figure>
+</dialog>
+
+<noscript>
+  <div class="noscript-box">百鬼绘卷需要启用 JavaScript 以展示立体陈列与卡牌翻转。</div>
+</noscript>
+
+<script src="../people/data.js"></script>
+<script src="audio.js?v=2"></script>
+<script src="bgm.js?v=1"></script>
+<script src="cards.js?v=3"></script>
+</body>
+</html>

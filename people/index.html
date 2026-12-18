@@ -4,33 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
-<title>人物图鉴 · 幻想乡万象录</title>
-<link rel="stylesheet" href="gallery.css">
-<script defer src="data.js"></script><script defer src="gallery.js?v=2"></script>
+<meta http-equiv="refresh" content="0;url=../cards/index.html">
+<title>人物图鉴 · 正在前往百鬼绘卷</title>
+<style>
+  body {
+    margin: 0;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    background: #09070d;
+    color: #f4ead6;
+    font: 15px/1.7 "Songti SC", "Noto Serif CJK SC", system-ui, serif;
+    text-align: center;
+    padding: 24px;
+  }
+  .box {
+    max-width: 420px;
+    padding: 28px 30px;
+    border-radius: 14px;
+    border: 1px solid rgba(228, 191, 118, 0.36);
+    background: rgba(20, 14, 28, 0.9);
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  }
+  h1 { margin: 0 0 8px; font-size: 20px; font-weight: 500; color: #f7dba0; letter-spacing: 0.08em; }
+  p { margin: 0 0 18px; color: rgba(244, 234, 214, 0.78); font-size: 13.5px; }
+  a {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1px solid #e4bf76;
+    background: linear-gradient(135deg, #c93b3b, #8d2424);
+    color: #fff6e6;
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+</style>
+<script>
+  (function () {
+    var target = '../cards/index.html' + (location.search || '') + (location.hash || '');
+    location.replace(target);
+  })();
+</script>
 </head>
 <body>
-<header><a href="../index.html">‹　幻想乡万象录</a><nav><a href="../constellation/index.html">众生星官图</a><a href="../locations/network/index.html">行旅手册</a></nav></header>
-<main>
-<div class="intro"><div><h1>人物图鉴<span>幻想<br>乡志</span></h1><p id="summary"></p></div>
-<label><span>⌕</span><input type="search" id="q" aria-label="检索人物" placeholder="搜名字、别名、能力、作品或符卡" autocomplete="off"></label></div>
-<div class="tabs" id="tabs" aria-label="图鉴分类">
-<button aria-pressed="true">全部</button><button>有立绘</button><button>人物</button><button>组合与合集</button><button>考据补录</button>
-</div>
-<div class="filters">
-<select id="work" aria-label="登场作品"><option value="">所有作品</option></select>
-<select id="race" aria-label="种族"><option value="">所有种族</option></select>
-<select id="sector" aria-label="星图分组"><option value="">所有星域</option></select>
-<select id="era" aria-label="新旧作"><option value="">新旧作</option><option>新作人物</option><option>旧作人物</option></select>
-<button id="reset">清空筛选</button><output id="count" aria-live="polite"></output>
-</div>
-<div id="grid"></div>
-<noscript>请启用浏览器脚本以查看图鉴。</noscript>
-<footer>东方 Project 非官方同人整理，含剧透。浮生立绘由 AI 辅助生成，星域沿用星图分组，外观和分组不作原作依据。<a href="https://github.com/644-L/touhou-gensokyo--kb/blob/main/NOTICE.md">来源与许可</a></footer>
-</main>
-<dialog id="record" aria-label="人物档案">
-<div class="toolbar"><button id="prev">‹ 上一页</button><button id="next">下一页 ›</button><button id="close">返回图鉴　×</button></div>
-<div id="sheet"></div>
-</dialog>
-<dialog id="zoom" aria-label="立绘原图"><button id="hide">收起立绘　×</button><img id="big" alt="放大立绘"></dialog>
-</body></html>
+  <main class="box">
+    <h1>人物图鉴已升级为「百鬼绘卷」</h1>
+    <p>原 215 份人物档案、全部符卡、登场记录与 165 张立绘已完整迁入百鬼绘卷立体陈列馆。</p>
+    <a id="go" href="../cards/index.html">立即前往百鬼绘卷 →</a>
+  </main>
+  <script>
+    document.getElementById('go').href = '../cards/index.html' + (location.search || '') + (location.hash || '');
+  </script>
+</body>
+</html>
